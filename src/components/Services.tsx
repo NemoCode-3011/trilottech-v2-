@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "./Container";
 import { services } from "../data/site";
 
@@ -18,7 +18,7 @@ export function Services() {
           className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl"
         >
           Built from scratch to bring in customers
-          <span className="text-blue">.</span>
+          <span className="text-green-ink">.</span>
         </h2>
 
         <ul className="mt-14 border-t border-ink/15 md:mt-20">
@@ -48,10 +48,11 @@ export function Services() {
                 </div>
               </div>
 
-              <ArrowUpRight
+              {/* Plain arrow: these rows open our own quote form, not another site */}
+              <ArrowRight
                 aria-hidden="true"
                 size={24}
-                className="absolute right-0 top-8 text-ink/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue md:top-10"
+                className="absolute right-0 top-8 text-ink/40 transition-all duration-200 group-hover:translate-x-1 group-hover:text-blue md:top-10"
               />
             </li>
           ))}

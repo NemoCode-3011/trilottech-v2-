@@ -4,13 +4,21 @@ import { Container } from "./Container";
 import { whatsappLink } from "../data/site";
 
 const hero = {
-  headline: "High-end digital design. Elite engineering",
+  // Short on purpose: what we make and who it's for. The outcome lives in the line below.
+  headline: "Fast, custom websites for growing businesses",
   support:
-    "We build fast landing pages, custom software, and digital systems tailored to your business goals. Launched quickly, engineered to scale.",
+    "Designed and hand-coded to bring you more customers, with a fixed price agreed upfront. Based in Nigeria, working with clients everywhere.",
   primaryCta: "Get a clear quote",
   secondaryCta: "Chat on WhatsApp",
-  footnote: "We reply within 24 hours",
 };
+
+// Mobile scores from PageSpeed Insights. Re-test and update these after big changes.
+const pageSpeed = [
+  ["Performance", 99],
+  ["Accessibility", 100],
+  ["Best practices", 100],
+  ["SEO", 100],
+] as const;
 
 const whatsappUrl = whatsappLink("Hi Trilot, I'd like a quote for a website.");
 
@@ -43,7 +51,7 @@ export function Hero() {
         <div className="max-w-3xl">
           <h1
             id="hero-heading"
-            className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1.05]"
+            className="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.08]"
           >
             {hero.headline}
             <span className="text-green">.</span>
@@ -67,25 +75,31 @@ export function Hero() {
             </Button>
           </div>
 
-          <p className="mt-6 text-sm text-slate">
-            <span aria-hidden="true" className="mr-1.5 text-green">
-              →
-            </span>
-            {hero.footnote}
-          </p>
-          <p className="mt-3 text-sm text-slate">
-            This site on Google PageSpeed (mobile): 99 performance, 100
-            accessibility, 100 best practices, 100 SEO.{" "}
-            <a
-              href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftrilottechnologies.vercel.app%2F"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-text underline underline-offset-4 hover:text-white"
-            >
-              Test it yourself
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </p>
+          {/* Compact proof badge with the real scores, linked so people can check them */}
+          <div className="mt-8 max-w-xl rounded-base border border-white/15 bg-ink/40 px-4 py-3 text-sm text-slate">
+            <p>
+              This site on Google PageSpeed (mobile).{" "}
+              <a
+                href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftrilottechnologies.vercel.app%2F"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-text underline underline-offset-4 hover:text-white"
+              >
+                Test it yourself
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {pageSpeed.map(([label, score]) => (
+                <li key={label}>
+                  <span className="font-display font-semibold text-white">
+                    {score}
+                  </span>{" "}
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>

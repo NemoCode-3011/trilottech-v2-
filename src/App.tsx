@@ -4,6 +4,8 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import Home from "./pages/Home";
+import CaseStudy from "./pages/CaseStudy";
+import { caseStudies } from "./data/caseStudies";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
@@ -39,6 +41,11 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, element: <Home /> },
       { path: "start-project", lazy: () => import("./pages/StartProject") },
+      // One fixed route per case study, so each page is pre-rendered at build time
+      ...caseStudies.map((study) => ({
+        path: `work/${study.slug}`,
+        element: <CaseStudy slug={study.slug} />,
+      })),
       { path: "privacy", element: <Legal doc="privacy" /> },
       { path: "terms", element: <Legal doc="terms" /> },
       { path: "404", element: <NotFound /> },

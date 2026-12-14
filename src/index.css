@@ -5,8 +5,12 @@
   --color-navy: #071b33;
   --color-surface: #102b49;
   --color-blue: #0065e1;
+  --color-blue-hover: #0058c7;
+  --color-deep: #051329;
   --color-blue-text: #3d8bff;
   --color-green: #01cf11;
+  /* Darker green for the full stops on white sections (the bright one is too faint there) */
+  --color-green-ink: #008a0b;
   --color-slate: #a9b8cc;
   --color-slate-ink: #4a5b70;
   --color-paper: #f3f6fa;

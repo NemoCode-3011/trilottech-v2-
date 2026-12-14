@@ -17,6 +17,23 @@ const serviceOptions = [
   { value: "unsure", label: "Not sure yet" },
 ];
 
+// Optional. They help us reply with something useful instead of more questions.
+const budgetOptions = [
+  "Under ₦250,000",
+  "₦250,000 – ₦500,000",
+  "₦500,000 – ₦1,500,000",
+  "Above ₦1,500,000",
+  "Paying in USD",
+  "Not sure yet",
+];
+
+const timelineOptions = [
+  "As soon as possible",
+  "Within a month",
+  "In 1–3 months",
+  "Just exploring for now",
+];
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isEmailOrPhone(value: string) {
@@ -48,6 +65,8 @@ const schema = z.object({
     .string()
     .trim()
     .min(20, "Tell us a little more, at least a sentence or two."),
+  budget: z.string(),
+  timeline: z.string(),
 });
 
 type Values = z.infer<typeof schema>;
@@ -105,6 +124,8 @@ function buildWhatsappMessage(values: Values) {
     `Name: ${values.name}`,
     `Reply to: ${values.contact}`,
     label && `Project: ${label}`,
+    values.budget && `Budget: ${values.budget}`,
+    values.timeline && `Timeline: ${values.timeline}`,
     values.details && `Details: ${values.details.slice(0, 800)}`,
   ]
     .filter(Boolean)
@@ -123,6 +144,8 @@ export function ContactForm() {
     contact: "",
     service: initialService,
     details: "",
+    budget: "",
+    timeline: "",
   };
 
   const [values, setValues] = useState<Values>(emptyValues);
@@ -206,6 +229,8 @@ export function ContactForm() {
           reply_link: buildReplyLink(parsed.data.contact),
           service: serviceLabel,
           details: parsed.data.details,
+          budget: parsed.data.budget || "Not given",
+          timeline: parsed.data.timeline || "Not given",
         },
         { publicKey },
       );
@@ -256,7 +281,7 @@ export function ContactForm() {
           <span className="text-green">.</span>
         </h2>
         <p className="mt-4 max-w-md text-base leading-relaxed text-slate">
-          We’ll reply within 24 hours using the contact details you gave us. If
+          We’ll reply within one working day using the contact details you gave us. If
           you don’t hear from us, message us on WhatsApp.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -283,7 +308,9 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-8">
-      <p className="text-sm text-slate">All fields are required.</p>
+      <p className="text-sm text-slate">
+        All fields are required except budget and timeline.
+      </p>
       <Field id="name" label="Your name or company name" error={errors.name}>
         <input
           id="name"
@@ -378,6 +405,42 @@ export function ContactForm() {
           )}
         />
       </Field>
+
+      <div className="grid gap-8 sm:grid-cols-2">
+        <Field id="budget" label="Budget (optional)">
+          <select
+            id="budget"
+            name="budget"
+            value={values.budget}
+            onChange={(e) => update("budget", e.target.value)}
+            className={cn(inputBase, "border-white/20 bg-ink")}
+          >
+            <option value="">Choose a range</option>
+            {budgetOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <Field id="timeline" label="When do you need it? (optional)">
+          <select
+            id="timeline"
+            name="timeline"
+            value={values.timeline}
+            onChange={(e) => update("timeline", e.target.value)}
+            className={cn(inputBase, "border-white/20 bg-ink")}
+          >
+            <option value="">Choose one</option>
+            {timelineOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
 
       {/* Honeypot: hidden from people, visible to bots */}
       <div

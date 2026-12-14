@@ -41,14 +41,8 @@ export function Process() {
                   </span>
 
                   <div>
-                    <h3 className="flex items-center gap-3 text-2xl font-semibold md:text-3xl">
+                    <h3 className="text-2xl font-semibold md:text-3xl">
                       {step.title}
-                      {step.live && (
-                        <span
-                          aria-hidden="true"
-                          className="size-2.5 rounded-full bg-green"
-                        />
-                      )}
                     </h3>
 
                     <p className="mt-3 max-w-xl text-base leading-relaxed text-slate md:text-lg">

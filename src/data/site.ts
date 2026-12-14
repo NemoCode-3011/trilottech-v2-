@@ -2,12 +2,22 @@ export const site = {
   name: "Trilot Technologies",
   shortName: "Trilot",
   email: "trilottechnologies@gmail.com",
-  whatsapp: "2349043283132",
+  whatsapp: "2348149798764",
   location: "Nigeria",
-  url: "https://trilottechnologies.vercel.app/",
-  instagram: "https://www.instagram.com/trilottechnologies_?psln=MW5vdmN1N3BzYXNiOA==",
-  tiktok: "https://www.tiktok.com/@trilottechnologies_?_r=1&_t=ZS-9B2dV7vAzEQ",
-  facebook: "https://www.facebook.com/share/19sNBrH547/"
+  // No trailing slash here, page paths already start with one
+  url: "https://trilottechnologies.vercel.app",
+  instagram: "https://www.instagram.com/trilottechnologies_/",
+  tiktok: "https://www.tiktok.com/@trilottechnologies_",
+  facebook: "https://www.facebook.com/share/19sNBrH547/",
+};
+
+export const founder = {
+  name: "Temilade Adeniyi",
+  role: "Founder and full-stack developer",
+  // Add a square photo (at least 192×192) at public/assets/temilade.webp
+  photo: "/assets/temilade.webp",
+  linkedin: "https://www.linkedin.com/in/temilade-adeniyi-vivian",
+  website: "https://adeniyitemilade-nine.vercel.app/",
 };
 
 export const organizationSchema = {
@@ -15,17 +25,28 @@ export const organizationSchema = {
   "@type": "ProfessionalService",
   name: site.name,
   alternateName: site.shortName,
-  url: site.url,
+  url: `${site.url}/`,
   logo: `${site.url}/trilot.png`,
   description:
     "Trilot designs and hand-codes fast, custom websites and web systems for businesses in Nigeria and beyond.",
   email: site.email,
+  address: { "@type": "PostalAddress", addressCountry: "NG" },
+  areaServed: "Nigeria",
+  founder: {
+    "@type": "Person",
+    name: "Temilade Adeniyi",
+    url: "https://adeniyitemilade-nine.vercel.app/",
+  },
+  sameAs: [site.instagram, site.tiktok, site.facebook],
 };
+
+// Same order as the sections on the homepage
 export const navLinks = [
-  { label: "Services", href: "/#services" },
-  { label: "Process", href: "/#process" },
   { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
+  { label: "Services", href: "/#services" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "About", href: "/#about" },
 ];
 
 export const services = [
@@ -33,29 +54,29 @@ export const services = [
     slug: "landing",
     title: "Landing pages & business websites",
     description:
-      "High-performance, custom-coded web spaces built to turn cold traffic into active inquiries. No rigid templates.",
+      "Custom-coded pages built to turn visitors into enquiries, with a direct line to your WhatsApp. No templates.",
     bestFor: "Growing businesses, service brands, and launches.",
   },
   {
     slug: "redesign",
     title: "Performance redesign",
     description:
-      "We transform slow, outdated layouts into fast, mobile-friendly web presences that are easier to find and easier to use.",
-    bestFor: "Upgrading slow site-builder setups into pure code.",
+      "We rebuild slow, outdated sites into fast, mobile-friendly ones that are easier to find and easier to use.",
+    bestFor: "Businesses whose current site is slow, dated or hard to use on a phone.",
   },
   {
     slug: "software",
     title: "Custom software & digital infrastructure",
     description:
-      "Bespoke full-stack web applications, secure database systems, and interactive client portals built from the ground up.",
-    bestFor: "Automating operations and scaling complex business logic.",
+      "Web apps built around how your business actually runs: booking systems, admin dashboards and client portals.",
+    bestFor: "Replacing spreadsheets, paperwork and endless back-and-forth messages.",
   },
   {
     slug: "care",
-    title: "Active care & growth support",
+    title: "Monthly care plan",
     description:
-      "Continuous performance optimization, secure cloud hosting, and rapid updates so your platform stays secure and grows with you.",
-    bestFor: "Founders who want direct engineering support post-launch.",
+      "After launch, we keep your site healthy: updates, monitoring, small content changes, and someone to message when something needs fixing.",
+    bestFor: "Owners who want their site looked after without thinking about it.",
   },
 ];
 
@@ -63,8 +84,7 @@ export const processSteps = [
   {
     title: "The discovery chat",
     description:
-      // in processSteps[0].description in src/data/site.ts
-      "You message us on WhatsApp or submit a quote request. Within 24 hours, we’ll reply and talk through your business goals and requirements. Once the scope is clear, we send a transparent, fixed-price proposal. No hidden fees.",
+      "You message us on WhatsApp or submit a quote request. Within one working day, we’ll reply and talk through your business goals and requirements. Once the scope is clear, we send a transparent, fixed-price proposal. No hidden fees.",
   },
   {
     title: "Design & engineering",
@@ -75,7 +95,6 @@ export const processSteps = [
     title: "Testing & launch",
     description:
       "We test security basics and mobile responsiveness, then hand over the keys with a Lighthouse report so you can see the performance for yourself.",
-    live: true,
   },
 ];
 
@@ -90,6 +109,7 @@ export interface Project {
   liveUrl: string;
   imagePath: string;
   imageAlt: string;
+  caseStudy?: string; // slug in caseStudies.ts
 }
 
 export const projects: Project[] = [
@@ -100,11 +120,12 @@ export const projects: Project[] = [
     problem:
       "Most property platforms treat homes as lifeless, disconnected listings while burying backend inventory management in clunky software.",
     solution:
-      "A nature-led real estate experience with seamless property discovery, paired with a custom multi-role admin dashboard for tracking live sales(demo data) and access permissions.",
+      "A nature-led real estate experience with seamless property discovery, paired with a custom multi-role admin dashboard for tracking live sales (demo data) and access permissions.",
     metricLabel: "Lighthouse Performance",
     metricValue: "97 / 100",
     liveUrl: "https://arcadia-homes-wvni.vercel.app/",
     imagePath: "/work/arc1.webp",
+    caseStudy: "arcadia-homes",
     imageAlt: "Arcadia Homes property website homepage",
   },
   {
@@ -119,6 +140,7 @@ export const projects: Project[] = [
     metricValue: "89 / 100",
     liveUrl: "https://knost-and-co.vercel.app/",
     imagePath: "/work/knost.webp",
+    caseStudy: "knost-and-co",
     imageAlt: "Knost & Co. construction website homepage",
   },
   {
@@ -133,12 +155,60 @@ export const projects: Project[] = [
     metricValue: "90 / 100",
     liveUrl: "https://de-prime-barbers.vercel.app/",
     imagePath: "/work/depp.webp",
+    caseStudy: "de-prime-barbers",
     imageAlt: "De Prime Barbers website homepage",
   },
 ];
 
 export const whatsappLink = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+// Starting prices. Naira for Nigerian clients, USD for clients abroad.
+// The USD figures are set separately, not converted, so they don't move with the exchange rate.
+export const priceList = [
+  {
+    title: "Landing page",
+    ngn: "₦250,000",
+    usd: "$400",
+    description:
+      "One focused page that explains your offer and gets people to message you.",
+    timeline: "2–3 weeks",
+  },
+  {
+    title: "Business website",
+    ngn: "₦500,000",
+    usd: "$900",
+    description:
+      "Up to six pages: home, about, services, work or gallery, contact, and one more you need.",
+    timeline: "3–4 weeks",
+  },
+  {
+    title: "Web app or custom system",
+    ngn: "₦1,500,000",
+    usd: "$2,500",
+    description:
+      "Booking systems, dashboards and portals. We map the scope together before you commit.",
+    timeline: "Agreed in the proposal",
+  },
+];
+
+export const carePlan = {
+  title: "Monthly care plan",
+  ngn: "₦25,000",
+  usd: "$50",
+  includes: [
+    "Up to three small content changes a month (text, photos, prices)",
+    "Uptime monitoring, so we know if the site goes down before you do",
+    "Updates and security checks",
+    "Domain and hosting renewals handled for you (fees billed at cost)",
+    "A short monthly check-in on how the site is doing",
+  ],
+};
+
+export const cmsAddOn = {
+  ngn: "₦100,000",
+  usd: "$200",
+};
 
 export const pricingFactors = [
   {
@@ -160,6 +230,11 @@ export const pricingFactors = [
 
 export const faqs = [
   {
+    question: "How much does a website cost?",
+    answer:
+      "Landing pages start from ₦250,000, business websites from ₦500,000, and web apps from ₦1,500,000. For clients outside Nigeria, those start from $400, $900 and $2,500. Your proposal gives one fixed price for your exact scope before any work starts.",
+  },
+  {
     question:
       "Why should I choose custom code over a template builder like WordPress or Wix?",
     answer:
@@ -179,5 +254,25 @@ export const faqs = [
     question: "How long does a standard project take?",
     answer:
       "A landing page or business website typically goes from first chat to launch in two to four weeks, depending on how quickly content and feedback come in. Custom software takes longer and depends on the scope, which we map out together before you commit.",
+  },
+  {
+    question: "Can I update the website myself?",
+    answer:
+      "Your choice. Most clients just send changes on WhatsApp and we make them, which is included in the monthly care plan. If you'd rather edit text and photos yourself, we add a simple editor to your site, from ₦100,000 ($200).",
+  },
+  {
+    question: "What else will I pay for, apart from the build?",
+    answer:
+      "A domain name, renewed every year and registered in your name, and hosting, which costs little or nothing for most small sites. We'll tell you the exact amounts in your proposal. The monthly care plan is optional.",
+  },
+  {
+    question: "What do I need to provide?",
+    answer:
+      "Your logo if you have one, photos of your work or space, and the basics: what you sell, prices, opening hours and contact details. If you don't have the words ready, we'll help you shape them during the project.",
+  },
+  {
+    question: "How many changes are included?",
+    answer:
+      "Two rounds of changes on the design, and a final round before launch. Small tweaks along the way are fine. If you want something new that wasn't in the agreed scope, we quote it first.",
   },
 ];

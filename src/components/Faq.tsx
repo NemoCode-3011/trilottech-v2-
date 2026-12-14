@@ -17,7 +17,7 @@ export function Faq() {
           className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl"
         >
           Frequently Asked Questions
-          <span className="text-blue">.</span>
+          <span className="text-green-ink">.</span>
         </h2>
 
         <div className="mt-14 border-t border-ink/15 md:mt-20">

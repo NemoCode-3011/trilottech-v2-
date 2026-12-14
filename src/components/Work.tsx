@@ -1,7 +1,22 @@
-import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "./Button";
 import { Container } from "./Container";
 import { projects, type Project } from "../data/site";
+
+function CaseStudyLink({ project }: { project: Project }) {
+  if (!project.caseStudy) return null;
+  return (
+    <Link
+      to={`/work/${project.caseStudy}`}
+      className="inline-flex items-center gap-2 text-sm font-semibold text-blue underline underline-offset-4 hover:text-ink"
+    >
+      Read the case study
+      <span className="sr-only">: {project.name}</span>
+      <ArrowRight size={16} aria-hidden="true" />
+    </Link>
+  );
+}
 
 function ProjectTag({ label }: { label: string }) {
   return (
@@ -44,7 +59,7 @@ export function Work() {
           className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl"
         >
           Builds you can open and test
-          <span className="text-blue">.</span>
+          <span className="text-green-ink">.</span>
         </h2>
 
         <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-ink md:text-lg">
@@ -90,6 +105,7 @@ export function Work() {
                   </span>
                 </p>
                 <LiveLink project={featured} variant="dark" />
+                <CaseStudyLink project={featured} />
               </div>
             </div>
           </article>
@@ -131,8 +147,9 @@ export function Work() {
                 </span>
               </p>
 
-              <div className="mt-5">
+              <div className="mt-5 flex flex-wrap items-center gap-5">
                 <LiveLink project={project} variant="outlineDark" />
+                <CaseStudyLink project={project} />
               </div>
             </article>
           ))}

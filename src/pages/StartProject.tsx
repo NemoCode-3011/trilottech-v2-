@@ -15,7 +15,7 @@ export default function StartProject() {
     <main id="main" className="bg-ink pb-24 pt-32 md:pb-32 md:pt-40">
       <Seo
         title="Get a quote"
-        description="Tell us what you want to build. We reply within 24 hours and send a fixed-price proposal once the scope is clear."
+        description="Tell us what you want to build. We reply within one working day and send a fixed-price proposal once the scope is clear."
         path="/start-project"
       />
       <Container>
@@ -29,7 +29,7 @@ export default function StartProject() {
               <span className="text-green">.</span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-slate md:text-lg">
-              We review every request and reply within 24 hours. Once the scope
+              We review every request and reply within one working day. Once the scope
               is clear, we send a fixed-price proposal.
             </p>
 

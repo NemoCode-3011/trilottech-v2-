@@ -1,4 +1,6 @@
-export type Project = {
+// Longer write-ups for the /work/<slug> case-study pages.
+// The homepage cards use the shorter `projects` list in site.ts.
+export type CaseStudy = {
   slug: string;
   number: string;
   name: string;
@@ -16,13 +18,13 @@ export type Project = {
   githubUrl: string;
 };
 
-export const projects: Project[] = [
+export const caseStudies: CaseStudy[] = [
   {
     slug: "orita",
     number: "01",
     name: "Orita",
     industry: "Fine dining / Hospitality",
-    label: "Independent build",
+    label: "Concept build",
     summary:
       "A fine-dining website shaped around atmosphere, detail, and helping guests decide to book.",
     brief:
@@ -47,7 +49,7 @@ export const projects: Project[] = [
     number: "02",
     name: "Arcadia Homes",
     industry: "Property / Real estate",
-    label: "Independent build",
+    label: "Concept build",
     summary:
       "A property website designed to make browsing homes and taking the next step feel clearer.",
     brief:
@@ -69,6 +71,7 @@ export const projects: Project[] = [
       "/assets/arcadia3.png",
       "/assets/arcadia4.png",
     ],
+    liveUrl: "https://arcadia-homes-wvni.vercel.app/",
     githubUrl: "https://github.com/NemoCode-3011/arcadia-homes",
   },
   {
@@ -76,7 +79,7 @@ export const projects: Project[] = [
     number: "03",
     name: "Knost & Co",
     industry: "Construction",
-    label: "Independent build",
+    label: "Concept build",
     summary:
       "A construction website built to communicate capability, trust, and the quality behind the project.",
     brief:
@@ -94,6 +97,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Tailwind CSS"],
     heroImage: "/assets/knostandco.png",
     gallery: ["/assets/knost2.png", "/assets/knost3.png", "/assets/knost4.png"],
+    liveUrl: "https://knost-and-co.vercel.app/",
     githubUrl: "https://github.com/NemoCode-3011/knost-and-co",
   },
   {
@@ -101,7 +105,7 @@ export const projects: Project[] = [
     number: "04",
     name: "De Prime Barbers",
     industry: "Grooming / Local business",
-    label: "Independent build",
+    label: "Built for a family barbershop",
     summary:
       "A local barbershop website with a direct, expressive presence built for appointment-focused browsing.",
     brief:
@@ -109,7 +113,7 @@ export const projects: Project[] = [
     approach:
       "The design uses stronger contrast, expressive typography, and a clear content order to bring energy to the brand. Key details are made easy to scan so visitors can quickly understand the offer and decide to book.",
     outcome:
-      "A distinctive local-business website concept that combines personality with a simple appointment-focused journey.",
+      "A live website for a real, family-run barbershop. Services and prices sit in plain view, and one tap opens a pre-filled booking message on WhatsApp.",
     services: [
       "Brand expression",
       "UX design",
@@ -123,10 +127,11 @@ export const projects: Project[] = [
       "/assets/deprime4.png",
       "/assets/deprime3.png",
     ],
+    liveUrl: "https://de-prime-barbers.vercel.app/",
     githubUrl: "https://github.com/NemoCode-3011/de-prime-barbers",
   },
 ];
 
-export function getProjectBySlug(slug: string | undefined) {
-  return projects.find((project) => project.slug === slug);
+export function getCaseStudyBySlug(slug: string | undefined) {
+  return caseStudies.find((study) => study.slug === slug);
 }
