@@ -4,7 +4,6 @@ export const site = {
   email: "trilottechnologies@gmail.com",
   whatsapp: "2348149798764",
   location: "Nigeria",
-  // No trailing slash here, page paths already start with one
   url: "https://trilottechnologies.vercel.app",
   instagram: "https://www.instagram.com/trilottechnologies_/",
   tiktok: "https://www.tiktok.com/@trilottechnologies_",
@@ -14,7 +13,6 @@ export const site = {
 export const founder = {
   name: "Temilade Adeniyi",
   role: "Founder and full-stack developer",
-  // Add a square photo (at least 192×192) at public/assets/temilade.webp
   photo: "/assets/temilade.webp",
   linkedin: "https://www.linkedin.com/in/temilade-adeniyi-vivian",
   website: "https://adeniyitemilade-nine.vercel.app/",
@@ -34,13 +32,12 @@ export const organizationSchema = {
   areaServed: "Nigeria",
   founder: {
     "@type": "Person",
-    name: "Temilade Adeniyi",
-    url: "https://adeniyitemilade-nine.vercel.app/",
+    name: founder.name,
+    url: founder.website,
   },
   sameAs: [site.instagram, site.tiktok, site.facebook],
 };
 
-// Same order as the sections on the homepage
 export const navLinks = [
   { label: "Work", href: "/#work" },
   { label: "Process", href: "/#process" },
@@ -66,7 +63,7 @@ export const services = [
   },
   {
     slug: "software",
-    title: "Custom software & digital infrastructure",
+    title: "Web apps & custom systems",
     description:
       "Web apps built around how your business actually runs: booking systems, admin dashboards and client portals.",
     bestFor: "Replacing spreadsheets, paperwork and endless back-and-forth messages.",
@@ -98,73 +95,9 @@ export const processSteps = [
   },
 ];
 
-export interface Project {
-  id: string;
-  name: string;
-  tag: string;
-  problem: string;
-  solution: string;
-  metricLabel: string;
-  metricValue: string;
-  liveUrl: string;
-  imagePath: string;
-  imageAlt: string;
-  caseStudy?: string; // slug in caseStudies.ts
-}
-
-export const projects: Project[] = [
-  {
-    id: "arcadia",
-    name: "Arcadia Homes",
-    tag: "Concept build",
-    problem:
-      "Most property platforms treat homes as lifeless, disconnected listings while burying backend inventory management in clunky software.",
-    solution:
-      "A nature-led real estate experience with seamless property discovery, paired with a custom multi-role admin dashboard for tracking live sales (demo data) and access permissions.",
-    metricLabel: "Lighthouse Performance",
-    metricValue: "97 / 100",
-    liveUrl: "https://arcadia-homes-wvni.vercel.app/",
-    imagePath: "/work/arc1.webp",
-    caseStudy: "arcadia-homes",
-    imageAlt: "Arcadia Homes property website homepage",
-  },
-  {
-    id: "knost",
-    name: "Knost & Co.",
-    tag: "Concept build",
-    problem:
-      "Civil engineering websites often bury their core capabilities under heavy text walls, losing potential clients before they establish trust.",
-    solution:
-      "A high-impact landing page that states the company's capabilities instantly, mapping out their production process and past projects onto a single, high-speed line.",
-    metricLabel: "Lighthouse Performance",
-    metricValue: "89 / 100",
-    liveUrl: "https://knost-and-co.vercel.app/",
-    imagePath: "/work/knost.webp",
-    caseStudy: "knost-and-co",
-    imageAlt: "Knost & Co. construction website homepage",
-  },
-  {
-    id: "deprime",
-    name: "De Prime Barbers",
-    tag: "Built for a family barbershop",
-    problem:
-      "Local service sites often break user momentum by making them click through multiple slow pages just to look up a price or reserve a slot.",
-    solution:
-      "A fast, single-page interface putting services and pricing details in plain view. If a mobile user likes what they see, a single tap opens a pre-configured booking string on WhatsApp.",
-    metricLabel: "Lighthouse Performance",
-    metricValue: "90 / 100",
-    liveUrl: "https://de-prime-barbers.vercel.app/",
-    imagePath: "/work/depp.webp",
-    caseStudy: "de-prime-barbers",
-    imageAlt: "De Prime Barbers website homepage",
-  },
-];
-
 export const whatsappLink = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
-// Starting prices. Naira for Nigerian clients, USD for clients abroad.
-// The USD figures are set separately, not converted, so they don't move with the exchange rate.
 export const priceList = [
   {
     title: "Landing page",

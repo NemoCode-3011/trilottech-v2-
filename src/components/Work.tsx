@@ -2,21 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "./Button";
 import { Container } from "./Container";
-import { projects, type Project } from "../data/site";
-
-function CaseStudyLink({ project }: { project: Project }) {
-  if (!project.caseStudy) return null;
-  return (
-    <Link
-      to={`/work/${project.caseStudy}`}
-      className="inline-flex items-center gap-2 text-sm font-semibold text-blue underline underline-offset-4 hover:text-ink"
-    >
-      Read the case study
-      <span className="sr-only">: {project.name}</span>
-      <ArrowRight size={16} aria-hidden="true" />
-    </Link>
-  );
-}
+import { projects, type Project } from "../data/projects";
 
 function ProjectTag({ label }: { label: string }) {
   return (
@@ -26,7 +12,7 @@ function ProjectTag({ label }: { label: string }) {
   );
 }
 
-function LiveLink({
+function ProjectLinks({
   project,
   variant,
 }: {
@@ -34,16 +20,42 @@ function LiveLink({
   variant: "dark" | "outlineDark";
 }) {
   return (
-    <Button href={project.liveUrl} variant={variant} className="px-5 py-3">
-      View live site
-      <span className="sr-only">: {project.name}</span>
-      <ArrowUpRight size={16} aria-hidden="true" />
-    </Button>
+    <div className="flex flex-wrap items-center gap-5">
+      {project.liveUrl && (
+        <Button href={project.liveUrl} variant={variant} className="px-5 py-3">
+          View live site
+          <span className="sr-only">: {project.name}</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Button>
+      )}
+      <Link
+        to={`/work/${project.slug}`}
+        className="inline-flex items-center gap-2 text-sm font-semibold text-blue underline underline-offset-4 hover:text-ink"
+      >
+        Read the case study
+        <span className="sr-only">: {project.name}</span>
+        <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
+
+function ProblemAndSolution({ project }: { project: Project }) {
+  return (
+    <>
+      <p>
+        <strong className="text-ink">The problem:</strong> {project.problem}
+      </p>
+      <p>
+        <strong className="text-ink">What we built:</strong> {project.solution}
+      </p>
+    </>
   );
 }
 
 export function Work() {
   const [featured, ...rest] = projects;
+  const hasMetrics = projects.some((p) => p.metric);
 
   return (
     <section
@@ -63,16 +75,16 @@ export function Work() {
         </h2>
 
         <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-ink md:text-lg">
-          Two are self-initiated concepts and one was built for a real family
-          barbershop. Each is labeled, and each is live so you can test it.
+          Some were built for real clients, others are independent builds. Each
+          one is labelled, so you always know which is which.
         </p>
 
-        {/* Featured build */}
+        {/* Featured project: the first one in projects.ts */}
         {featured && (
           <article className="mt-14 md:mt-20">
             <img
-              src={featured.imagePath}
-              alt={featured.imageAlt}
+              src={featured.cardImage}
+              alt={featured.cardImageAlt}
               width={1200}
               height={514}
               loading="lazy"
@@ -83,41 +95,36 @@ export function Work() {
               <div className="lg:col-span-4">
                 <h3 className="text-3xl font-semibold">{featured.name}</h3>
                 <div className="mt-3">
-                  <ProjectTag label={featured.tag} />
+                  <ProjectTag label={featured.label} />
                 </div>
               </div>
+
               <div className="space-y-3 text-base leading-relaxed text-slate-ink lg:col-span-5">
-                <p>
-                  <strong className="text-ink">The problem:</strong>{" "}
-                  {featured.problem}
-                </p>
-                <p>
-                  <strong className="text-ink">What we built:</strong>{" "}
-                  {featured.solution}
-                </p>
+                <ProblemAndSolution project={featured} />
               </div>
 
               <div className="flex flex-col items-start gap-5 lg:col-span-3">
-                <p className="text-sm text-slate-ink">
-                  {featured.metricLabel}
-                  <span className="block text-xl font-semibold text-ink">
-                    {featured.metricValue}
-                  </span>
-                </p>
-                <LiveLink project={featured} variant="dark" />
-                <CaseStudyLink project={featured} />
+                {featured.metric && (
+                  <p className="text-sm text-slate-ink">
+                    {featured.metric.label}
+                    <span className="block text-xl font-semibold text-ink">
+                      {featured.metric.value}
+                    </span>
+                  </p>
+                )}
+                <ProjectLinks project={featured} variant="dark" />
               </div>
             </div>
           </article>
         )}
 
-        {/* Secondary builds */}
-        <div className="mt-16 grid gap-14 border-t border-ink/15 pt-16 md:grid-cols-2 md:gap-10">
+        {/* The rest, two per row */}
+        <div className="mt-16 grid gap-14 border-t border-ink/15 pt-16 md:grid-cols-2 md:gap-x-10 md:gap-y-16">
           {rest.map((project) => (
-            <article key={project.id} className="flex flex-col">
+            <article key={project.slug} className="flex flex-col">
               <img
-                src={project.imagePath}
-                alt={project.imageAlt}
+                src={project.cardImage}
+                alt={project.cardImageAlt}
                 width={800}
                 height={500}
                 loading="lazy"
@@ -126,39 +133,35 @@ export function Work() {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <h3 className="text-2xl font-semibold">{project.name}</h3>
-                <ProjectTag label={project.tag} />
+                <ProjectTag label={project.label} />
               </div>
 
               <div className="mt-4 space-y-2 text-sm leading-relaxed text-slate-ink md:text-base">
-                <p>
-                  <strong className="text-ink">The problem:</strong>{" "}
-                  {project.problem}
-                </p>
-                <p>
-                  <strong className="text-ink">What we built:</strong>{" "}
-                  {project.solution}
-                </p>
+                <ProblemAndSolution project={project} />
               </div>
 
-              <p className="mt-5 text-sm text-slate-ink">
-                {project.metricLabel}:{" "}
-                <span className="font-semibold text-ink">
-                  {project.metricValue}
-                </span>
-              </p>
+              {project.metric && (
+                <p className="mt-5 text-sm text-slate-ink">
+                  {project.metric.label}:{" "}
+                  <span className="font-semibold text-ink">
+                    {project.metric.value}
+                  </span>
+                </p>
+              )}
 
-              <div className="mt-5 flex flex-wrap items-center gap-5">
-                <LiveLink project={project} variant="outlineDark" />
-                <CaseStudyLink project={project} />
+              <div className="mt-5">
+                <ProjectLinks project={project} variant="outlineDark" />
               </div>
             </article>
           ))}
         </div>
 
-        <p className="mt-12 text-sm text-slate-ink">
-          Lighthouse scores measured in October 2026. Results vary between runs
-          and devices.
-        </p>
+        {hasMetrics && (
+          <p className="mt-12 text-sm text-slate-ink">
+            Lighthouse scores measured in October 2026. Results vary between
+            runs and devices.
+          </p>
+        )}
       </Container>
     </section>
   );

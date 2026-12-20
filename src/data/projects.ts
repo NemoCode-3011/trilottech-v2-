@@ -1,0 +1,214 @@
+
+
+export type Project = {
+  slug: string;
+  name: string;
+  industry: string;
+  label: string;
+  problem: string;
+  solution: string;
+  cardImage: string;
+  cardImageAlt: string;
+  metric?: { label: string; value: string };
+  summary: string;
+  brief: string;
+  approach: string;
+  outcome: string;
+  goodFitFor: string;
+  service: "landing" | "redesign" | "software";
+  services: string[];
+  stack: string[];
+  heroImage: string;
+  gallery: string[];
+
+  liveUrl?: string;
+  githubUrl?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "victory-medical-center",
+    name: "The Victory Medical Center",
+    industry: "Healthcare / Hospital",
+    label: "Built for a hospital in Ilorin",
+    problem:
+      "A brand-new hospital has no track record online. Families choosing where to go need to trust it, and reach it fast, before they walk in.",
+    solution:
+      "Six pages led by real photos of the building, wards and equipment, with call and WhatsApp buttons on every page, so help is one tap away at any hour.",
+    cardImage: "/work/victory.webp",
+    cardImageAlt: "The Victory Medical Center website homepage",
+    summary:
+      "A website that makes a new 24-hour hospital in Ilorin look established, and makes reaching it effortless.",
+    brief:
+      "The Victory Medical Center opened in 2026. People choosing a hospital, often in a hurry and often for someone they love, need to see quickly that it is real, well equipped and open. The hospital also needed a site it would fully own, on free hosting, that any developer could look after once we hand it over.",
+    approach:
+      "Every page leads with the hospital's own photos, so visitors see the actual building, wards and equipment. Services are written in plain language. Calling or messaging is always one tap away, and the contact page sends either a ready-written WhatsApp message or an email, whichever the visitor prefers.",
+    outcome:
+      "Complete and with the hospital for final review before launch. They receive the full source code with simple documentation, so the site stays theirs whoever looks after it next.",
+    goodFitFor: "Hospitals, clinics, pharmacies and other health services",
+    service: "landing",
+    services: [
+      "Information architecture",
+      "UX design",
+      "Visual design",
+      "Frontend development",
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Cloudflare"],
+    heroImage: "/assets/victory.png",
+    gallery: [
+      "/assets/victory2.png",
+      "/assets/victory3.png",
+      "/assets/victory4.png",
+    ],
+    // liveUrl: add once the hospital launches the site
+  },
+  {
+    slug: "go-big-or-go-home",
+    name: "GO BIG OR GO HOME",
+    industry: "Gaming / E-commerce",
+    label: "Independent build",
+    problem:
+      "Online shoppers give up when prices are in the wrong currency, parts don't fit together, or they can't tell what's happening with their order.",
+    solution:
+      "A complete store: prices in naira, dollars or pounds, a setup builder that checks parts work together, Paystack checkout, and an admin panel to run it all.",
+    cardImage: "/work/gbgh.webp",
+    cardImageAlt: "GO BIG OR GO HOME gaming store homepage",
+    summary:
+      "A full online store with multi-currency prices, Paystack checkout and a setup builder that checks parts work together.",
+    brief:
+      "An independent build to prove we can deliver a complete online store end to end: product catalogue, accounts, cart, checkout, payments, refunds, and the admin tools a shop needs to run day to day.",
+    approach:
+      "Shoppers see prices in their own currency, keep their cart on any device, and can plan a full setup part by part, with live compatibility checks and AI suggestions. Behind the scenes, staff manage products, stock, orders and promotional campaigns from their own admin panel. Built with React and TypeScript on the front, and a Node.js and Express API with PostgreSQL and Redis behind it.",
+    outcome:
+      "Live and fully working. Payments run in Paystack test mode, so you can go through the whole checkout yourself without being charged.",
+    goodFitFor: "Online shops, retailers and brands selling products online",
+    service: "software",
+    services: [
+      "Product design",
+      "UX design",
+      "Frontend development",
+      "Backend development",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Redis",
+      "Paystack",
+    ],
+    heroImage: "/assets/gbgh.png",
+    gallery: ["/assets/gbgh2.png", "/assets/gbgh3.png", "/assets/gbgh4.png"],
+    liveUrl: "https://gobigorgohome-eight.vercel.app",
+    githubUrl: "https://github.com/NemoCode-3011/go-big-or-go-home",
+  },
+  {
+    slug: "de-prime-barbers",
+    name: "De Prime Barbers",
+    industry: "Grooming / Local business",
+    label: "Built for a family barbershop",
+    problem:
+      "On a phone, customers want two answers: what does it cost, and when can I come in? Every extra step between those answers loses a booking.",
+    solution:
+      "One fast page with every service and price in plain view, and a button that opens WhatsApp with the booking message already written.",
+    cardImage: "/work/depp.webp",
+    cardImageAlt: "De Prime Barbers website homepage",
+    metric: { label: "Lighthouse performance", value: "90 / 100" },
+    summary:
+      "A one-page website for a family-run barbershop that turns phone visitors into WhatsApp bookings.",
+    brief:
+      "De Prime is a family-run barbershop. It needed a website with the shop's personality that also works like a front desk: show the services, show the prices, and get people booked without the back-and-forth.",
+    approach:
+      "Bold contrast and confident type give the shop its character, while the page follows the order a customer thinks in: what they offer, what it costs, where they are, book now. The booking button writes the WhatsApp message for the customer, so booking takes one tap and the barber gets every request in the app they already use.",
+    outcome:
+      "Live for a real, family-run barbershop. Customers go from finding the shop to sending a booking request in a few taps.",
+    goodFitFor: "Barbers, salons, spas and other appointment-based businesses",
+    service: "landing",
+    services: [
+      "Brand expression",
+      "UX design",
+      "UI design",
+      "Frontend development",
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    heroImage: "/assets/depp.png",
+    gallery: [
+      "/assets/deprime2.png",
+      "/assets/deprime4.png",
+      "/assets/deprime3.png",
+    ],
+    liveUrl: "https://de-prime-barbers.vercel.app/",
+    githubUrl: "https://github.com/NemoCode-3011/de-prime-barbers",
+  },
+  {
+    slug: "knost-and-co",
+    name: "Knost & Co.",
+    industry: "Construction",
+    label: "Concept build",
+    problem:
+      "Construction clients hire firms they trust. Most firm websites hide what they can do under long blocks of text, so visitors leave before that trust is built.",
+    solution:
+      "A landing page that shows capabilities at a glance, walks through the process and past projects in one clear scroll, and ends with a direct way to start a conversation.",
+    cardImage: "/work/knost.webp",
+    cardImageAlt: "Knost & Co. construction website homepage",
+    metric: { label: "Lighthouse performance", value: "89 / 100" },
+    summary:
+      "A construction company website concept built to show capability fast and win trust.",
+    brief:
+      "A concept for a civil engineering firm. The goal was to make the firm's expertise feel real within seconds, without the generic look most construction websites share.",
+    approach:
+      "Clear structure, confident type and a strict order: what the firm does, how it works, what it has built, how to get in touch. Each section answers the next question a serious client would ask.",
+    outcome:
+      "A concept showing how a construction firm can look established online and give serious clients a clear next step.",
+    goodFitFor: "Construction, engineering, architecture and property firms",
+    service: "landing",
+    services: [
+      "Content structure",
+      "UX direction",
+      "Visual design",
+      "Frontend development",
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    heroImage: "/assets/knost.png",
+    gallery: ["/assets/knost2.png", "/assets/knost3.png", "/assets/knost4.png"],
+    liveUrl: "https://knost-and-co.vercel.app/",
+    githubUrl: "https://github.com/NemoCode-3011/knost-and-co",
+  },
+  {
+    slug: "orita",
+    name: "Orita",
+    industry: "Fine dining / Hospitality",
+    label: "Concept build",
+    problem:
+      "People choose a restaurant on feeling. Sites that open with a menu file and opening hours lose the mood that makes someone book a table.",
+    solution:
+      "An image-led site that sets the atmosphere first, with the menu, details and reservation button never more than a tap away.",
+    cardImage: "/work/orita.webp",
+    cardImageAlt: "Orita fine dining website homepage",
+    summary:
+      "A fine-dining website concept that sells the experience first, then makes booking simple.",
+    brief:
+      "A concept for a fine-dining restaurant. The site needed to make guests feel the evening before they arrive, while keeping the practical details, like the menu, location and booking, easy to find.",
+    approach:
+      "Large photography and an editorial layout set the pace of an evening out. Navigation stays simple and the reservation button stays within reach, so the atmosphere never gets in the way of booking.",
+    outcome:
+      "A concept showing how a restaurant can sell the experience and still make booking a table quick.",
+    goodFitFor: "Restaurants, lounges, hotels and event venues",
+    service: "landing",
+    services: [
+      "Strategy",
+      "UX direction",
+      "Visual design",
+      "Frontend development",
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    heroImage: "/assets/orita.png",
+    gallery: ["/assets/orita2.png", "/assets/orita3.png", "/assets/orita4.png"],
+    githubUrl: "https://github.com/NemoCode-3011/Orita-fine-dining",
+  },
+];
+
+export function getProjectBySlug(slug: string | undefined) {
+  return projects.find((project) => project.slug === slug);
+}

@@ -45,36 +45,6 @@ export const caseStudies: CaseStudy[] = [
     githubUrl: "https://github.com/NemoCode-3011/Orita-fine-dining",
   },
   {
-    slug: "arcadia-homes",
-    number: "02",
-    name: "Arcadia Homes",
-    industry: "Property / Real estate",
-    label: "Concept build",
-    summary:
-      "A property website designed to make browsing homes and taking the next step feel clearer.",
-    brief:
-      "The project explored how a property business could present homes, locations, and key information without overwhelming prospective buyers. The priority was clarity, confidence, and a structure that helps visitors move from browsing to enquiry.",
-    approach:
-      "The site uses a calm visual system, spacious layouts, and an information hierarchy that gives listings and property details room to breathe. Important actions remain visible throughout the experience, while content is organised around the questions a buyer is likely to have.",
-    outcome:
-      "A property website concept that demonstrates a clearer, more considered route from discovering a home to making an enquiry.",
-    services: [
-      "Information architecture",
-      "UX design",
-      "UI design",
-      "Frontend development",
-    ],
-    stack: ["React", "TypeScript", "Tailwind CSS"],
-    heroImage: "/assets/arcadia.png",
-    gallery: [
-      "/assets/arcadia2.png",
-      "/assets/arcadia3.png",
-      "/assets/arcadia4.png",
-    ],
-    liveUrl: "https://arcadia-homes-wvni.vercel.app/",
-    githubUrl: "https://github.com/NemoCode-3011/arcadia-homes",
-  },
-  {
     slug: "knost-and-co",
     number: "03",
     name: "Knost & Co",
@@ -121,7 +91,7 @@ export const caseStudies: CaseStudy[] = [
       "Frontend development",
     ],
     stack: ["React", "TypeScript", "Tailwind CSS"],
-    heroImage: "/assets/dprimeimg.png",
+    heroImage: "/assets/depp.png",
     gallery: [
       "/assets/deprime2.png",
       "/assets/deprime4.png",
