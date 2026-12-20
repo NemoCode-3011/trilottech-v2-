@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Button } from "./Button";
 import { Chip } from "./Chip";
 import { Container } from "./Container";
 import { LiveLine } from "./LiveLine";
 import { foundingOffer } from "../data/site";
+import { useSeason } from "../lib/useSeason";
+
+// Only downloaded when it's actually snowing
+const Snow = lazy(() => import("./Snow"));
 
 // One unbroken line: the three logo dots rise, then the line loops into a
 // browser window and trails off. Drawn in a 560 x 520 box.
@@ -28,7 +32,7 @@ const sparkles = [
 ];
 
 // Mobile scores from PageSpeed Insights. Re-test after big changes.
-const pageSpeedScore = 100;
+const pageSpeedScore = 99;
 const pageSpeedUrl =
   "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftrilottechnologies.vercel.app%2F";
 
@@ -41,6 +45,7 @@ export function Hero() {
   }, []);
 
   const { spotsLeft } = foundingOffer;
+  const season = useSeason();
 
   return (
     <section
@@ -48,6 +53,11 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="grain relative isolate flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(60%_60%_at_25%_35%,rgba(17,76,90,0.9)_0%,var(--color-noir)_55%,var(--color-ink)_100%)]"
     >
+      {season === "christmas" && (
+        <Suspense fallback={null}>
+          <Snow />
+        </Suspense>
+      )}
       <Container className="grid flex-1 items-center gap-10 pb-10 pt-32 md:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
           <h1
