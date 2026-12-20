@@ -28,7 +28,7 @@ const sparkles = [
 ];
 
 // Mobile scores from PageSpeed Insights. Re-test after big changes.
-const pageSpeedScore = 99;
+const pageSpeedScore = 100;
 const pageSpeedUrl =
   "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftrilottechnologies.vercel.app%2F";
 
