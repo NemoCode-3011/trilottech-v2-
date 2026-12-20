@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { cn } from "../lib/cn";
 
 type Props = {
-  // primary/secondary sit on dark sections, dark/outlineDark on white ones
-  variant?: "primary" | "secondary" | "dark" | "outlineDark";
+  // primary/secondary/text sit on dark sections; dark/outlineDark on light or yellow ones
+  variant?: "primary" | "secondary" | "text" | "dark" | "outlineDark";
   to?: string;
   href?: string;
   className?: string;
@@ -12,14 +12,17 @@ type Props = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-base px-5 py-3 text-sm font-semibold transition-colors duration-200";
+  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.9375rem] font-bold transition-colors duration-200";
 
 const variants = {
-  primary: "bg-blue text-white hover:bg-blue-hover",
-  secondary: "border border-white/20 text-white hover:bg-white/10",
-  dark: "bg-deep text-white hover:bg-blue",
+  // The yellow pill: one main action per section
+  primary: "bg-yellow text-ink hover:bg-yellow-hover",
+  secondary: "border-[1.5px] border-ice text-ice hover:bg-ice hover:text-ink",
+  // A quiet underlined link, for the second action next to a pill
+  text: "rounded-none px-0 py-0 text-ice underline decoration-[1.5px] underline-offset-[6px] hover:text-yellow",
+  dark: "bg-ink text-yellow hover:bg-noir",
   outlineDark:
-    "border border-deep/20 text-deep hover:bg-deep hover:text-white px-4 py-2 text-xs",
+    "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-ice px-4 py-2 text-xs",
 };
 
 export function Button({

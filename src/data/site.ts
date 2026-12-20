@@ -3,7 +3,7 @@ export const site = {
   shortName: "Trilot",
   email: "trilottechnologies@gmail.com",
   whatsapp: "2348149798764",
-  location: "Nigeria",
+  location: "Ibadan, Nigeria",
   url: "https://trilottechnologies.vercel.app",
   instagram: "https://www.instagram.com/trilottechnologies_/",
   tiktok: "https://www.tiktok.com/@trilottechnologies_",
@@ -26,10 +26,14 @@ export const organizationSchema = {
   url: `${site.url}/`,
   logo: `${site.url}/trilot.png`,
   description:
-    "Trilot designs and hand-codes fast, custom websites and web systems for businesses in Nigeria and beyond.",
+    "Trilot designs and builds fast, custom websites for growing businesses, with a fixed price agreed upfront. Based in Ibadan, Nigeria, working with clients everywhere.",
   email: site.email,
-  address: { "@type": "PostalAddress", addressCountry: "NG" },
-  areaServed: "Nigeria",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ibadan",
+    addressCountry: "NG",
+  },
+  areaServed: ["Nigeria", "Worldwide"],
   founder: {
     "@type": "Person",
     name: founder.name,
@@ -45,6 +49,291 @@ export const navLinks = [
   { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/#about" },
 ];
+
+export const whatsappLink = (message: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+/* ---------------------------------------------------------------------------
+   Offer: packages, founding offer, promises, add-ons, care plans
+   Prices are "from" amounts. The written quote is what a client actually pays.
+--------------------------------------------------------------------------- */
+
+// Update spotsLeft by hand as founding clients sign. At 0 the strip and tags disappear.
+export const foundingOffer = {
+  totalSpots: 3,
+  spotsLeft: 2, // TODO: confirm the real number before launch
+  discount: 0.2,
+};
+
+export type PackageSlug = "launchpad" | "growth" | "commerce";
+
+export type Package = {
+  slug: PackageSlug;
+  name: string;
+  forWho: string;
+  result: string;
+  includes: string[];
+  ngn: number;
+  usd: number;
+  // Founding prices are rounded, so they're written out rather than worked out
+  foundingNgn: number;
+  foundingUsd: number;
+  timeline: string;
+  recommended?: boolean;
+};
+
+export const packages: Package[] = [
+  {
+    slug: "launchpad",
+    name: "Launchpad",
+    forWho: "For getting online properly for the first time.",
+    result: "Customers can find you and message you.",
+    includes: ["Up to 3 pages", "WhatsApp button", "Google-ready"],
+    ngn: 200_000,
+    usd: 750,
+    foundingNgn: 160_000,
+    foundingUsd: 600,
+    timeline: "About 2 weeks",
+  },
+  {
+    slug: "growth",
+    name: "Growth Site",
+    forWho: "For bringing in customers every week.",
+    result: "Customers find you, trust you and book or enquire.",
+    includes: [
+      "Up to 8 pages",
+      "Booking and enquiry forms",
+      "Google Business setup",
+      "Edit it yourself",
+    ],
+    ngn: 550_000,
+    usd: 1_800,
+    foundingNgn: 440_000,
+    foundingUsd: 1_450,
+    timeline: "About 3–4 weeks",
+    recommended: true,
+  },
+  {
+    slug: "commerce",
+    name: "Commerce",
+    forWho: "For selling online or running your business on the web.",
+    result: "Customers buy and pay on your site, day or night.",
+    includes: [
+      "Online store or web app",
+      "Paystack payments",
+      "Customer accounts",
+      "Admin dashboard",
+    ],
+    ngn: 1_000_000,
+    usd: 3_000,
+    foundingNgn: 800_000,
+    foundingUsd: 2_400,
+    timeline: "About 6–8 weeks",
+  },
+];
+
+export const getPackage = (slug: PackageSlug) =>
+  packages.find((p) => p.slug === slug)!;
+
+// TODO: confirm the real yearly domain and hosting cost
+export const yearlyCosts = "about ₦15,000–₦25,000 a year";
+
+export const promises = [
+  {
+    title: "You approve the design",
+    text: "before we write a line of code.",
+  },
+  {
+    title: "Two design rounds",
+    text: "and one round of fixes included in every package.",
+  },
+  {
+    title: "You own it.",
+    text: "Your site, your code, your domain.",
+  },
+  {
+    title: "No hidden costs.",
+    text: `Domain and hosting: ${yearlyCosts}, paid by you. We set it all up.`,
+  },
+];
+
+export type AddOn = {
+  name: string;
+  description: string;
+  ngn: string;
+  usd: string;
+};
+
+export const addOns: AddOn[] = [
+  {
+    name: "Enquiry inbox",
+    description: "Every form and WhatsApp enquiry lands in one place, so none get lost.",
+    ngn: "₦150,000",
+    usd: "$450",
+  },
+  {
+    name: "Smart enquiry inbox",
+    description: "The inbox, plus automatic sorting, reminders and follow-up messages.",
+    ngn: "₦300,000",
+    usd: "$900",
+  },
+  {
+    name: "CRM setup",
+    description: "A ready-made CRM set up around how you sell, with your team trained on it.",
+    ngn: "₦200,000",
+    usd: "$600",
+  },
+  {
+    name: "Website AI assistant",
+    description: "Answers customer questions on your site day and night, in your words.",
+    ngn: "from ₦400,000 + ₦40,000/month",
+    usd: "from $1,500 + $100/month",
+  },
+  {
+    name: "Custom CRM",
+    description: "A system built from scratch around your exact workflow.",
+    ngn: "from ₦1,800,000",
+    usd: "from $4,500",
+  },
+];
+
+export const carePlans = [
+  {
+    name: "Essential Care",
+    includes: "Hosting checks, updates, backups and small fixes",
+    ngn: "₦30,000",
+    usd: "$85",
+  },
+  {
+    name: "Growth Care",
+    includes: "Everything in Essential, plus monthly changes and a short report",
+    ngn: "₦75,000",
+    usd: "$175",
+  },
+];
+
+/* ---------------------------------------------------------------------------
+   How it works: a week-by-week track
+--------------------------------------------------------------------------- */
+
+export const processTrack = [
+  {
+    when: "Day 1 · Free",
+    title: "A 15-minute chat",
+    text: "On WhatsApp or a call. We learn your business, your customers and your goals, then send a fixed quote.",
+    you: "tell us about your business.",
+    pay: "nothing.",
+    chip: "Quote sent ✓",
+  },
+  {
+    when: "Week 1",
+    title: "Design you approve",
+    text: "We design your homepage first. You get two rounds of changes, then you sign it off and we build.",
+    you: "send logo, photos and details.",
+    pay: "50% to start.",
+    chip: "Design signed off ✓",
+  },
+  {
+    when: "Weeks 2–3",
+    title: "We build it",
+    text: "Custom-coded, fast and tested on real phones. You get a private link to watch it come together.",
+    you: "review the preview. One round of fixes included; new ideas get a quick quote.",
+    chip: "Preview link shared ✓",
+  },
+  {
+    when: "Week 4",
+    title: "Launch, then support",
+    text: "We put it live and connect Google and WhatsApp. Update it yourself, or let us handle it for you on a care plan.",
+    you: "share it.",
+    pay: "the other 50%.",
+    chip: "You're live ✓",
+  },
+];
+
+/* ---------------------------------------------------------------------------
+   FAQ, grouped by the worry behind each question
+--------------------------------------------------------------------------- */
+
+export const faqGroups = [
+  {
+    group: "Money",
+    items: [
+      {
+        question: "How much will it really cost?",
+        answer:
+          "The price we agree is the price you pay. Packages start at ₦200,000 ($750), and you get a fixed quote after a free 15-minute chat. Anything extra is quoted before we do it, never after.",
+      },
+      {
+        question: "Do I have to pay everything upfront?",
+        answer:
+          "No. Under ₦1M it's 50% to start and 50% at launch. From ₦1M up it's 50%, 30% when the design is signed off, and 20% at launch.",
+      },
+      {
+        question: "Are there any yearly costs?",
+        answer: `Only your domain and hosting, ${yearlyCosts}, paid directly by you so they're always in your name. Care plans are optional.`,
+      },
+    ],
+  },
+  {
+    group: "Time & process",
+    items: [
+      {
+        question: "How long does it take?",
+        answer:
+          "About 2 weeks for a Launchpad, 3–4 weeks for a Growth Site and 6–8 weeks for Commerce. The clock starts once we have your content.",
+      },
+      {
+        question: "What do I need to give you?",
+        answer:
+          "Your logo, photos and the details of your business. No logo or photos yet? We'll tell you exactly what to get, or help you with it.",
+      },
+      {
+        question: "Do you use AI to build websites?",
+        answer:
+          "We use AI tools to work faster, like any modern studio. Every design and every line of code is checked and finished by a person, and your business information is never put into public AI tools without your say-so.",
+      },
+    ],
+  },
+  {
+    group: "After launch",
+    items: [
+      {
+        question: "Do I own my website?",
+        answer:
+          "Yes. Your domain, your site and your code are yours once the final payment is made.",
+      },
+      {
+        question: "Can I update it myself?",
+        answer:
+          "Yes, we'll show you how. Or let us handle updates for you on a care plan, from ₦30,000 ($85) a month.",
+      },
+      {
+        question: "What if you're not available one day?",
+        answer:
+          "Your site is documented and built with standard tools, so any developer can pick it up. You're never locked in to us.",
+      },
+    ],
+  },
+];
+
+/* ---------------------------------------------------------------------------
+   Ready-written WhatsApp messages, so every button starts the chat for them
+--------------------------------------------------------------------------- */
+
+export const whatsappMessages = {
+  general: "Hi Trilot, I'd like a website for my business.",
+  question: "Hi Trilot, I have a question about getting a website.",
+  package: (name: string) =>
+    `Hi Trilot, I'm interested in the ${name} package. Can we talk?`,
+  project: (name: string) =>
+    `Hi Trilot, I saw ${name} on your site. I'd like something like it for my business.`,
+  notSure: "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
+};
+
+/* ---------------------------------------------------------------------------
+   OLD DATA, still read by sections we haven't rebuilt yet.
+   Delete each block when its section is rebuilt in phase 4.
+--------------------------------------------------------------------------- */
 
 export const services = [
   {
@@ -94,9 +383,6 @@ export const processSteps = [
       "We test security basics and mobile responsiveness, then hand over the keys with a Lighthouse report so you can see the performance for yourself.",
   },
 ];
-
-export const whatsappLink = (message: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const priceList = [
   {

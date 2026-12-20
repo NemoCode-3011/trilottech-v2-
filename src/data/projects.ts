@@ -1,4 +1,4 @@
-
+import type { PackageSlug } from "./site";
 
 export type Project = {
   slug: string;
@@ -23,11 +23,27 @@ export type Project = {
 
   liveUrl?: string;
   githubUrl?: string;
+
+  // How the work is labelled on the site. Only real paying work is "client".
+  kind: "client" | "independent" | "concept";
+  // Short "built for" label on the card, e.g. "Clinics & healthcare"
+  builtFor: string;
+  // One real feature of the site, shown as a tag. Never made-up customer activity.
+  feature: string;
+  // The package a similar site would fall under, for the price anchor
+  packageSlug: PackageSlug;
+  // Client work only: one real result and a quote, once the client agrees to share them
+  result?: string;
+  quote?: { text: string; name: string; role: string };
 };
 
 export const projects: Project[] = [
   {
     slug: "victory-medical-center",
+    kind: "client",
+    builtFor: "Clinics & healthcare",
+    feature: "Call or WhatsApp in one tap",
+    packageSlug: "growth",
     name: "The Victory Medical Center",
     industry: "Healthcare / Hospital",
     label: "Built for a hospital in Ilorin",
@@ -61,9 +77,15 @@ export const projects: Project[] = [
       "/assets/victory4.png",
     ],
     // liveUrl: add once the hospital launches the site
+    // result: "Patients now …", // TODO: one real result once the site has been live a few weeks
+    // quote: { text: "…", name: "…", role: "…, Victory Medical Center" }, // TODO: with their permission
   },
   {
     slug: "go-big-or-go-home",
+    kind: "independent",
+    builtFor: "Online stores",
+    feature: "Paystack payments",
+    packageSlug: "commerce",
     name: "GO BIG OR GO HOME",
     industry: "Gaming / E-commerce",
     label: "Independent build",
@@ -105,9 +127,13 @@ export const projects: Project[] = [
   },
   {
     slug: "de-prime-barbers",
+    kind: "concept",
+    builtFor: "Salons & barbers",
+    feature: "WhatsApp booking",
+    packageSlug: "launchpad",
     name: "De Prime Barbers",
     industry: "Grooming / Local business",
-    label: "Built for a family barbershop",
+    label: "Concept build",
     problem:
       "On a phone, customers want two answers: what does it cost, and when can I come in? Every extra step between those answers loses a booking.",
     solution:
@@ -116,13 +142,13 @@ export const projects: Project[] = [
     cardImageAlt: "De Prime Barbers website homepage",
     metric: { label: "Lighthouse performance", value: "90 / 100" },
     summary:
-      "A one-page website for a family-run barbershop that turns phone visitors into WhatsApp bookings.",
+      "A one-page barbershop website concept that turns phone visitors into WhatsApp bookings.",
     brief:
-      "De Prime is a family-run barbershop. It needed a website with the shop's personality that also works like a front desk: show the services, show the prices, and get people booked without the back-and-forth.",
+      "A concept for a family-run barbershop: a website with the shop's personality that also works like a front desk. Show the services, show the prices, and get people booked without the back-and-forth.",
     approach:
       "Bold contrast and confident type give the shop its character, while the page follows the order a customer thinks in: what they offer, what it costs, where they are, book now. The booking button writes the WhatsApp message for the customer, so booking takes one tap and the barber gets every request in the app they already use.",
     outcome:
-      "Live for a real, family-run barbershop. Customers go from finding the shop to sending a booking request in a few taps.",
+      "A live concept showing how a barbershop can go from a customer finding the shop to a booking request in a few taps.",
     goodFitFor: "Barbers, salons, spas and other appointment-based businesses",
     service: "landing",
     services: [
@@ -143,6 +169,10 @@ export const projects: Project[] = [
   },
   {
     slug: "knost-and-co",
+    kind: "concept",
+    builtFor: "Construction & property",
+    feature: "Project showcase",
+    packageSlug: "launchpad",
     name: "Knost & Co.",
     industry: "Construction",
     label: "Concept build",
@@ -177,6 +207,10 @@ export const projects: Project[] = [
   },
   {
     slug: "orita",
+    kind: "concept",
+    builtFor: "Restaurants & hospitality",
+    feature: "Reservation button",
+    packageSlug: "growth",
     name: "Orita",
     industry: "Fine dining / Hospitality",
     label: "Concept build",

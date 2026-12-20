@@ -1,25 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #050b14;
-  --color-navy: #071b33;
-  --color-surface: #102b49;
-  --color-blue: #0065e1;
-  --color-blue-hover: #0058c7;
-  --color-deep: #051329;
-  --color-blue-text: #3d8bff;
-  --color-green: #01cf11;
-  /* Darker green for the full stops on white sections (the bright one is too faint there) */
-  --color-green-ink: #008a0b;
-  --color-slate: #a9b8cc;
-  --color-slate-ink: #4a5b70;
-  --color-paper: #f3f6fa;
+  /* Trilot palette: deep teal grounds, ice text, yellow for the one thing that matters */
+  --color-ink: #0a1c22;
+  --color-noir: #0e2229;
+  --color-teal: #114c5a;
+  --color-teal-hover: #16606f;
+  --color-ice: #f1f6f4;
+  --color-mint: #d9e8e2;
+  --color-mute: #9fb9b6;
+  --color-yellow: #ffc801;
+  --color-yellow-hover: #ffd63d;
+  /* Muted text that sits on a yellow background */
+  --color-yellow-ink: #5a4800;
+  /* Supporting text on light (ice) sections */
+  --color-teal-ink: #3f5c5e;
   --color-danger: #ff8f8f;
 
-  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --font-body: "Manrope Variable", system-ui, sans-serif;
+  /* Old names, pointed at the new palette so untouched sections still look right.
+     Each one goes once the last component using it is rewritten (phase 6). */
+  --color-navy: var(--color-noir);
+  --color-surface: var(--color-teal);
+  --color-deep: var(--color-noir);
+  --color-blue: var(--color-teal);
+  --color-blue-hover: var(--color-teal-hover);
+  --color-blue-text: var(--color-yellow);
+  --color-green: var(--color-yellow);
+  --color-green-ink: var(--color-teal);
+  --color-slate: var(--color-mute);
+  --color-slate-ink: var(--color-teal-ink);
+  --color-paper: var(--color-ice);
 
-  --radius-base: 0.5rem;
+  --font-display: "Familjen Grotesk Variable", system-ui, sans-serif;
+  --font-body: "Manrope Variable", system-ui, sans-serif;
+  /* Only used for the one handwritten note in Packages */
+  --font-hand: "Nanum Pen Script", cursive;
+
+  --radius-base: 0.375rem;
+
+  --animate-pop: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {
@@ -33,7 +63,7 @@
     margin: 0;
     min-width: 320px;
     background: var(--color-ink);
-    color: #fff;
+    color: var(--color-ice);
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.65;
@@ -45,9 +75,9 @@
   h3 {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
   }
 
   p {
@@ -71,13 +101,34 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-blue-text);
+    outline: 2px solid var(--color-yellow);
     outline-offset: 3px;
   }
 
-  /* On white sections, the light-blue ring is too faint */
+  /* Yellow disappears on light and yellow sections, so use teal there */
   .on-light :focus-visible {
-    outline-color: var(--color-blue);
+    outline-color: var(--color-teal);
+  }
+}
+
+@layer components {
+  /* Soft film grain over a section, so the dark never looks flat and digital.
+     The section needs position: relative (Tailwind's `relative`). */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* The light half of a headline, e.g. "Built to work, <span class='light-word'>not just…</span>" */
+  .light-word {
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: -0.04em;
   }
 }
 
