@@ -1,39 +1,12 @@
 import type { RouteRecord } from "vite-react-ssg";
-import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
-import { Footer } from "./components/Footer";
-import { Navbar } from "./components/Navbar";
+import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
 import CaseStudy from "./pages/CaseStudy";
 import { projects } from "./data/projects";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 
-function ScrollToHash() {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return;
-    }
-    document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [pathname, hash]);
-
-  return null;
-}
-
-function Layout() {
-  return (
-    <>
-      <ScrollToHash />
-      <Navbar />
-      <Outlet />
-      <Footer />
-    </>
-  );
-}
-
+// Only routes live here. Components are in their own files, so fast refresh keeps working.
 export const routes: RouteRecord[] = [
   {
     path: "/",

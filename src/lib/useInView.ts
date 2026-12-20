@@ -12,8 +12,9 @@ export function useInView<T extends Element>(threshold = 0.3) {
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) {
-      setInView(true);
-      return;
+      // Next frame rather than right away, so React doesn't re-render mid-effect
+      const id = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(id);
     }
 
     const observer = new IntersectionObserver(
