@@ -18,28 +18,39 @@ export const founder = {
   website: "https://adeniyitemilade-nine.vercel.app/",
 };
 
+// Tells Google who we are: the business (logo, contact) and the site name to show in results
 export const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  alternateName: site.shortName,
-  url: `${site.url}/`,
-  logo: `${site.url}/trilot.png`,
-  description:
-    "Trilot designs and builds fast, custom websites for growing businesses, with a fixed price agreed upfront. Based in Ibadan, Nigeria, working with clients everywhere.",
-  email: site.email,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Ibadan",
-    addressCountry: "NG",
-  },
-  areaServed: ["Nigeria", "Worldwide"],
-  founder: {
-    "@type": "Person",
-    name: founder.name,
-    url: founder.website,
-  },
-  sameAs: [site.instagram, site.tiktok, site.facebook],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: site.shortName,
+      alternateName: site.name,
+      url: `${site.url}/`,
+    },
+    {
+      "@type": "ProfessionalService",
+      name: site.name,
+      alternateName: site.shortName,
+      url: `${site.url}/`,
+      logo: `${site.url}/trilot.png`,
+      description:
+        "Trilot designs and builds fast, custom websites for growing businesses, with a fixed price agreed upfront. Based in Ibadan, Nigeria, working with clients everywhere.",
+      email: site.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Ibadan",
+        addressCountry: "NG",
+      },
+      areaServed: ["Nigeria", "Worldwide"],
+      founder: {
+        "@type": "Person",
+        name: founder.name,
+        url: founder.website,
+      },
+      sameAs: [site.instagram, site.tiktok, site.facebook],
+    },
+  ],
 };
 
 export const navLinks = [
