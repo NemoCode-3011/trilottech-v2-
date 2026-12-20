@@ -9,7 +9,9 @@ type Props = {
   href?: string;
   className?: string;
   children: ReactNode;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
+  // Works on all three kinds (link, external link, button), e.g. to close the mobile menu
+  onClick?: () => void;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children" | "onClick">;
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.9375rem] font-bold transition-colors duration-200";
@@ -31,13 +33,14 @@ export function Button({
   href,
   className,
   children,
+  onClick,
   ...rest
 }: Props) {
   const classes = cn(base, variants[variant], className);
 
   if (to) {
     return (
-      <Link to={to} className={classes}>
+      <Link to={to} className={classes} onClick={onClick}>
         {children}
       </Link>
     );
@@ -49,6 +52,7 @@ export function Button({
       <a
         href={href}
         className={classes}
+        onClick={onClick}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {children}
@@ -58,7 +62,7 @@ export function Button({
   }
 
   return (
-    <button className={classes} {...rest}>
+    <button className={classes} onClick={onClick} {...rest}>
       {children}
     </button>
   );

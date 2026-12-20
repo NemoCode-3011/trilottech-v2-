@@ -4,7 +4,7 @@ import { Seo } from "../components/Seo";
 
 export default function NotFound() {
   return (
-    <main id="main" className="bg-ink pb-24 pt-32 md:pb-32 md:pt-48">
+    <main id="main" className="grain relative flex min-h-[80svh] items-center bg-ink pb-24 pt-32 md:pt-40">
       <Seo
         title="Page not found"
         description="This page doesn’t exist."
@@ -12,18 +12,16 @@ export default function NotFound() {
         noindex
       />
       <Container>
-        <p className="text-sm font-semibold text-blue-text">404</p>
-        <h1 className="mt-4 text-4xl font-semibold md:text-5xl">
-          We couldn’t find that page<span className="text-green">.</span>
+        <p className="text-sm font-bold uppercase tracking-[0.04em] text-yellow">404</p>
+        <h1 className="mt-4 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">
+          We couldn’t find that page<span className="text-yellow">.</span>
         </h1>
-        <p className="mt-6 max-w-md text-base leading-relaxed text-slate md:text-lg">
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-mint">
           The link may be old or mistyped. Head back home and we’ll point you
           in the right direction.
         </p>
         <div className="mt-8">
-          <Button to="/" className="px-6 py-3.5">
-            Back to home
-          </Button>
+          <Button to="/">Back to home &rarr;</Button>
         </div>
       </Container>
     </main>

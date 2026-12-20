@@ -1,8 +1,8 @@
 import { Hero } from "../components/Hero";
-import { Process } from "../components/Process";
-import { Services } from "../components/Services";
 import { Work } from "../components/Work";
-import { Pricing } from "../components/Pricing";
+import { Packages } from "../components/Packages";
+import { Process } from "../components/Process";
+import { About } from "../components/About";
 import { Faq } from "../components/Faq";
 import { ContactCta } from "../components/ContactCta";
 import { Seo } from "../components/Seo";
@@ -12,18 +12,17 @@ export default function Home() {
   return (
     <main id="main">
       <Seo
-        title="Trilot Technologies | Custom websites and web systems"
-        description="Trilot designs and hand-codes fast, custom websites and web systems for businesses in Nigeria and beyond. Ask for a clear, fixed-price quote."
+        title="Trilot Technologies | Custom websites for growing businesses"
+        description="Trilot designs and builds fast, custom websites that bring customers in, with a fixed price agreed upfront. Based in Ibadan, Nigeria, working with clients everywhere."
         path="/"
         jsonLd={organizationSchema}
       />
+      {/* Proof, then price, then process, then the person, then the doubts, then the ask */}
       <Hero />
-      {/* Proof first, then how we work, then what we offer.
-          This order also keeps the dark and light sections alternating. */}
       <Work />
+      <Packages />
       <Process />
-      <Services />
-      <Pricing />
+      <About />
       <Faq />
       <ContactCta />
     </main>

@@ -89,7 +89,7 @@ export function ImageViewer({ images, index, onChange }: Props) {
             <ChevronRight size={24} aria-hidden="true" />
             <span className="sr-only">Next image</span>
           </button>
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-slate">
+          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-mute">
             {index !== null && `${index + 1} / ${images.length}`}
           </p>
         </>

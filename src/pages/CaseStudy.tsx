@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "../components/Button";
 import { Container } from "../components/Container";
-import { ContactCta } from "../components/ContactCta";
 import { ImageViewer } from "../components/ImageViewer";
 import { Seo } from "../components/Seo";
-import { projects, getProjectBySlug } from "../data/projects";
-import { carePlan, whatsappLink } from "../data/site";
+import { getProjectBySlug, kindLabel, projects } from "../data/projects";
+import { carePlans, getPackage, whatsappLink, whatsappMessages } from "../data/site";
+import { formatPrice } from "../lib/money";
 import NotFound from "./NotFound";
 
 export default function CaseStudy({ slug }: { slug: string }) {
@@ -15,6 +15,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
   // Which image is open in the viewer (null = none)
   const [viewing, setViewing] = useState<number | null>(null);
   if (!study) return <NotFound />;
+
+  const pkg = getPackage(study.packageSlug);
 
   // Hero first, then the gallery, so the viewer can step through them in page order
   const images = [
@@ -45,31 +47,38 @@ export default function CaseStudy({ slug }: { slug: string }) {
       />
 
       {/* Intro on dark */}
-      <section className="bg-ink pb-16 pt-32 md:pb-20 md:pt-40">
+      <section className="grain relative bg-ink pb-16 pt-32 md:pb-20 md:pt-40">
         <Container>
           <Link
             to="/#work"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-mute hover:text-ice"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             All work
           </Link>
 
-          <p className="mt-10 text-sm font-semibold text-blue-text">
-            {study.industry}
-          </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold md:text-6xl">
-            {study.name}
-            <span className="text-green">.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate md:text-lg">
-            {study.summary}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="rounded-base border border-white/20 px-2.5 py-0.5 text-sm font-semibold text-slate">
-              {study.label}
+          <p className="mt-10 text-[0.8125rem] font-bold uppercase tracking-[0.03em] text-yellow">
+            Built for {study.builtFor}
+            <span className="ml-2 font-medium normal-case tracking-normal text-mute">
+              · {kindLabel[study.kind]}
             </span>
+          </p>
+          <h1 className="mt-4 max-w-4xl text-[clamp(2.75rem,6vw,5rem)]">
+            {study.name}
+            <span className="text-yellow">.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mint">{study.summary}</p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <span className="rounded-full bg-yellow px-3 py-1.5 text-[0.8125rem] font-bold text-ink">
+              {study.feature}
+            </span>
+            {study.liveUrl && (
+              <Button href={study.liveUrl} variant="text">
+                {study.kind === "client" ? "Visit the live site" : "Open the live demo"}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Button>
+            )}
           </div>
 
           {/* Keeps the screenshot's own shape, so nothing gets zoomed.
@@ -84,7 +93,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               alt={images[0].alt}
               width={1600}
               height={900}
-              className="h-auto max-h-[80vh] w-full rounded-base border border-white/10 bg-surface object-cover object-top"
+              className="h-auto max-h-[80vh] w-full rounded-md border border-ice/10 bg-teal object-cover object-top"
             />
             <span className="sr-only">View larger</span>
           </button>
@@ -92,59 +101,56 @@ export default function CaseStudy({ slug }: { slug: string }) {
       </section>
 
       {/* Story on light */}
-      <section className="on-light bg-white py-20 text-ink md:py-28">
+      <section className="on-light bg-ice py-20 text-ink md:py-28">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
             <div className="space-y-12 lg:col-span-8">
               {sections.map((section) => (
                 <div key={section.heading}>
-                  <h2 className="text-2xl font-semibold md:text-3xl">
-                    {section.heading}
-                    <span className="text-green-ink">.</span>
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-slate-ink md:text-lg">
-                    {section.text}
-                  </p>
+                  <h2 className="text-[clamp(1.75rem,3vw,2.25rem)]">{section.heading}</h2>
+                  <p className="mt-4 text-lg leading-relaxed text-teal-ink">{section.text}</p>
                 </div>
               ))}
+
+              {study.result && (
+                <p className="font-display text-2xl font-bold tracking-tight">{study.result}</p>
+              )}
+              {study.quote && (
+                <blockquote className="border-l-4 border-yellow pl-5 text-xl leading-snug">
+                  “{study.quote.text}”
+                  <footer className="mt-3 text-sm text-teal-ink">
+                    {study.quote.name}, {study.quote.role}
+                  </footer>
+                </blockquote>
+              )}
             </div>
 
             <aside className="space-y-8 lg:col-span-4">
-              <div>
-                <h2 className="text-sm font-semibold">Good fit for</h2>
-                <p className="mt-3 text-base text-slate-ink">
-                  {study.goodFitFor}
-                </p>
-              </div>
-              <div>
-                <h2 className="text-sm font-semibold">What we did</h2>
-                <ul className="mt-3 space-y-1 text-base text-slate-ink">
-                  {study.services.map((service) => (
-                    <li key={service}>{service}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2 className="text-sm font-semibold">Built with</h2>
-                <ul className="mt-3 space-y-1 text-base text-slate-ink">
-                  {study.stack.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-              </div>
+              {[
+                { title: "Good fit for", items: [study.goodFitFor] },
+                { title: "What we did", items: study.services },
+                { title: "Built with", items: study.stack },
+              ].map((block) => (
+                <div key={block.title}>
+                  <h2 className="font-body text-[0.8125rem] font-bold uppercase tracking-[0.05em] text-teal">
+                    {block.title}
+                  </h2>
+                  <ul className="mt-3 space-y-1 text-base text-teal-ink">
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
               <div className="flex flex-col items-start gap-3">
                 {study.liveUrl && (
-                  <Button href={study.liveUrl} variant="dark" className="px-5 py-3">
-                    View live site
+                  <Button href={study.liveUrl} variant="dark">
+                    {study.kind === "client" ? "Visit the live site" : "Open the live demo"}
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Button>
                 )}
                 {study.githubUrl && (
-                  <Button
-                    href={study.githubUrl}
-                    variant="outlineDark"
-                    className="px-5 py-3"
-                  >
+                  <Button href={study.githubUrl} variant="outlineDark" className="px-5 py-3 text-sm">
                     See the code
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Button>
@@ -168,7 +174,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                   width={1200}
                   height={750}
                   loading="lazy"
-                  className={`h-auto w-full rounded-base border border-ink/10 bg-paper object-cover object-top ${
+                  className={`h-auto w-full rounded-md border border-ink/10 bg-mint object-cover object-top ${
                     i === 0 ? "aspect-video" : "aspect-16/10"
                   }`}
                 />
@@ -178,34 +184,25 @@ export default function CaseStudy({ slug }: { slug: string }) {
           </div>
 
           {/* Turn interest into a conversation while it's warm */}
-          <div className="mt-20 rounded-base bg-paper p-8 md:p-12">
-            <h2 className="text-3xl font-semibold md:text-4xl">
-              Want something like this for your business
-              <span className="text-green-ink">?</span>
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-ink md:text-lg">
-              Tell us what you run and what you need. You'll get a reply within
-              one working day and a fixed-price proposal once the scope is
-              clear. After launch, our care plan (from {carePlan.ngn} a month)
-              keeps the site updated and looked after.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button
-                to={`/start-project?service=${study.service}`}
-                variant="dark"
-                className="px-6 py-3.5"
-              >
-                Get a clear quote
+          <div className="on-dark mt-20 grid items-center gap-8 rounded-md bg-ink p-8 text-ice md:p-12 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+              <h2 className="text-[clamp(2rem,3.6vw,3rem)]">
+                Want one like this <span className="light-word">for your business?</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-mint">
+                A site like this is our{" "}
+                <strong className="font-semibold text-ice">{pkg.name}</strong> package: from{" "}
+                <strong className="font-semibold text-ice">{formatPrice(pkg.ngn, "ngn")}</strong>{" "}
+                ({formatPrice(pkg.usd, "usd")}), {pkg.timeline.toLowerCase()}. After launch, care
+                plans from {carePlans[0].ngn} a month keep it looked after.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-4 lg:items-end">
+              <Button href={whatsappLink(whatsappMessages.project(study.name))}>
+                Chat on WhatsApp &rarr;
               </Button>
-              <Button
-                href={whatsappLink(
-                  `Hi Trilot, I saw your ${study.name} project and I'd like something similar for my business.`,
-                )}
-                variant="outlineDark"
-                className="px-6 py-3.5 text-sm"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                Chat on WhatsApp
+              <Button to={`/start-project?package=${pkg.slug}`} variant="text">
+                Or fill in the form
               </Button>
             </div>
           </div>
@@ -216,23 +213,19 @@ export default function CaseStudy({ slug }: { slug: string }) {
             className="group mt-20 flex items-center justify-between gap-6 border-t border-ink/15 pt-10"
           >
             <span>
-              <span className="block text-sm font-semibold text-slate-ink">
-                Next project
-              </span>
-              <span className="mt-1 block font-display text-3xl font-semibold transition-colors group-hover:text-blue md:text-4xl">
+              <span className="block text-sm font-semibold text-teal-ink">Next project</span>
+              <span className="mt-1 block font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight transition-colors group-hover:text-teal">
                 {next.name}
               </span>
             </span>
             <ArrowRight
-              size={28}
+              size={32}
               aria-hidden="true"
               className="shrink-0 transition-transform group-hover:translate-x-1"
             />
           </Link>
         </Container>
       </section>
-
-      <ContactCta />
 
       <ImageViewer images={images} index={viewing} onChange={setViewing} />
     </main>

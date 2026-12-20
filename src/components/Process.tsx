@@ -1,64 +1,83 @@
-import { Button } from "./Button";
+import { Chip } from "./Chip";
 import { Container } from "./Container";
-import { processSteps } from "../data/site";
+import { LiveLine } from "./LiveLine";
+import { SectionHead } from "./SectionHead";
+import { processTrack } from "../data/site";
+import { useInView } from "../lib/useInView";
+
+// A gentle wave across the four steps. Its high points line up with the step dots.
+const trackPath =
+  "M9 9 C 120 40, 230 -20, 344 9 C 460 38, 560 -22, 680 9 C 800 40, 900 -20, 1016 9 C 1100 30, 1180 20, 1240 9";
 
 export function Process() {
+  const { ref, inView } = useInView<HTMLDivElement>(0.3);
+
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="bg-ink py-24 md:py-32"
+      className="grain relative bg-teal py-24 md:py-32"
     >
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
-          {/* Left: stays in place on desktop while the steps scroll */}
-          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <p className="text-sm font-semibold text-blue-text">How we work</p>
+        <SectionHead
+          eyebrow="03 · How it works"
+          id="process-heading"
+          title="No guesswork. You'll know every step."
+          aside={
+            <>
+              A typical <strong className="font-semibold text-ice">Growth Site takes about 3–4 weeks</strong>.
+              You'll always know what's happening, what we need from you and when you pay.
+            </>
+          }
+          asideClassName="text-mint"
+        />
 
-            <h2
-              id="process-heading"
-              className="mt-4 text-4xl font-semibold md:text-5xl"
-            >
-              From message to launch<span className="text-green">.</span>
-            </h2>
+        <div ref={ref} className="relative mt-16 md:mt-24">
+          {/* The line runs across the steps on wider screens */}
+          <LiveLine
+            d={trackPath}
+            viewBox="0 0 1312 60"
+            preserveAspectRatio="none"
+            drawn={inView}
+            duration={2.4}
+            className="absolute inset-x-0 top-0 hidden h-[60px] w-full text-ice md:block"
+          />
 
-            <p className="mt-6 max-w-md text-base leading-relaxed text-slate md:text-lg">
-              Our three-step path is designed to keep things clear and your
-              project moving forward.
-            </p>
-          </div>
-
-          {/* Right: the steps */}
-          <div className="lg:col-span-7">
-            <ol className="border-t border-white/10">
-              {processSteps.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="grid grid-cols-[3rem_1fr] gap-4 border-b border-white/10 py-8 md:grid-cols-[4.5rem_1fr] md:py-10"
-                >
-                  <span className="pt-1 font-display text-lg font-semibold text-blue-text md:text-xl">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <div>
-                    <h3 className="text-2xl font-semibold md:text-3xl">
-                      {step.title}
-                    </h3>
-
-                    <p className="mt-3 max-w-xl text-base leading-relaxed text-slate md:text-lg">
-                      {step.description}
-                    </p>
-                  </div>
+          <ol className="grid gap-12 border-l-2 border-ice/30 pl-7 md:grid-cols-4 md:gap-8 md:border-l-0 md:pl-0 md:pt-[70px]">
+            {processTrack.map((step, i) => {
+              const last = i === processTrack.length - 1;
+              return (
+                <li key={step.title} className="relative">
+                  {/* Each step's dot sits on the line: on the left edge on phones, on the wave above */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[2.3rem] top-1 size-[18px] rounded-full md:left-0 md:-top-[70px] ${last ? "bg-yellow" : "bg-ice"}`}
+                  />
+                  <p className="text-[0.8125rem] font-bold uppercase tracking-[0.03em] text-yellow">
+                    {step.when}
+                  </p>
+                  <h3 className="mt-2 text-[1.875rem] tracking-tight">{step.title}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-mint">{step.text}</p>
+                  <p className="mt-4 border-t border-ice/20 pt-3 text-sm leading-relaxed text-mint">
+                    <b className="text-ice">You:</b> {step.you}
+                    {step.pay && (
+                      <>
+                        {" "}
+                        <b className="text-ice">Pay:</b> {step.pay}
+                      </>
+                    )}
+                  </p>
+                  <Chip
+                    title={step.chip}
+                    tone={i % 2 ? "yellow" : "light"}
+                    show={inView}
+                    delay={0.6 + i * 0.6}
+                    className="mt-4 text-[0.8125rem]"
+                  />
                 </li>
-              ))}
-            </ol>
-
-            <div className="mt-10">
-              <Button to="/start-project" className="px-6 py-3.5">
-                Get a clear quote
-              </Button>
-            </div>
-          </div>
+              );
+            })}
+          </ol>
         </div>
       </Container>
     </section>

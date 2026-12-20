@@ -1,167 +1,162 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "./Button";
+import { Chip } from "./Chip";
 import { Container } from "./Container";
-import { projects, type Project } from "../data/projects";
-
-function ProjectTag({ label }: { label: string }) {
-  return (
-    <span className="inline-block rounded-base border border-ink/15 px-2.5 py-0.5 text-sm font-semibold text-slate-ink">
-      {label}
-    </span>
-  );
-}
-
-function ProjectLinks({
-  project,
-  variant,
-}: {
-  project: Project;
-  variant: "dark" | "outlineDark";
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-5">
-      {project.liveUrl && (
-        <Button href={project.liveUrl} variant={variant} className="px-5 py-3">
-          View live site
-          <span className="sr-only">: {project.name}</span>
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </Button>
-      )}
-      <Link
-        to={`/work/${project.slug}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-blue underline underline-offset-4 hover:text-ink"
-      >
-        Read the case study
-        <span className="sr-only">: {project.name}</span>
-        <ArrowRight size={16} aria-hidden="true" />
-      </Link>
-    </div>
-  );
-}
-
-function ProblemAndSolution({ project }: { project: Project }) {
-  return (
-    <>
-      <p>
-        <strong className="text-ink">The problem:</strong> {project.problem}
-      </p>
-      <p>
-        <strong className="text-ink">What we built:</strong> {project.solution}
-      </p>
-    </>
-  );
-}
+import { SectionHead } from "./SectionHead";
+import { kindLabel, projects } from "../data/projects";
+import { getPackage, whatsappLink, whatsappMessages } from "../data/site";
+import { formatPrice, formatShort } from "../lib/money";
+import { useInView } from "../lib/useInView";
 
 export function Work() {
-  const [featured, ...rest] = projects;
-  const hasMetrics = projects.some((p) => p.metric);
+  // The client work leads; our own builds follow as smaller cards
+  const featured = projects.find((p) => p.kind === "client") ?? projects[0];
+  const others = projects.filter((p) => p !== featured);
+  const featuredPackage = getPackage(featured.packageSlug);
+  const { ref, inView } = useInView<HTMLDivElement>(0.35);
 
   return (
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="on-light bg-white py-24 text-ink md:py-32"
+      className="grain relative bg-ink py-24 md:py-32"
     >
       <Container>
-        <p className="text-sm font-semibold text-blue">Work</p>
-
-        <h2
+        <SectionHead
+          eyebrow="01 · Work"
           id="work-heading"
-          className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl"
-        >
-          Builds you can open and test
-          <span className="text-green-ink">.</span>
-        </h2>
+          title={
+            <>
+              Built to work, <span className="light-word">not just to look good.</span>
+            </>
+          }
+          aside={
+            <>
+              Every site here is{" "}
+              <strong className="font-semibold text-ice">designed and coded from scratch</strong>,
+              for clinics, stores, salons and brands. Yours will be too.
+            </>
+          }
+        />
 
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-ink md:text-lg">
-          Some were built for real clients, others are independent builds. Each
-          one is labelled, so you always know which is which.
-        </p>
-
-        {/* Featured project: the first one in projects.ts */}
-        {featured && (
-          <article className="mt-14 md:mt-20">
-            <img
-              src={featured.cardImage}
-              alt={featured.cardImageAlt}
-              width={1200}
-              height={514}
-              loading="lazy"
-              className="aspect-video h-auto w-full rounded-base border border-ink/10 bg-paper object-cover object-top md:aspect-21/9"
-            />
-
-            <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-4">
-                <h3 className="text-3xl font-semibold">{featured.name}</h3>
-                <div className="mt-3">
-                  <ProjectTag label={featured.label} />
-                </div>
-              </div>
-
-              <div className="space-y-3 text-base leading-relaxed text-slate-ink lg:col-span-5">
-                <ProblemAndSolution project={featured} />
-              </div>
-
-              <div className="flex flex-col items-start gap-5 lg:col-span-3">
-                {featured.metric && (
-                  <p className="text-sm text-slate-ink">
-                    {featured.metric.label}
-                    <span className="block text-xl font-semibold text-ink">
-                      {featured.metric.value}
-                    </span>
-                  </p>
-                )}
-                <ProjectLinks project={featured} variant="dark" />
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* The rest, two per row */}
-        <div className="mt-16 grid gap-14 border-t border-ink/15 pt-16 md:grid-cols-2 md:gap-x-10 md:gap-y-16">
-          {rest.map((project) => (
-            <article key={project.slug} className="flex flex-col">
+        {/* The client project gets the stage */}
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.55fr_1fr] lg:gap-16 md:mt-20">
+          <div ref={ref} className="relative">
+            <Link
+              to={`/work/${featured.slug}`}
+              className="block overflow-hidden rounded-md bg-teal"
+              aria-label={`${featured.name} case study`}
+            >
               <img
-                src={project.cardImage}
-                alt={project.cardImageAlt}
-                width={800}
-                height={500}
+                src={featured.cardImage}
+                alt={featured.cardImageAlt}
+                width={1600}
+                height={1000}
                 loading="lazy"
-                className="aspect-16/10 h-auto w-full rounded-base border border-ink/10 bg-paper object-cover object-top"
+                className="aspect-[16/10] w-full object-cover object-left-top transition-transform duration-500 hover:scale-[1.02]"
               />
+            </Link>
+            <Chip
+              title={featured.feature}
+              tone="yellow"
+              show={inView}
+              delay={0.4}
+              className="absolute -bottom-4 right-3 md:-right-5 md:bottom-[18%]"
+            />
+          </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <h3 className="text-2xl font-semibold">{project.name}</h3>
-                <ProjectTag label={project.label} />
-              </div>
+          <div>
+            <p className="text-[0.8125rem] font-bold uppercase tracking-[0.03em] text-yellow">
+              Built for {featured.builtFor}
+              <span className="ml-2 font-medium normal-case tracking-normal text-mute">
+                · {kindLabel[featured.kind]}
+              </span>
+            </p>
+            <h3 className="mt-3 text-[clamp(2rem,3.4vw,2.875rem)]">{featured.name}</h3>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-mint">{featured.summary}</p>
 
-              <div className="mt-4 space-y-2 text-sm leading-relaxed text-slate-ink md:text-base">
-                <ProblemAndSolution project={project} />
-              </div>
+            {featured.result && (
+              <p className="mt-4 font-semibold text-yellow">{featured.result}</p>
+            )}
+            {featured.quote && (
+              <blockquote className="mt-6 border-l-[3px] border-yellow pl-4 text-lg leading-snug">
+                “{featured.quote.text}”
+                <footer className="mt-2 text-sm text-mute">
+                  {featured.quote.name}, {featured.quote.role}
+                </footer>
+              </blockquote>
+            )}
 
-              {project.metric && (
-                <p className="mt-5 text-sm text-slate-ink">
-                  {project.metric.label}:{" "}
-                  <span className="font-semibold text-ink">
-                    {project.metric.value}
-                  </span>
-                </p>
-              )}
-
-              <div className="mt-5">
-                <ProjectLinks project={project} variant="outlineDark" />
-              </div>
-            </article>
-          ))}
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-ice/15 pt-5">
+              <Button href={whatsappLink(whatsappMessages.project(featured.name))}>
+                Want one like this? &rarr;
+              </Button>
+              <Button to={`/work/${featured.slug}`} variant="text">
+                Read the case study
+              </Button>
+            </div>
+            <p className="mt-4 text-sm text-mute">
+              A site like this: {featuredPackage.name}, from{" "}
+              <span className="font-semibold text-ice">
+                {formatPrice(featuredPackage.ngn, "ngn")}
+              </span>
+            </p>
+          </div>
         </div>
 
-        {hasMetrics && (
-          <p className="mt-12 text-sm text-slate-ink">
-            Lighthouse scores measured in October 2026. Results vary between
-            runs and devices.
-          </p>
-        )}
+        {/* Our own builds: honest labels, real features, no made-up activity */}
+        <div className="mt-24 flex flex-wrap items-baseline justify-between gap-2 border-b border-ice pb-3 md:mt-32">
+          <h3 className="text-2xl tracking-tight">Our own builds</h3>
+          <p className="text-sm text-mute">Clickable demos. Open them, try them.</p>
+        </div>
+
+        <ul className="mt-9 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {others.map((project) => {
+            const pkg = getPackage(project.packageSlug);
+            return (
+              <li key={project.slug}>
+                <Link to={`/work/${project.slug}`} className="group flex h-full flex-col">
+                  <div className="overflow-hidden rounded-md bg-teal">
+                    <img
+                      src={project.cardImage}
+                      alt={project.cardImageAlt}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <p className="mt-5 text-xs font-bold uppercase tracking-[0.03em] text-yellow">
+                    For {project.builtFor}
+                  </p>
+                  <h4 className="mt-2 font-display text-2xl font-bold tracking-tight">
+                    {project.name}
+                  </h4>
+                  <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-mint">
+                    {project.summary}
+                  </p>
+                  {/* mt-auto keeps the bottom rows lined up across cards */}
+                  <div className="mt-auto pt-4">
+                    <div className="flex items-center justify-between gap-3 border-t border-ice/15 pt-3">
+                      <span className="rounded-full bg-ice/10 px-2.5 py-1 text-xs font-bold text-mint">
+                        {project.feature}
+                      </span>
+                      <span className="text-[0.8125rem] text-mute">
+                        from <b className="font-semibold text-ice">{formatShort(pkg.ngn, "ngn")}</b>
+                      </span>
+                    </div>
+                  </div>
+                  <span className="mt-3 text-[0.9375rem] font-bold group-hover:text-yellow">
+                    View project &rarr;
+                    <span className="ml-2 text-xs font-medium text-mute">
+                      {kindLabel[project.kind]}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );

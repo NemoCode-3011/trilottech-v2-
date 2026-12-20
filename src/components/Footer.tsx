@@ -1,134 +1,129 @@
 import { Link } from "react-router-dom";
-import { Container } from "./Container";
-import { Logo } from "./Logo";
-import { navLinks, site, whatsappLink } from "../data/site";
-import { MapPin } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { IoMailOutline } from "react-icons/io5";
+import { Container } from "./Container";
+import { Logo } from "./Logo";
+import { site, whatsappLink, whatsappMessages } from "../data/site";
 
-const exploreLinks = [...navLinks, { label: "FAQ", href: "/#faq" }];
+const linkClass = "text-mint transition-colors hover:text-ice";
 
-const linkClass = "text-slate transition-colors hover:text-white";
+const studioLinks = [
+  { label: "Work", to: "/#work" },
+  { label: "Packages", to: "/#packages" },
+  { label: "How it works", to: "/#process" },
+  { label: "About", to: "/#about" },
+  { label: "FAQ", to: "/#faq" },
+];
+
+const otherLinks = [
+  { label: "Start a project", to: "/start-project" },
+  { label: "Add-ons", to: "/add-ons" },
+  { label: "Privacy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
+];
+
+// Only channels you actually post on. Remove any you stop using.
+const socials = [
+  { label: "Instagram", href: site.instagram, Icon: FaInstagram },
+  { label: "TikTok", href: site.tiktok, Icon: FaTiktok },
+  { label: "Facebook", href: site.facebook, Icon: FaFacebook },
+];
+
+function Heading({ children }: { children: string }) {
+  return (
+    <p className="mb-4 text-[0.8125rem] font-bold uppercase tracking-[0.05em] text-yellow">
+      {children}
+    </p>
+  );
+}
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-ink">
-      <Container className="grid gap-12 py-14 md:grid-cols-12 md:py-16">
-        <div className="md:col-span-5">
-          <Link to="/" aria-label="Trilot Technologies home">
-            <Logo />
+    <footer className="bg-ink">
+      <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
+        <div>
+          <Link to="/" aria-label="Trilot home" className="inline-block">
+            <Logo className="h-7 w-auto" />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate">
-            Custom-coded websites and web systems.
-          </p>
-          <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-slate">
-            <MapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-            <span>
-              Remote studio based in {site.location}. Working with clients in
-              Nigeria and beyond.
-            </span>
+          <p className="mt-5 max-w-[22em] text-[0.9375rem] leading-relaxed text-mute">
+            Custom websites for growing businesses. Based in {site.location}, working with
+            clients everywhere.
           </p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-3">
-          <p className="text-sm font-semibold">Explore</p>
-          <ul className="mt-4 space-y-3 text-sm">
-            {exploreLinks.map((link) => (
-              <li key={link.href}>
-                <Link to={link.href} className={linkClass}>
-                  {link.label}
+        <nav aria-label="Studio">
+          <Heading>Studio</Heading>
+          <ul className="space-y-2.5 text-[0.9375rem]">
+            {studioLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className={linkClass}>
+                  {l.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="md:col-span-4">
-          <p className="text-sm font-semibold">Contact</p>
-          <ul className="mt-4 space-y-3 text-sm">
+        <div>
+          <Heading>Contact</Heading>
+          <ul className="space-y-2.5 text-[0.9375rem]">
             <li>
               <a
-                href={whatsappLink(
-                  "Hi Trilot, I’d like to talk about a project.",
-                )}
+                href={whatsappLink(whatsappMessages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${linkClass} inline-flex items-center gap-2`}
               >
                 <FaWhatsapp size={16} aria-hidden="true" focusable="false" />
-                WhatsApp chat
+                WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             <li>
-              <a
-                href={`mailto:${site.email}`}
-                className={`${linkClass} inline-flex items-center gap-2`}
-              >
+              <a href={`mailto:${site.email}`} className={`${linkClass} inline-flex items-center gap-2`}>
                 <IoMailOutline size={16} aria-hidden="true" focusable="false" />
-                {site.email}
+                Email
               </a>
             </li>
-            <li>
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${linkClass} inline-flex items-center gap-2`}
-              >
-                <FaInstagram size={16} aria-hidden="true" focusable="false" />
-                Instagram
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${linkClass} inline-flex items-center gap-2`}
-              >
-                <FaTiktok size={16} aria-hidden="true" focusable="false" />
-                TikTok
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${linkClass} inline-flex items-center gap-2`}
-              >
-                <FaFacebook size={16} aria-hidden="true" focusable="false" />
-                Facebook
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
+            {socials.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${linkClass} inline-flex items-center gap-2`}
+                >
+                  <Icon size={16} aria-hidden="true" focusable="false" />
+                  {label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
+
+        <nav aria-label="More">
+          <Heading>More</Heading>
+          <ul className="space-y-2.5 text-[0.9375rem]">
+            {otherLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className={linkClass}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
 
-      <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-3 py-6 text-sm text-slate sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-ice/10">
+        <Container className="flex flex-col gap-2 py-6 text-[0.8125rem] text-mute sm:flex-row sm:justify-between">
           <p>
-            © <span suppressHydrationWarning>{year}</span> Trilot Technologies.
-            All rights reserved.
+            © <span suppressHydrationWarning>{year}</span> Trilot Technologies
           </p>
-          <ul className="flex gap-6">
-            <li>
-              <Link to="/privacy" className={linkClass}>
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link to="/terms" className={linkClass}>
-                Terms
-              </Link>
-            </li>
-          </ul>
+          <p>Fixed prices · Agreed upfront · You own it</p>
         </Container>
       </div>
     </footer>

@@ -1,0 +1,70 @@
+import { Button } from "../components/Button";
+import { Container } from "../components/Container";
+import { Seo } from "../components/Seo";
+import { addOns, carePlans, whatsappLink } from "../data/site";
+
+// Extras that turn a website into a system that answers, sorts and follows up on customers
+export default function AddOns() {
+  return (
+    <main id="main" className="grain relative bg-ink pb-24 pt-32 md:pb-32 md:pt-40">
+      <Seo
+        title="Add-ons and care plans"
+        description="Enquiry inboxes, CRM setup and website AI assistants you can add to any Trilot website, plus optional monthly care plans."
+        path="/add-ons"
+      />
+      <Container>
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.04em] text-yellow">Add-ons</p>
+        <h1 className="max-w-4xl text-[clamp(2.75rem,6vw,5rem)]">
+          Turn your website <span className="light-word">into a system.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mint">
+          Add any of these to a package, at launch or later. Each one helps you answer, sort and
+          follow up on customers without more work for you.
+        </p>
+
+        <ul className="mt-16 border-t border-ice">
+          {addOns.map((addOn) => (
+            <li
+              key={addOn.name}
+              className="grid gap-4 border-b border-ice/15 py-8 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-10"
+            >
+              <h2 className="text-[1.875rem] tracking-tight">{addOn.name}</h2>
+              <p className="text-base leading-relaxed text-mint">{addOn.description}</p>
+              <div className="md:text-right">
+                <p className="font-display text-2xl font-bold tracking-tight">{addOn.ngn}</p>
+                <p className="text-sm text-mute">{addOn.usd}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-24 text-[clamp(2rem,3.6vw,3rem)]">Care plans</h2>
+        <p className="mt-3 max-w-xl text-base text-mint">
+          Optional, monthly, and you can cancel any time with notice.
+        </p>
+        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          {carePlans.map((plan) => (
+            <li key={plan.name} className="rounded-md bg-teal p-7">
+              <h3 className="text-2xl tracking-tight">{plan.name}</h3>
+              <p className="mt-2 text-[0.9375rem] text-mint">{plan.includes}</p>
+              <p className="mt-6 font-display text-3xl font-bold tracking-tight text-yellow">
+                {plan.ngn}
+                <span className="font-body text-base font-medium text-mint"> a month · {plan.usd}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-ice/15 pt-10">
+          <p className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight">
+            Not sure what you need? <span className="light-word">Ask, and we'll tell you honestly.</span>
+          </p>
+          <Button href={whatsappLink("Hi Trilot, I'd like to ask about the add-ons.")}>
+            Ask on WhatsApp &rarr;
+          </Button>
+        </div>
+      </Container>
+    </main>
+  );
+}
+export const Component = AddOns;

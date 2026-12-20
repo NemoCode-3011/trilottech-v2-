@@ -37,6 +37,13 @@ export type Project = {
   quote?: { text: string; name: string; role: string };
 };
 
+// How each kind of work is labelled wherever it appears
+export const kindLabel: Record<Project["kind"], string> = {
+  client: "Client work",
+  independent: "Independent build",
+  concept: "Concept build",
+};
+
 export const projects: Project[] = [
   {
     slug: "victory-medical-center",

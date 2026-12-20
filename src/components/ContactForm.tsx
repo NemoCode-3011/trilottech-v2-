@@ -4,34 +4,22 @@ import {
   useState,
   type ChangeEvent,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Check, MessageCircle } from "lucide-react";
+import { Check } from "lucide-react";
 import { z } from "zod";
 import { Button } from "./Button";
 import { cn } from "../lib/cn";
-import { services, whatsappLink } from "../data/site";
+import { packages, whatsappLink, whatsappMessages } from "../data/site";
+import { formatShort } from "../lib/money";
 
-const serviceOptions = [
-  ...services.map((s) => ({ value: s.slug, label: s.title })),
-  { value: "unsure", label: "Not sure yet" },
-];
-
-// Optional. They help us reply with something useful instead of more questions.
-const budgetOptions = [
-  "Under ₦250,000",
-  "₦250,000 – ₦500,000",
-  "₦500,000 – ₦1,500,000",
-  "Above ₦1,500,000",
-  "Paying in USD",
-  "Not sure yet",
-];
-
-const timelineOptions = [
-  "As soon as possible",
-  "Within a month",
-  "In 1–3 months",
-  "Just exploring for now",
+const packageOptions = [
+  { value: "unsure", label: "Not sure yet, help me choose" },
+  ...packages.map((p) => ({
+    value: p.slug,
+    label: `${p.name}, from ${formatShort(p.ngn, "ngn")}`,
+  })),
 ];
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -43,6 +31,7 @@ function isEmailOrPhone(value: string) {
   return /^[+\d\s()-]+$/.test(v) && digits.length >= 7 && digits.length <= 15;
 }
 
+// A link we can tap from the email to reply straight away
 function buildReplyLink(contact: string) {
   const value = contact.trim();
   if (emailPattern.test(value)) return `mailto:${encodeURI(value)}`;
@@ -54,19 +43,16 @@ function buildReplyLink(contact: string) {
   }
   return `https://wa.me/${digits}`;
 }
+
 const schema = z.object({
-  name: z.string().trim().min(2, "Please enter your name or company name."),
+  name: z.string().trim().min(2, "Please enter your name."),
+  business: z.string().trim().min(2, "Please enter your business name."),
   contact: z
     .string()
     .trim()
-    .refine(isEmailOrPhone, "Enter a valid email or WhatsApp number."),
-  service: z.string().min(1, "Please choose one option."),
-  details: z
-    .string()
-    .trim()
-    .min(20, "Tell us a little more, at least a sentence or two."),
-  budget: z.string(),
-  timeline: z.string(),
+    .refine(isEmailOrPhone, "Enter a valid WhatsApp number or email."),
+  package: z.string(),
+  details: z.string().trim(),
 });
 
 type Values = z.infer<typeof schema>;
@@ -74,38 +60,24 @@ type Errors = Partial<Record<keyof Values, string>>;
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputBase =
-  "mt-2 w-full rounded-base border bg-transparent px-4 py-3 text-base text-white placeholder:text-slate/60 focus:border-blue-text";
-
-function describe(id: string, hasHint: boolean, error?: string) {
-  const ids = [hasHint ? `${id}-hint` : "", error ? `${id}-error` : ""]
-    .filter(Boolean)
-    .join(" ");
-  return ids || undefined;
-}
+  "mt-2 w-full rounded-base border bg-ice/[0.06] px-4 py-3 text-base text-ice placeholder:text-mute/60 focus:border-yellow focus:outline-none";
 
 function Field({
   id,
   label,
-  hint,
   error,
   children,
 }: {
   id: string;
   label: string;
-  hint?: string;
   error?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-[0.8125rem] font-semibold text-mint">
         {label}
       </label>
-      {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-slate">
-          {hint}
-        </p>
-      )}
       {children}
       {error && (
         <p id={`${id}-error`} className="mt-2 text-sm text-danger">
@@ -116,36 +88,42 @@ function Field({
   );
 }
 
+function labelFor(value: string) {
+  return packageOptions.find((o) => o.value === value)?.label ?? "Not sure yet";
+}
+
+// If sending fails, the same details go to WhatsApp instead, so the lead isn't lost
 function buildWhatsappMessage(values: Values) {
-  const label =
-    serviceOptions.find((o) => o.value === values.service)?.label ?? "";
   return [
-    "Hi Trilot, I’d like a quote.",
+    "Hi Trilot, I'd like a price for a website.",
     `Name: ${values.name}`,
+    `Business: ${values.business}`,
     `Reply to: ${values.contact}`,
-    label && `Project: ${label}`,
-    values.budget && `Budget: ${values.budget}`,
-    values.timeline && `Timeline: ${values.timeline}`,
+    `Interested in: ${labelFor(values.package)}`,
     values.details && `Details: ${values.details.slice(0, 800)}`,
   ]
     .filter(Boolean)
     .join("\n");
 }
 
-export function ContactForm() {
+type ContactFormProps = {
+  // The start-project page adds an optional "anything else?" box
+  showDetails?: boolean;
+};
+
+export function ContactForm({ showDetails = false }: ContactFormProps) {
   const [params] = useSearchParams();
-  const fromQuery = params.get("service") ?? "";
-  const initialService = serviceOptions.some((o) => o.value === fromQuery)
+  const fromQuery = params.get("package") ?? "";
+  const initialPackage = packageOptions.some((o) => o.value === fromQuery)
     ? fromQuery
-    : "";
+    : "unsure";
 
   const emptyValues: Values = {
     name: "",
+    business: "",
     contact: "",
-    service: initialService,
+    package: initialPackage,
     details: "",
-    budget: "",
-    timeline: "",
   };
 
   const [values, setValues] = useState<Values>(emptyValues);
@@ -163,10 +141,9 @@ export function ContactForm() {
     setErrors((e) => ({ ...e, [key]: undefined }));
   }
 
-  function onText(
-    key: "name" | "contact" | "details",
-  ): (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void {
-    return (e) => update(key, e.target.value);
+  function onText(key: "name" | "business" | "contact" | "details") {
+    return (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      update(key, e.target.value);
   }
 
   async function onSubmit(e: FormEvent) {
@@ -187,13 +164,7 @@ export function ContactForm() {
         if (!next[key]) next[key] = issue.message;
       }
       setErrors(next);
-
-      const firstKey = Object.keys(next)[0];
-      const targetId =
-        firstKey === "service"
-          ? `service-${serviceOptions[0].value}`
-          : firstKey;
-      document.getElementById(targetId)?.focus();
+      document.getElementById(Object.keys(next)[0])?.focus();
       return;
     }
 
@@ -202,8 +173,7 @@ export function ContactForm() {
     try {
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const autoReplyTemplateId = import.meta.env
-        .VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID;
+      const autoReplyTemplateId = import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
       // A missing key is a failure, never a fake success.
@@ -212,10 +182,7 @@ export function ContactForm() {
       }
 
       const { default: emailjs } = await import("@emailjs/browser");
-
-      const serviceLabel =
-        serviceOptions.find((o) => o.value === parsed.data.service)?.label ??
-        parsed.data.service;
+      const packageLabel = labelFor(parsed.data.package);
       const isEmail = emailPattern.test(parsed.data.contact);
 
       // Rejects on any non-200 response, so success below is real.
@@ -224,13 +191,14 @@ export function ContactForm() {
         templateId,
         {
           name: parsed.data.name,
+          business: parsed.data.business,
           contact: parsed.data.contact,
           contact_type: isEmail ? "Email" : "WhatsApp / phone",
           reply_link: buildReplyLink(parsed.data.contact),
-          service: serviceLabel,
-          details: parsed.data.details,
-          budget: parsed.data.budget || "Not given",
-          timeline: parsed.data.timeline || "Not given",
+          package: packageLabel,
+          // Kept so the old template still shows something until it's updated
+          service: packageLabel,
+          details: parsed.data.details || "Not given",
         },
         { publicKey },
       );
@@ -244,7 +212,7 @@ export function ContactForm() {
             {
               to_email: parsed.data.contact,
               name: parsed.data.name,
-              service: serviceLabel,
+              service: packageLabel,
             },
             { publicKey },
           )
@@ -253,7 +221,7 @@ export function ContactForm() {
 
       setStatus("success");
     } catch (error) {
-      console.error("Quote form failed:", error);
+      console.error("Enquiry form failed:", error);
       setStatus("error");
     }
   }
@@ -267,186 +235,116 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-base bg-surface p-8 md:p-10">
-        <p className="flex items-center gap-2 text-sm font-semibold text-green">
+      <div className="py-4">
+        <p className="flex items-center gap-2 text-sm font-semibold text-yellow">
           <Check size={18} aria-hidden="true" />
-          Request received
+          Sent
         </p>
-        <h2
+        <h3
           ref={successRef}
           tabIndex={-1}
-          className="mt-4 text-3xl font-semibold outline-none md:text-4xl"
+          className="mt-3 text-3xl outline-none"
         >
-          Thanks, we’ve got your request
-          <span className="text-green">.</span>
-        </h2>
-        <p className="mt-4 max-w-md text-base leading-relaxed text-slate">
-          We’ll reply within one working day using the contact details you gave us. If
-          you don’t hear from us, message us on WhatsApp.
+          Thanks, we've got it<span className="text-yellow">.</span>
+        </h3>
+        <p className="mt-3 max-w-md text-base leading-relaxed text-mint">
+          You'll hear back within one working day with a fixed price. If you don't, message us
+          on WhatsApp.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={reset}
-            className="px-5 py-3"
-          >
-            Send another request
-          </Button>
-          <Button
-            href={whatsappLink("Hi Trilot, I just sent a quote request.")}
-            variant="secondary"
-            className="px-5 py-3"
-          >
-            <MessageCircle size={18} aria-hidden="true" />
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href={whatsappLink(whatsappMessages.general)} variant="secondary">
             Chat on WhatsApp
+          </Button>
+          <Button type="button" variant="text" onClick={reset}>
+            Send another
           </Button>
         </div>
       </div>
     );
   }
 
-  return (
-    <form onSubmit={onSubmit} noValidate className="space-y-8">
-      <p className="text-sm text-slate">
-        All fields are required except budget and timeline.
-      </p>
-      <Field id="name" label="Your name or company name" error={errors.name}>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          value={values.name}
-          onChange={onText("name")}
-          aria-invalid={!!errors.name}
-          aria-describedby={describe("name", false, errors.name)}
-          autoComplete="name"
-          className={cn(
-            inputBase,
-            errors.name ? "border-danger" : "border-white/20",
-          )}
-        />
-      </Field>
+  const border = (key: keyof Values) => (errors[key] ? "border-danger" : "border-ice/15");
 
-      <Field
-        id="contact"
-        label="WhatsApp number or email"
-        hint="We’ll reply on whichever you give us."
-        error={errors.contact}
-      >
+  return (
+    <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field id="name" label="Your name" error={errors.name}>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            value={values.name}
+            onChange={onText("name")}
+            placeholder="Ada Okafor"
+            autoComplete="name"
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "name-error" : undefined}
+            className={cn(inputBase, border("name"))}
+          />
+        </Field>
+        <Field id="business" label="Business name" error={errors.business}>
+          <input
+            id="business"
+            name="business"
+            type="text"
+            value={values.business}
+            onChange={onText("business")}
+            placeholder="Ada's Kitchen"
+            autoComplete="organization"
+            aria-invalid={!!errors.business}
+            aria-describedby={errors.business ? "business-error" : undefined}
+            className={cn(inputBase, border("business"))}
+          />
+        </Field>
+      </div>
+
+      <Field id="contact" label="WhatsApp number or email" error={errors.contact}>
         <input
           id="contact"
           name="contact"
           type="text"
           value={values.contact}
           onChange={onText("contact")}
+          placeholder="0803 000 0000"
           aria-invalid={!!errors.contact}
-          aria-describedby={describe("contact", true, errors.contact)}
-          className={cn(
-            inputBase,
-            errors.contact ? "border-danger" : "border-white/20",
-          )}
+          aria-describedby={errors.contact ? "contact-error" : undefined}
+          className={cn(inputBase, border("contact"))}
         />
       </Field>
 
-      <fieldset aria-describedby={errors.service ? "service-error" : undefined}>
-        <legend className="text-sm font-semibold">
-          What are we building for you?
-        </legend>
-        <div className="mt-3 grid gap-3">
-          {serviceOptions.map((option) => (
-            <label
-              key={option.value}
-              className={cn(
-                "flex cursor-pointer items-start gap-3 rounded-base border px-4 py-3 text-base transition-colors",
-                values.service === option.value
-                  ? "border-blue-text bg-blue/10"
-                  : "border-white/20 hover:border-white/40",
-              )}
-            >
-              <input
-                type="radio"
-                id={`service-${option.value}`}
-                name="service"
-                value={option.value}
-                checked={values.service === option.value}
-                onChange={() => update("service", option.value)}
-                className="mt-1 size-4 accent-blue"
-              />
-              <span>{option.label}</span>
-            </label>
+      <Field id="package" label="What do you need?">
+        <select
+          id="package"
+          name="package"
+          value={values.package}
+          onChange={(e) => update("package", e.target.value)}
+          className={cn(inputBase, "border-ice/15 bg-noir")}
+        >
+          {packageOptions.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
           ))}
-        </div>
-        {errors.service && (
-          <p id="service-error" className="mt-2 text-sm text-danger">
-            {errors.service}
-          </p>
-        )}
-      </fieldset>
-
-      <Field
-        id="details"
-        label="Tell us about your business and what you need"
-        error={errors.details}
-      >
-        <textarea
-          id="details"
-          name="details"
-          rows={5}
-          maxLength={2000}
-          value={values.details}
-          onChange={onText("details")}
-          placeholder="For example: I run a small property agency and need a fast website where buyers can enquire."
-          aria-invalid={!!errors.details}
-          aria-describedby={describe("details", false, errors.details)}
-          className={cn(
-            inputBase,
-            errors.details ? "border-danger" : "border-white/20",
-          )}
-        />
+        </select>
       </Field>
 
-      <div className="grid gap-8 sm:grid-cols-2">
-        <Field id="budget" label="Budget (optional)">
-          <select
-            id="budget"
-            name="budget"
-            value={values.budget}
-            onChange={(e) => update("budget", e.target.value)}
-            className={cn(inputBase, "border-white/20 bg-ink")}
-          >
-            <option value="">Choose a range</option>
-            {budgetOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+      {showDetails && (
+        <Field id="details" label="Anything else we should know? (optional)">
+          <textarea
+            id="details"
+            name="details"
+            rows={4}
+            maxLength={2000}
+            value={values.details}
+            onChange={onText("details")}
+            placeholder="For example: I run a bakery and want people to order cakes online."
+            className={cn(inputBase, "border-ice/15")}
+          />
         </Field>
-
-        <Field id="timeline" label="When do you need it? (optional)">
-          <select
-            id="timeline"
-            name="timeline"
-            value={values.timeline}
-            onChange={(e) => update("timeline", e.target.value)}
-            className={cn(inputBase, "border-white/20 bg-ink")}
-          >
-            <option value="">Choose one</option>
-            {timelineOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
+      )}
 
       {/* Honeypot: hidden from people, visible to bots */}
-      <div
-        aria-hidden="true"
-        className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
-      >
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label>
           Leave this field empty
           <input
@@ -461,47 +359,35 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <div
-          role="alert"
-          className="rounded-base border border-danger/40 bg-danger/10 p-5"
-        >
-          <p className="font-semibold text-danger">
-            We couldn’t send your request.
-          </p>
-          <p className="mt-2 text-base leading-relaxed text-slate">
-            Your details are still here. Try again, or send them to us on
-            WhatsApp instead.
+        <div role="alert" className="rounded-base border border-danger/40 bg-danger/10 p-4">
+          <p className="font-semibold text-danger">We couldn't send that.</p>
+          <p className="mt-1 text-[0.9375rem] text-mint">
+            Your details are still here. Try again, or send them on WhatsApp instead.
           </p>
           <Button
             href={whatsappLink(buildWhatsappMessage(values))}
             variant="secondary"
-            className="mt-4 px-5 py-3"
+            className="mt-3 px-5 py-2.5"
           >
-            <MessageCircle size={18} aria-hidden="true" />
             Send on WhatsApp
           </Button>
         </div>
       )}
 
-      <div>
-        <Button
-          type="submit"
-          disabled={status === "sending"}
-          className="w-full px-6 py-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-        >
-          {status === "sending" ? "Sending…" : "Send quote request"}
-        </Button>
-        <p className="mt-4 text-sm text-slate">
-          We only use your details to reply to this request. See our{" "}
-          <Link
-            to="/privacy"
-            className="underline underline-offset-4 hover:text-white"
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-      </div>
+      <Button
+        type="submit"
+        disabled={status === "sending"}
+        className="mt-2 w-full py-4 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending…" : "Send, and get my price →"}
+      </Button>
+      <p className="text-[0.8125rem] text-mute">
+        We only use your details to reply. See our{" "}
+        <Link to="/privacy" className="underline underline-offset-4 hover:text-ice">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }

@@ -41,6 +41,7 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, element: <Home /> },
       { path: "start-project", lazy: () => import("./pages/StartProject") },
+      { path: "add-ons", lazy: () => import("./pages/AddOns") },
       // One fixed route per case study, so each page is pre-rendered at build time
       ...projects.map((project) => ({
         path: `work/${project.slug}`,

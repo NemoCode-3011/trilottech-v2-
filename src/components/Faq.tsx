@@ -1,57 +1,66 @@
-import { MessageCircle, Plus } from "lucide-react";
+import { Button } from "./Button";
 import { Container } from "./Container";
-import { faqs, whatsappLink } from "../data/site";
+import { faqGroups, whatsappLink, whatsappMessages } from "../data/site";
 
 export function Faq() {
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="on-light bg-white py-24 text-ink md:py-32"
+      className="grain relative bg-noir py-24 md:py-32"
     >
-      <Container>
-        <p className="text-sm font-semibold text-blue">FAQ</p>
-
-        <h2
-          id="faq-heading"
-          className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl"
-        >
-          Frequently Asked Questions
-          <span className="text-green-ink">.</span>
-        </h2>
-
-        <div className="mt-14 border-t border-ink/15 md:mt-20">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group border-b border-ink/15">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-xl font-semibold marker:content-none md:py-8 md:text-2xl [&::-webkit-details-marker]:hidden">
-                <span className="max-w-3xl font-display">{faq.question}</span>
-                <Plus
-                  aria-hidden="true"
-                  size={24}
-                  className="mt-1 shrink-0 text-blue transition-transform duration-200 group-open:rotate-45"
-                />
-              </summary>
-
-              <p className="max-w-3xl pb-8 text-base leading-relaxed text-slate-ink md:pb-10 md:text-lg">
-                {faq.answer}
-              </p>
-            </details>
-          ))}
+      <Container className="grid items-start gap-14 lg:grid-cols-[0.8fr_1.4fr] lg:gap-24">
+        {/* Stays in view while you read the questions on big screens */}
+        <div className="lg:sticky lg:top-28">
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.04em] text-yellow">
+            05 · FAQ
+          </p>
+          <h2 id="faq-heading" className="text-[clamp(2.25rem,4.6vw,4rem)]">
+            Straight answers.
+          </h2>
+          <p className="mt-5 max-w-[22em] text-[1.0625rem] leading-relaxed text-mute">
+            The questions every business owner asks before hiring someone to build their website.
+          </p>
+          <div className="mt-8 rounded-md bg-teal p-6">
+            <p className="font-display text-xl font-bold">Still not sure?</p>
+            <p className="mt-1.5 text-[0.9375rem] text-mint">
+              Ask me anything on WhatsApp. You'll get a real answer, usually the same day.
+            </p>
+            <Button href={whatsappLink(whatsappMessages.question)} className="mt-5">
+              Ask on WhatsApp &rarr;
+            </Button>
+          </div>
         </div>
 
-        <p className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-slate-ink">
-          Still have a question?
-          <a
-            href={whatsappLink("Hi Trilot, I have a question about a project.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-blue underline underline-offset-4 hover:text-ink"
-          >
-            <MessageCircle size={16} aria-hidden="true" />
-            Ask us on WhatsApp
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </p>
+        <div className="space-y-12">
+          {faqGroups.map((group) => (
+            <div key={group.group}>
+              <h3 className="border-b border-ice pb-3 font-body text-[0.8125rem] font-bold uppercase tracking-[0.05em] text-yellow">
+                {group.group}
+              </h3>
+              {group.items.map((item, i) => (
+                // The first question of the first group starts open, so people see the format
+                <details
+                  key={item.question}
+                  open={group === faqGroups[0] && i === 0}
+                  className="group border-b border-ice/15"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.375rem] font-semibold leading-snug tracking-tight transition-colors hover:text-yellow [&::-webkit-details-marker]:hidden">
+                    {item.question}
+                    {/* One of the logo's dots: hollow when closed, yellow when open */}
+                    <span
+                      aria-hidden="true"
+                      className="size-4 shrink-0 rounded-full border-2 border-ice transition-colors group-open:border-yellow group-open:bg-yellow"
+                    />
+                  </summary>
+                  <p className="pb-6 pr-4 text-base leading-relaxed text-mint md:pr-16">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
       </Container>
     </section>
   );
