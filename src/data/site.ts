@@ -63,15 +63,10 @@ export const navLinks = [
 export const whatsappLink = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
-/* ---------------------------------------------------------------------------
-   Offer: packages, founding offer, promises, add-ons, care plans
-   Prices are "from" amounts. The written quote is what a client actually pays.
---------------------------------------------------------------------------- */
 
-// Update spotsLeft by hand as founding clients sign. At 0 the strip and tags disappear.
 export const foundingOffer = {
   totalSpots: 3,
-  spotsLeft: 2, // TODO: confirm the real number before launch
+  spotsLeft: 2,
   discount: 0.2,
 };
 

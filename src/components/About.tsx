@@ -33,7 +33,7 @@ export function About() {
             width={800}
             height={1000}
             loading="lazy"
-            className="aspect-[4/5] w-full rounded-md bg-teal object-cover"
+            className="aspect-4/5 w-full rounded-md bg-teal object-cover"
           />
           <span className="absolute bottom-4 left-4 rounded-full bg-yellow px-3 py-1.5 text-[0.8125rem] font-bold text-ink">
             Ibadan, Nigeria · working worldwide

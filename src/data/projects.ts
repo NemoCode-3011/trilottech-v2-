@@ -83,9 +83,7 @@ export const projects: Project[] = [
       "/assets/victory3.webp",
       "/assets/victory4.webp",
     ],
-    // liveUrl: add once the hospital launches the site
-    // result: "Patients now …", // TODO: one real result once the site has been live a few weeks
-    // quote: { text: "…", name: "…", role: "…, Victory Medical Center" }, // TODO: with their permission
+    liveUrl: "https://thevictorymedicalcenter.com/"
   },
   {
     slug: "go-big-or-go-home",
