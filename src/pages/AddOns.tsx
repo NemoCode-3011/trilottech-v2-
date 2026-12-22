@@ -9,7 +9,7 @@ export default function AddOns() {
     <main id="main" className="grain relative bg-ink pb-24 pt-32 md:pb-32 md:pt-40">
       <Seo
         title="Add-ons and care plans"
-        description="Enquiry inboxes, CRM setup and website AI assistants you can add to any Trilot website, plus optional monthly care plans."
+        description="Enquiry inboxes, CRM setup, business dashboards and website AI assistants you can add to any Trilot website, plus optional monthly care plans."
         path="/add-ons"
       />
       <Container>

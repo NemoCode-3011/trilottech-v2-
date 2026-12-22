@@ -5,6 +5,7 @@ import { Button } from "./Button";
 import { Container } from "./Container";
 import { SectionHead } from "./SectionHead";
 import {
+  addOns,
   carePlans,
   foundingOffer,
   packages,
@@ -56,7 +57,7 @@ export function Packages() {
               {foundingOn && (
                 <p className="mt-3 text-sm text-mint">
                   <span className="mr-2 inline-block size-2 rounded-full bg-yellow" aria-hidden="true" />
-                  Founding offer: {discount * 100}% off for our first {totalSpots} clients ·{" "}
+                  Founding prices: {discount * 100}% off for our first {totalSpots} clients ·{" "}
                   {spotsLeft} {spotsLeft === 1 ? "spot" : "spots"} left
                 </p>
               )}
@@ -64,8 +65,9 @@ export function Packages() {
           }
         />
 
-        {/* The packages read like a menu, not three look-alike cards */}
-        <ul className="mt-16 border-t border-ice">
+        {/* One calm card per package: what you get, one price, one button.
+            The recommended one gets a yellow outline instead of a full yellow block. */}
+        <ul className="mt-16 grid gap-6">
           {packages.map((pkg, i) => {
             const pick = pkg.recommended;
             const price = currency === "ngn" ? pkg.ngn : pkg.usd;
@@ -75,74 +77,53 @@ export function Packages() {
               <li
                 key={pkg.slug}
                 className={cn(
-                  "relative grid gap-6 py-9 md:grid-cols-[3rem_1fr_1.5fr] md:items-center lg:grid-cols-[3rem_1fr_1.5fr_0.9fr_auto] lg:gap-8",
-                  pick
-                    ? "-mx-5 mt-12 rounded-sm bg-yellow px-5 text-ink sm:-mx-8 sm:px-8"
-                    : "border-b border-ice/15",
+                  "relative grid gap-5 rounded-2xl p-6 sm:p-8 lg:grid-cols-[3rem_1fr_1.3fr_0.9fr_auto] lg:items-center lg:gap-8",
+                  pick ? "mt-4 border-2 border-yellow bg-noir" : "border border-ice/15",
                 )}
               >
                 {pick && (
-                  <span className="absolute -top-9 left-5 flex items-end gap-1 text-sm font-bold text-yellow sm:left-8 md:left-[calc(3rem+2rem)]">
-                    Where most businesses should start
-                    <svg width="34" height="26" viewBox="0 0 46 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-                      <path d="M4 4 C 10 22, 24 32, 40 34" />
-                      <path d="M30 26 L 41 34 L 30 39" />
-                    </svg>
+                  <span className="absolute -top-3.5 left-6 rounded-full bg-yellow px-3 py-1 text-[0.8125rem] font-bold text-ink sm:left-8">
+                    Where most businesses start
                   </span>
                 )}
 
-                <span className={cn("text-sm md:self-start md:pt-3", pick ? "text-yellow-ink" : "text-mute")}>
-                  0{i + 1}
-                </span>
+                <span className="text-sm text-mute lg:self-start lg:pt-3">0{i + 1}</span>
 
                 <div>
-                  <h3 className="text-[2.25rem] tracking-tight md:text-[2.5rem]">{pkg.name}</h3>
-                  <p className={cn("mt-2 text-[0.9375rem] leading-relaxed", pick ? "text-yellow-ink" : "text-mute")}>
-                    {pkg.forWho}
-                  </p>
+                  <h3 className="text-[2rem] tracking-tight md:text-[2.25rem]">{pkg.name}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-mint">{pkg.result}</p>
                 </div>
 
-                <div>
-                  <p className="font-display text-lg font-semibold leading-snug">{pkg.result}</p>
-                  <ul className={cn("mt-3 grid gap-x-5 gap-y-2 text-[0.9375rem] sm:grid-cols-2", pick ? "text-ink" : "text-mint")}>
-                    {pkg.includes.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check
-                          size={16}
-                          strokeWidth={3}
-                          className={cn("mt-1 shrink-0", pick ? "text-ink" : "text-yellow")}
-                          aria-hidden="true"
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="grid gap-y-2 text-[0.9375rem] text-mint sm:grid-cols-2 sm:gap-x-5">
+                  {pkg.includes.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check size={16} strokeWidth={3} className="mt-1 shrink-0 text-yellow" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
 
+                {/* While founding spots are left, the founding price leads and the normal price is crossed out.
+                    Once spotsLeft hits 0, this quietly goes back to the normal price. */}
                 <div>
-                  <p className={cn("mb-1 text-[0.8125rem]", pick ? "text-yellow-ink" : "text-mute")}>From</p>
-                  <p className="font-display text-[2.5rem] font-bold leading-none tracking-tight">
-                    {formatPrice(price, currency)}
-                  </p>
-                  <p className={cn("mt-2 text-[0.8125rem]", pick ? "text-yellow-ink" : "text-mute")}>
-                    {pkg.timeline}
-                  </p>
-                  {foundingOn && (
-                    <span
-                      className={cn(
-                        "mt-3 inline-block rounded-full px-3 py-1 text-[0.8125rem] font-semibold",
-                        pick ? "bg-ink text-yellow" : "bg-yellow text-ink",
-                      )}
-                    >
-                      Founding: {formatPrice(founding, currency)}
+                  <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-display text-[2.25rem] font-bold leading-none tracking-tight">
+                      {formatPrice(foundingOn ? founding : price, currency)}
                     </span>
-                  )}
+                    {foundingOn && (
+                      <s className="text-[0.9375rem] text-mute">
+                        <span className="sr-only">Normally </span>
+                        {formatPrice(price, currency)}
+                      </s>
+                    )}
+                  </p>
+                  <p className="mt-2 text-[0.8125rem] text-mute">{pkg.timeline}</p>
                 </div>
 
                 <Button
                   href={whatsappLink(whatsappMessages.package(pkg.name))}
-                  variant={pick ? "dark" : "secondary"}
-                  className="w-full whitespace-nowrap lg:w-[16rem]"
+                  variant={pick ? "primary" : "secondary"}
+                  className="w-full whitespace-nowrap lg:w-[15rem]"
                 >
                   Start with {pkg.name} &rarr;
                 </Button>
@@ -161,15 +142,29 @@ export function Packages() {
           ))}
         </ul>
 
-        <div className="mt-14 space-y-2 text-base text-mint">
-          <p>
-            <b className="text-ice">Need more later?</b> Add booking systems, a customer CRM
-            or an AI assistant to any package, from {currency === "ngn" ? "₦150k" : "$450"}.{" "}
-            <Link to="/add-ons" className="font-bold text-ice underline underline-offset-4 hover:text-yellow">
-              See add-ons &rarr;
+        {/* Add-ons, written as what they do for the business, not as tech terms.
+            Only the ones marked "highlight" in site.ts show here; the rest live on /add-ons. */}
+        <div className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h3 className="text-[1.75rem] tracking-tight">Add more when you're ready</h3>
+            <Link to="/add-ons" className="text-[0.9375rem] font-bold text-ice underline underline-offset-4 hover:text-yellow">
+              See all add-ons &rarr;
             </Link>
-          </p>
-          <p className="text-[0.9375rem] text-mute">
+          </div>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {addOns
+              .filter((a) => a.highlight)
+              .map((a) => (
+                <li key={a.name} className="flex flex-col rounded-xl border border-ice/15 p-5">
+                  <p className="font-display text-lg font-bold leading-snug">{a.highlight}</p>
+                  <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-mute">{a.description}</p>
+                  <p className="mt-4 text-[0.8125rem] text-mint">
+                    {a.name} · <span className="font-semibold text-yellow">{currency === "ngn" ? a.ngn : a.usd}</span>
+                  </p>
+                </li>
+              ))}
+          </ul>
+          <p className="mt-6 text-[0.9375rem] text-mute">
             <b className="text-ice">Keep it running:</b> optional care plans from{" "}
             {currency === "ngn" ? carePlans[0].ngn : carePlans[0].usd} a month.
           </p>

@@ -63,7 +63,6 @@ export const navLinks = [
 export const whatsappLink = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
-
 export const foundingOffer = {
   totalSpots: 3,
   spotsLeft: 2,
@@ -167,11 +166,13 @@ export type AddOn = {
   description: string;
   ngn: string;
   usd: string;
+  highlight?: string;
 };
 
 export const addOns: AddOn[] = [
   {
     name: "Enquiry inbox",
+    highlight: "Never miss an enquiry.",
     description: "Every form and WhatsApp enquiry lands in one place, so none get lost.",
     ngn: "₦150,000",
     usd: "$450",
@@ -184,13 +185,22 @@ export const addOns: AddOn[] = [
   },
   {
     name: "CRM setup",
-    description: "A ready-made CRM set up around how you sell, with your team trained on it.",
+    highlight: "Know every customer.",
+    description: "See who bought, when, and who to follow up with, set up around how you sell.",
     ngn: "₦200,000",
     usd: "$600",
   },
   {
+    name: "Business dashboard",
+    highlight: "See your business at a glance.",
+    description: "Sales, bookings and enquiries in one live view, so you know what's working.",
+    ngn: "from ₦350,000",
+    usd: "from $1,000",
+  },
+  {
     name: "Website AI assistant",
-    description: "Answers customer questions on your site day and night, in your words.",
+    highlight: "Answer customers at 2 am.",
+    description: "Replies to customer questions on your site day and night, in your words.",
     ngn: "from ₦400,000 + ₦40,000/month",
     usd: "from $1,500 + $100/month",
   },
@@ -211,7 +221,8 @@ export const carePlans = [
   },
   {
     name: "Growth Care",
-    includes: "Everything in Essential, plus monthly changes and a short report",
+    includes:
+      "Everything in Essential, plus monthly changes and a short report",
     ngn: "₦75,000",
     usd: "$175",
   },
@@ -293,6 +304,11 @@ export const faqGroups = [
           "Your logo, photos and the details of your business. No logo or photos yet? We'll tell you exactly what to get, or help you with it.",
       },
       {
+        question: "I already have a website. Can you rebuild it?",
+        answer:
+          "Yes. We rebuild it from scratch on the package that fits. We move your content and photos over, keep your domain and email working, and redirect your old pages so you don't lose your place on Google. We don't patch existing WordPress or Wix sites.",
+      },
+      {
         question: "Do you use AI to build websites?",
         answer:
           "We use AI tools to work faster, like any modern studio. Every design and every line of code is checked and finished by a person, and your business information is never put into public AI tools without your say-so.",
@@ -332,5 +348,6 @@ export const whatsappMessages = {
     `Hi Trilot, I'm interested in the ${name} package. Can we talk?`,
   project: (name: string) =>
     `Hi Trilot, I saw ${name} on your site. I'd like something like it for my business.`,
-  notSure: "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
+  notSure:
+    "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
 };
