@@ -22,15 +22,15 @@ Founding offer: 20% off for the first 3 clients while spots last.
 
 ## Pages
 
-- [Home](https://trilottechnologies.vercel.app/): services, packages, work, FAQ
-- [Start a project](https://trilottechnologies.vercel.app/start-project): enquiry form
-- [Add-ons](https://trilottechnologies.vercel.app/add-ons): extras and care plans
-- [Go Big or Go Home](https://trilottechnologies.vercel.app/work/go-big-or-go-home): online store (independent build)
-- [De Prime Barbers](https://trilottechnologies.vercel.app/work/de-prime-barbers): barbershop site (concept build)
-- [Knost & Co](https://trilottechnologies.vercel.app/work/knost-and-co): construction company site (concept build)
-- [Orita](https://trilottechnologies.vercel.app/work/orita): fine-dining restaurant site (concept build)
-- [Privacy policy](https://trilottechnologies.vercel.app/privacy)
-- [Terms](https://trilottechnologies.vercel.app/terms)
+- [Home](https://trilottechnologies.com/): services, packages, work, FAQ
+- [Start a project](https://trilottechnologies.com/start-project): enquiry form
+- [Add-ons](https://trilottechnologies.com/add-ons): extras and care plans
+- [Go Big or Go Home](https://trilottechnologies.com/work/go-big-or-go-home): online store (independent build)
+- [De Prime Barbers](https://trilottechnologies.com/work/de-prime-barbers): barbershop site (concept build)
+- [Knost & Co](https://trilottechnologies.com/work/knost-and-co): construction company site (concept build)
+- [Orita](https://trilottechnologies.com/work/orita): fine-dining restaurant site (concept build)
+- [Privacy policy](https://trilottechnologies.com/privacy)
+- [Terms](https://trilottechnologies.com/terms)
 
 ## Contact
 

@@ -7,7 +7,7 @@ export const site = {
   whatsapp: "2348149798764",
   location: "Ibadan, Nigeria",
   // Every canonical link, share card and schema entry is built from this one address
-  url: "https://trilottechnologies.vercel.app", // TODO: change to https://trilottechnologies.com once the domain works
+  url: "https://trilottechnologies.com",
   // The free 15-minute discovery call. Dollar visitors get it as the main button;
   // naira visitors get WhatsApp first, with this offered underneath.
   bookingUrl: "https://cal.com/trilot-technologies-yiphv6/15-minute-website-discovery",

@@ -52,11 +52,13 @@ export default function StartProject() {
               </a>
               {" "}or{" "}
               <a
-                href={site.bookingUrl || `mailto:${site.email}`}
-                {...(site.bookingUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-semibold text-ice underline underline-offset-4 hover:text-yellow"
               >
-                {site.bookingUrl ? "book a 15-min call" : "send us an email"}
+                book a 15-min call
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               .
             </p>

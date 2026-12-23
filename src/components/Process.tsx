@@ -1,8 +1,9 @@
 import { Chip } from "./Chip";
+import { ContactAction } from "./ContactAction";
 import { Container } from "./Container";
 import { LiveLine } from "./LiveLine";
 import { SectionHead } from "./SectionHead";
-import { processTrack } from "../data/site";
+import { processTrack, whatsappMessages } from "../data/site";
 import { useInView } from "../lib/useInView";
 
 // A gentle wave across the four steps. Its high points line up with the step dots.
@@ -79,6 +80,13 @@ export function Process() {
             })}
           </ol>
         </div>
+
+        <ContactAction
+          message={whatsappMessages.general}
+          whatsappLabel="Start your free chat on WhatsApp"
+          callLabel="Book your free 15-min call"
+          className="mt-14"
+        />
       </Container>
     </section>
   );

@@ -6,6 +6,7 @@ import { LiveLine } from "./LiveLine";
 import { foundingOffer, site } from "../data/site";
 import { local, useCurrency } from "../lib/currency";
 import { useSeason } from "../lib/useSeason";
+import { usePrimaryCta } from "../lib/contact";
 
 // Only downloaded when it's actually snowing
 const Snow = lazy(() => import("./Snow"));
@@ -48,6 +49,7 @@ export function Hero() {
   const { spotsLeft } = foundingOffer;
   const season = useSeason();
   const currency = useCurrency();
+  const cta = usePrimaryCta();
 
   return (
     <section
@@ -88,7 +90,9 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Button to="/start-project">Start a project &rarr;</Button>
+            <Button to={cta.to} href={cta.href}>
+              {cta.label} &rarr;
+            </Button>
             <Button to="/#work" variant="text">
               See the work
             </Button>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
-import { IoMailOutline } from "react-icons/io5";
+import { IoMailOutline, IoCalendarOutline } from "react-icons/io5";
 import { Container } from "./Container";
 import { CurrencyToggle } from "./CurrencyToggle";
 import { Logo } from "./Logo";
@@ -79,6 +79,18 @@ export function Footer() {
               >
                 <FaWhatsapp size={16} aria-hidden="true" focusable="false" />
                 WhatsApp
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} inline-flex items-center gap-2`}
+              >
+                <IoCalendarOutline size={16} aria-hidden="true" focusable="false" />
+                Book a 15-min call
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>

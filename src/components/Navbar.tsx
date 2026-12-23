@@ -7,12 +7,15 @@ import { Logo } from "./Logo";
 import { FoundingStrip } from "./FoundingStrip";
 import { navLinks } from "../data/site";
 import { cn } from "../lib/cn";
+import { usePrimaryCta } from "../lib/contact";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   // How many logo dots are filled: one at the top, all three by the end of the page
   const [dots, setDots] = useState(1);
   const [open, setOpen] = useState(false);
+  // "Book a 15-min call" (Cal.com, new tab) for dollar visitors, "Start a project" for naira visitors
+  const cta = usePrimaryCta();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -87,8 +90,8 @@ export function Navbar() {
               ))}
             </nav>
 
-            <Button to="/start-project" className="hidden px-5 py-2.5 md:inline-flex">
-              Start a project
+            <Button to={cta.to} href={cta.href} className="hidden px-5 py-2.5 md:inline-flex">
+              {cta.label}
             </Button>
 
             <button
@@ -126,11 +129,12 @@ export function Navbar() {
               </nav>
 
               <Button
-                to="/start-project"
+                to={cta.to}
+                href={cta.href}
                 className="mt-8 w-full py-4"
                 onClick={() => setOpen(false)}
               >
-                Start a project &rarr;
+                {cta.label} &rarr;
               </Button>
             </Container>
           </div>

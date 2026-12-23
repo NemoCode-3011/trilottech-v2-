@@ -3,22 +3,23 @@ import { site, whatsappLink } from "../data/site";
 import { useCurrency } from "./currency";
 
 // How people are asked to get in touch.
-// Nigerian visitors: WhatsApp first. Everyone else: a call or the form first,
-// with WhatsApp and email offered alongside.
+// Naira visitors: WhatsApp first, with "Or schedule a 15-min call" underneath.
+// Dollar visitors: the 15-min call first, with WhatsApp and the quick form underneath.
 export function useContact(message: string, packageSlug?: PackageSlug) {
   const currency = useCurrency();
-  const whatsapp = whatsappLink(message);
-  const email = `mailto:${site.email}?subject=${encodeURIComponent("New project enquiry")}`;
-  const form = packageSlug ? `/start-project?package=${packageSlug}` : "/start-project";
 
-  if (currency === "ngn") {
-    return { whatsappFirst: true, whatsapp, email, primary: { href: whatsapp } } as const;
-  }
+  return {
+    whatsappFirst: currency === "ngn",
+    whatsapp: whatsappLink(message),
+    booking: site.bookingUrl,
+    form: packageSlug ? `/start-project?package=${packageSlug}` : "/start-project",
+  };
+}
 
-  // Until there's a booking page, the honest first step is the form
-  const primary = site.bookingUrl
+// For the single buttons in the navbar and hero: the call for dollar visitors, the form otherwise
+export function usePrimaryCta() {
+  const currency = useCurrency();
+  return currency === "usd"
     ? { href: site.bookingUrl, label: "Book a 15-min call" }
-    : { to: form, label: "Start a project" };
-
-  return { whatsappFirst: false, whatsapp, email, primary } as const;
+    : { to: "/start-project", label: "Start a project" };
 }
