@@ -1,3 +1,9 @@
 {
-  "cleanUrls": true
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://trilottechnologies.com/:path*",
+      "permanent": true
+    }
+  ]
 }

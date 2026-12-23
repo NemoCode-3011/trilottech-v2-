@@ -1,0 +1,13 @@
+// Hosts the built site on Cloudflare (free plan, commercial use allowed).
+// Cloudflare runs `npm run build`, then serves whatever ends up in dist/.
+{
+  "name": "trilottechnologies",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Pages are pre-rendered as files like start-project.html; this serves them at /start-project
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get our pre-rendered 404 page (dist/404.html), with a proper 404 status
+    "not_found_handling": "404-page"
+  }
+}
