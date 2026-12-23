@@ -3,7 +3,7 @@
     {
       "source": "/:path*",
       "destination": "https://trilottechnologies.com/:path*",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }
