@@ -221,7 +221,8 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
             {
               to_email: parsed.data.contact,
               name: parsed.data.name,
-              service: packageLabel,
+              // The client only needs the package name, not both currencies
+              service: packages.find((p) => p.slug === parsed.data.package)?.name ?? "Help choosing a package",
             },
             { publicKey },
           )
