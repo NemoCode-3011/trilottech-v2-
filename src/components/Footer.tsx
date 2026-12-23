@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { IoMailOutline } from "react-icons/io5";
 import { Container } from "./Container";
+import { CurrencyToggle } from "./CurrencyToggle";
 import { Logo } from "./Logo";
 import { site, whatsappLink, whatsappMessages } from "../data/site";
 
@@ -119,11 +120,13 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-ice/10">
-        <Container className="flex flex-col gap-2 py-6 text-[0.8125rem] text-mute sm:flex-row sm:justify-between">
+        <Container className="flex flex-col gap-4 py-6 text-[0.8125rem] text-mute sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <span suppressHydrationWarning>{year}</span> Trilot Technologies
           </p>
           <p>Fixed prices · Agreed upfront · You own it</p>
+          {/* A second place to switch, for people who never reach the packages */}
+          <CurrencyToggle />
         </Container>
       </div>
     </footer>

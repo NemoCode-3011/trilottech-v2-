@@ -1,8 +1,9 @@
-import { Button } from "./Button";
+import { ContactAction } from "./ContactAction";
 import { Container } from "./Container";
 import { ContactForm } from "./ContactForm";
 import { LiveLine } from "./LiveLine";
-import { foundingOffer, whatsappLink, whatsappMessages } from "../data/site";
+import { foundingOffer, whatsappMessages } from "../data/site";
+import { useCurrency } from "../lib/currency";
 import { useInView } from "../lib/useInView";
 
 // The line comes back one last time and draws the three dots,
@@ -13,6 +14,7 @@ const dotsPath =
 export function ContactCta() {
   const { ref, inView } = useInView<HTMLDivElement>(0.3);
   const { spotsLeft } = foundingOffer;
+  const currency = useCurrency();
 
   return (
     <section
@@ -29,13 +31,14 @@ export function ContactCta() {
             Tell me about your business and I'll send back a fixed price. The first chat is free
             and there's no pressure to go ahead.
           </p>
-          <Button
-            href={whatsappLink(whatsappMessages.general)}
+          <ContactAction
+            message={whatsappMessages.general}
+            whatsappLabel="Chat on WhatsApp"
             variant="dark"
-            className="mt-9 px-8 py-[1.125rem] text-lg"
-          >
-            Chat on WhatsApp &rarr;
-          </Button>
+            tone="onLight"
+            className="mt-9"
+            buttonClassName="px-8 py-[1.125rem] text-lg"
+          />
           <p className="mt-4 flex items-center gap-2 text-sm text-yellow-ink">
             <span className="size-2 rounded-full bg-ink" aria-hidden="true" />
             We reply within one working day
@@ -52,11 +55,12 @@ export function ContactCta() {
           />
         </div>
 
-        {/* For people who'd rather not WhatsApp a stranger: four fields, nothing more */}
+        {/* Four fields, nothing more. For Nigerian visitors it's the backup to WhatsApp;
+            for everyone else it's the main way in */}
         <div className="on-dark rounded-md bg-noir p-7 text-ice sm:p-9">
-          <h3 className="text-2xl">Prefer a form?</h3>
+          <h3 className="text-2xl">{currency === "ngn" ? "Prefer a form?" : "Start a project"}</h3>
           <p className="mb-6 mt-1.5 text-sm text-mute">
-            Four quick questions. We'll reply by WhatsApp or email.
+            Four quick questions. We'll reply by email or WhatsApp.
           </p>
           <ContactForm />
         </div>

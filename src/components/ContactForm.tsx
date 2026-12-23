@@ -12,15 +12,19 @@ import { z } from "zod";
 import { Button } from "./Button";
 import { cn } from "../lib/cn";
 import { packages, whatsappLink, whatsappMessages } from "../data/site";
-import { formatShort } from "../lib/money";
+import { useCurrency } from "../lib/currency";
+import { formatShort, type Currency } from "../lib/money";
 
-const packageOptions = [
-  { value: "unsure", label: "Not sure yet, help me choose" },
-  ...packages.map((p) => ({
-    value: p.slug,
-    label: `${p.name}, from ${formatShort(p.ngn, "ngn")}`,
-  })),
-];
+// Prices in the dropdown follow the visitor's currency
+function packageOptionsFor(currency: Currency) {
+  return [
+    { value: "unsure", label: "Not sure yet, help me choose" },
+    ...packages.map((p) => ({
+      value: p.slug,
+      label: `${p.name}, from ${formatShort(p[currency], currency)}`,
+    })),
+  ];
+}
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -88,8 +92,11 @@ function Field({
   );
 }
 
+// The lead email shows both prices, so it's clear which one the visitor saw
 function labelFor(value: string) {
-  return packageOptions.find((o) => o.value === value)?.label ?? "Not sure yet";
+  const pkg = packages.find((p) => p.slug === value);
+  if (!pkg) return "Not sure yet";
+  return `${pkg.name}, from ${formatShort(pkg.ngn, "ngn")} / ${formatShort(pkg.usd, "usd")}`;
 }
 
 // If sending fails, the same details go to WhatsApp instead, so the lead isn't lost
@@ -114,7 +121,9 @@ type ContactFormProps = {
 export function ContactForm({ showDetails = false }: ContactFormProps) {
   const [params] = useSearchParams();
   const fromQuery = params.get("package") ?? "";
-  const initialPackage = packageOptions.some((o) => o.value === fromQuery)
+  const currency = useCurrency();
+  const packageOptions = packageOptionsFor(currency);
+  const initialPackage = packages.some((p) => p.slug === fromQuery)
     ? fromQuery
     : "unsure";
 

@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "../components/Button";
+import { ContactAction } from "../components/ContactAction";
 import { Container } from "../components/Container";
 import { ImageViewer } from "../components/ImageViewer";
 import { Seo } from "../components/Seo";
 import { getProjectBySlug, kindLabel, projects } from "../data/projects";
-import { carePlans, getPackage, whatsappLink, whatsappMessages } from "../data/site";
+import { carePlans, getPackage, whatsappMessages } from "../data/site";
+import { useCurrency } from "../lib/currency";
 import { formatPrice } from "../lib/money";
 import NotFound from "./NotFound";
 
@@ -14,6 +16,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const study = getProjectBySlug(slug);
   // Which image is open in the viewer (null = none)
   const [viewing, setViewing] = useState<number | null>(null);
+  const currency = useCurrency();
   if (!study) return <NotFound />;
 
   const pkg = getPackage(study.packageSlug);
@@ -31,7 +34,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const index = projects.indexOf(study);
   const next = projects[(index + 1) % projects.length];
 
-  const sections = [
+  // A full story when we have one; otherwise the short three-part version
+  const sections = study.story ?? [
     { heading: "The challenge", text: study.brief },
     { heading: "What we built", text: study.approach },
     { heading: "Where it stands", text: study.outcome },
@@ -68,6 +72,9 @@ export default function CaseStudy({ slug }: { slug: string }) {
             <span className="text-yellow">.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mint">{study.summary}</p>
+          <p className="mt-4 max-w-2xl border-l-2 border-yellow pl-4 text-base text-ice">
+            {study.highlight}
+          </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
             <span className="rounded-full bg-yellow px-3 py-1.5 text-[0.8125rem] font-bold text-ink">
@@ -105,10 +112,26 @@ export default function CaseStudy({ slug }: { slug: string }) {
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
             <div className="space-y-12 lg:col-span-8">
-              {sections.map((section) => (
+              {sections.map((section, i) => (
                 <div key={section.heading}>
-                  <h2 className="text-[clamp(1.75rem,3vw,2.25rem)]">{section.heading}</h2>
-                  <p className="mt-4 text-lg leading-relaxed text-teal-ink">{section.text}</p>
+                  <p className="font-body text-[0.8125rem] font-bold tracking-[0.05em] text-teal">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="mt-1 text-[clamp(1.75rem,3vw,2.25rem)]">{section.heading}</h2>
+                  {typeof section.text === "string" ? (
+                    <p className="mt-4 text-lg leading-relaxed text-teal-ink">{section.text}</p>
+                  ) : (
+                    <ul className="mt-5 space-y-4">
+                      {section.text.map((point) => (
+                        <li
+                          key={point.lead}
+                          className="border-l-2 border-yellow pl-4 text-lg leading-relaxed text-teal-ink"
+                        >
+                          <b className="font-semibold text-ink">{point.lead}</b> {point.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
 
@@ -187,23 +210,30 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <div className="on-dark mt-20 grid items-center gap-8 rounded-md bg-ink p-8 text-ice md:p-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="text-[clamp(2rem,3.6vw,3rem)]">
-                Want one like this <span className="light-word">for your business?</span>
+                Want a high-trust website{" "}
+                <span className="light-word">built around how your customers decide?</span>
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-mint">
                 A site like this is our{" "}
                 <strong className="font-semibold text-ice">{pkg.name}</strong> package: from{" "}
-                <strong className="font-semibold text-ice">{formatPrice(pkg.ngn, "ngn")}</strong>{" "}
-                ({formatPrice(pkg.usd, "usd")}), {pkg.timeline.toLowerCase()}. After launch, care
-                plans from {carePlans[0].ngn} a month keep it looked after.
+                <strong className="font-semibold text-ice">{formatPrice(pkg[currency], currency)}</strong>,{" "}
+                {pkg.timeline.toLowerCase()}. After launch, care plans from {carePlans[0][currency]} a
+                month keep it looked after.
               </p>
             </div>
             <div className="flex flex-col items-start gap-4 lg:items-end">
-              <Button href={whatsappLink(whatsappMessages.project(study.name))}>
-                Chat on WhatsApp &rarr;
-              </Button>
-              <Button to={`/start-project?package=${pkg.slug}`} variant="text">
-                Or fill in the form
-              </Button>
+              {/* Nigerian visitors get WhatsApp first; everyone else gets the form, with WhatsApp and email under it */}
+              <ContactAction
+                message={whatsappMessages.project(study.name)}
+                label="Book a free 15-min chat"
+                packageSlug={pkg.slug}
+                className="lg:items-end"
+              />
+              {currency === "ngn" && (
+                <Button to={`/start-project?package=${pkg.slug}`} variant="text">
+                  Or fill in the form
+                </Button>
+              )}
             </div>
           </div>
 

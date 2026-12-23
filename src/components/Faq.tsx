@@ -1,6 +1,7 @@
-import { Button } from "./Button";
+import { ContactAction } from "./ContactAction";
 import { Container } from "./Container";
-import { faqGroups, whatsappLink, whatsappMessages } from "../data/site";
+import { faqGroups, whatsappMessages } from "../data/site";
+import { local, useCurrency } from "../lib/currency";
 
 // The groups in site.ts keep the questions organised for us,
 // but on the page they read better as one simple list
@@ -13,16 +14,15 @@ function AskBox({ className }: { className?: string }) {
     <div className={`rounded-md bg-teal p-6 ${className ?? ""}`}>
       <p className="font-display text-xl font-bold">Still not sure?</p>
       <p className="mt-1.5 text-[0.9375rem] text-mint">
-        Ask on WhatsApp. You'll get a real answer, usually the same day.
+        Ask us. You'll get a real answer, usually the same day.
       </p>
-      <Button href={whatsappLink(whatsappMessages.question)} className="mt-5">
-        Ask on WhatsApp &rarr;
-      </Button>
+      <ContactAction message={whatsappMessages.question} whatsappLabel="Ask on WhatsApp" className="mt-5" />
     </div>
   );
 }
 
 export function Faq() {
+  const currency = useCurrency();
   return (
     <section
       id="faq"
@@ -58,7 +58,7 @@ export function Faq() {
                   />
                 </summary>
                 <p className="pb-6 pr-4 text-[0.9375rem] leading-relaxed text-mint md:pr-16 md:text-base">
-                  {item.answer}
+                  {local(item.answer, currency)}
                 </p>
               </details>
             ))}

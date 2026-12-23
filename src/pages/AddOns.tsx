@@ -1,10 +1,14 @@
-import { Button } from "../components/Button";
+import { ContactAction } from "../components/ContactAction";
 import { Container } from "../components/Container";
 import { Seo } from "../components/Seo";
-import { addOns, carePlans, whatsappLink } from "../data/site";
+import { addOns, carePlans } from "../data/site";
+import { useCurrency } from "../lib/currency";
 
 // Extras that turn a website into a system that answers, sorts and follows up on customers
 export default function AddOns() {
+  // The visitor's currency leads; the other one sits underneath
+  const currency = useCurrency();
+  const other = currency === "ngn" ? "usd" : "ngn";
   return (
     <main id="main" className="grain relative bg-ink pb-24 pt-32 md:pb-32 md:pt-40">
       <Seo
@@ -31,8 +35,8 @@ export default function AddOns() {
               <h2 className="text-[1.875rem] tracking-tight">{addOn.name}</h2>
               <p className="text-base leading-relaxed text-mint">{addOn.description}</p>
               <div className="md:text-right">
-                <p className="font-display text-2xl font-bold tracking-tight">{addOn.ngn}</p>
-                <p className="text-sm text-mute">{addOn.usd}</p>
+                <p className="font-display text-2xl font-bold tracking-tight">{addOn[currency]}</p>
+                <p className="text-sm text-mute">{addOn[other]}</p>
               </div>
             </li>
           ))}
@@ -48,8 +52,8 @@ export default function AddOns() {
               <h3 className="text-2xl tracking-tight">{plan.name}</h3>
               <p className="mt-2 text-[0.9375rem] text-mint">{plan.includes}</p>
               <p className="mt-6 font-display text-3xl font-bold tracking-tight text-yellow">
-                {plan.ngn}
-                <span className="font-body text-base font-medium text-mint"> a month · {plan.usd}</span>
+                {plan[currency]}
+                <span className="font-body text-base font-medium text-mint"> a month · {plan[other]}</span>
               </p>
             </li>
           ))}
@@ -59,9 +63,10 @@ export default function AddOns() {
           <p className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight">
             Not sure what you need? <span className="light-word">Ask, and we'll tell you honestly.</span>
           </p>
-          <Button href={whatsappLink("Hi Trilot, I'd like to ask about the add-ons.")}>
-            Ask on WhatsApp &rarr;
-          </Button>
+          <ContactAction
+            message="Hi Trilot, I'd like to ask about the add-ons."
+            whatsappLabel="Ask on WhatsApp"
+          />
         </div>
       </Container>
     </main>

@@ -2,9 +2,11 @@ import { Check } from "lucide-react";
 import { Container } from "../components/Container";
 import { ContactForm } from "../components/ContactForm";
 import { Seo } from "../components/Seo";
-import { promises, whatsappLink, whatsappMessages } from "../data/site";
+import { promises, site, whatsappLink, whatsappMessages } from "../data/site";
+import { local, useCurrency } from "../lib/currency";
 
 export default function StartProject() {
+  const currency = useCurrency();
   return (
     <main id="main" className="grain relative bg-ink pb-24 pt-32 md:pb-32 md:pt-40">
       <Seo
@@ -31,7 +33,7 @@ export default function StartProject() {
                 <li key={p.title} className="flex items-start gap-3 text-base text-mint">
                   <Check size={18} strokeWidth={3} className="mt-1 shrink-0 text-yellow" aria-hidden="true" />
                   <span>
-                    <b className="font-semibold text-ice">{p.title}</b> {p.text}
+                    <b className="font-semibold text-ice">{p.title}</b> {local(p.text, currency)}
                   </span>
                 </li>
               ))}
@@ -48,6 +50,15 @@ export default function StartProject() {
                 Chat on WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
+              {" "}or{" "}
+              <a
+                href={site.bookingUrl || `mailto:${site.email}`}
+                {...(site.bookingUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="font-semibold text-ice underline underline-offset-4 hover:text-yellow"
+              >
+                {site.bookingUrl ? "book a 15-min call" : "send us an email"}
+              </a>
+              .
             </p>
           </div>
 

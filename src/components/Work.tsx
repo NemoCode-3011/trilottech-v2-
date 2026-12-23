@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { Button } from "./Button";
+import { ContactAction } from "./ContactAction";
 import { Chip } from "./Chip";
 import { Container } from "./Container";
 import { SectionHead } from "./SectionHead";
 import { kindLabel, projects } from "../data/projects";
-import { getPackage, whatsappLink, whatsappMessages } from "../data/site";
+import { getPackage, whatsappMessages } from "../data/site";
+import { useCurrency } from "../lib/currency";
 import { formatPrice, formatShort } from "../lib/money";
 import { useInView } from "../lib/useInView";
 
@@ -13,6 +15,7 @@ export function Work() {
   const featured = projects.find((p) => p.kind === "client") ?? projects[0];
   const others = projects.filter((p) => p !== featured);
   const featuredPackage = getPackage(featured.packageSlug);
+  const currency = useCurrency();
   const { ref, inView } = useInView<HTMLDivElement>(0.35);
 
   return (
@@ -75,6 +78,19 @@ export function Work() {
             <h3 className="mt-3 text-[clamp(2rem,3.4vw,2.875rem)]">{featured.name}</h3>
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-mint">{featured.summary}</p>
 
+            {featured.keyPoints && (
+              <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+                {featured.keyPoints.map((point) => (
+                  <li
+                    key={point}
+                    className="border-t-2 border-yellow pt-2.5 font-display text-[0.9375rem] font-bold leading-snug text-ice"
+                  >
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {featured.result && (
               <p className="mt-4 font-semibold text-yellow">{featured.result}</p>
             )}
@@ -87,10 +103,12 @@ export function Work() {
               </blockquote>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-ice/15 pt-5">
-              <Button href={whatsappLink(whatsappMessages.project(featured.name))}>
-                Want one like this? &rarr;
-              </Button>
+            <div className="mt-7 flex flex-wrap items-start gap-x-6 gap-y-4 border-t border-ice/15 pt-5">
+              <ContactAction
+                message={whatsappMessages.project(featured.name)}
+                whatsappLabel="Want one like this?"
+                packageSlug={featured.packageSlug}
+              />
               <Button to={`/work/${featured.slug}`} variant="text">
                 Read the case study
               </Button>
@@ -98,7 +116,7 @@ export function Work() {
             <p className="mt-4 text-sm text-mute">
               A site like this: {featuredPackage.name}, from{" "}
               <span className="font-semibold text-ice">
-                {formatPrice(featuredPackage.ngn, "ngn")}
+                {formatPrice(featuredPackage[currency], currency)}
               </span>
             </p>
           </div>
@@ -106,8 +124,8 @@ export function Work() {
 
         {/* Our own builds: honest labels, real features, no made-up activity */}
         <div className="mt-24 flex flex-wrap items-baseline justify-between gap-2 border-b border-ice pb-3 md:mt-32">
-          <h3 className="text-2xl tracking-tight">Our own builds</h3>
-          <p className="text-sm text-mute">Clickable demos. Open them, try them.</p>
+          <h3 className="text-2xl tracking-tight">Industry demos</h3>
+          <p className="text-sm text-mute">Working sites we built to show how each one sells. Open them, try them.</p>
         </div>
 
         <ul className="mt-9 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -135,6 +153,9 @@ export function Work() {
                   <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-mint">
                     {project.summary}
                   </p>
+                  <p className="mt-3 border-l-2 border-yellow pl-3 text-[0.875rem] leading-snug text-ice">
+                    {project.highlight}
+                  </p>
                   {/* mt-auto keeps the bottom rows lined up across cards */}
                   <div className="mt-auto pt-4">
                     <div className="flex items-center justify-between gap-3 border-t border-ice/15 pt-3">
@@ -142,7 +163,7 @@ export function Work() {
                         {project.feature}
                       </span>
                       <span className="text-[0.8125rem] text-mute">
-                        from <b className="font-semibold text-ice">{formatShort(pkg.ngn, "ngn")}</b>
+                        from <b className="font-semibold text-ice">{formatShort(pkg[currency], currency)}</b>
                       </span>
                     </div>
                   </div>

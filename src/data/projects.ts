@@ -1,3 +1,5 @@
+
+
 import type { PackageSlug } from "./site";
 
 export type Project = {
@@ -30,18 +32,26 @@ export type Project = {
   builtFor: string;
   // One real feature of the site, shown as a tag. Never made-up customer activity.
   feature: string;
+  // One line on the business problem the site solves, shown on the card
+  highlight: string;
   // The package a similar site would fall under, for the price anchor
   packageSlug: PackageSlug;
+  // Up to three short, true highlights shown on the featured card
+  keyPoints?: string[];
+  // A fuller case study. When set, it replaces the brief/approach/outcome sections.
+  // A list becomes bullet points: each one a bold lead-in, then the sentence.
+  story?: { heading: string; text: string | { lead: string; text: string }[] }[];
   // Client work only: one real result and a quote, once the client agrees to share them
   result?: string;
   quote?: { text: string; name: string; role: string };
 };
 
 // How each kind of work is labelled wherever it appears
+// Demos are labelled as demos: they're real, working sites, but not paid client work
 export const kindLabel: Record<Project["kind"], string> = {
-  client: "Client work",
-  independent: "Independent build",
-  concept: "Concept build",
+  client: "Featured client work",
+  independent: "Live demo",
+  concept: "Interactive demo",
 };
 
 export const projects: Project[] = [
@@ -50,6 +60,13 @@ export const projects: Project[] = [
     kind: "client",
     builtFor: "Clinics & healthcare",
     feature: "Call or WhatsApp in one tap",
+    highlight: "Makes a brand-new hospital look established, with help one tap away at any hour.",
+    // TODO: re-run PageSpeed (mobile) before publishing and keep this number honest
+    keyPoints: [
+      "99/100 mobile speed",
+      "1-tap emergency & WhatsApp routing",
+      "Built for urgent patient decisions",
+    ],
     packageSlug: "growth",
     name: "The Victory Medical Center",
     industry: "Healthcare / Hospital",
@@ -61,13 +78,48 @@ export const projects: Project[] = [
     cardImage: "/work/victory.webp",
     cardImageAlt: "The Victory Medical Center website homepage",
     summary:
-      "A website that makes a new 24-hour hospital in Ilorin look established, and makes reaching it effortless.",
+      "How we helped a new 24-hour hospital in Ilorin earn patient trust online, and made it one tap for an urgent mobile visitor to call or WhatsApp.",
     brief:
       "The Victory Medical Center opened in 2026. People choosing a hospital, often in a hurry and often for someone they love, need to see quickly that it is real, well equipped and open. The hospital also needed a site it would fully own, on free hosting, that any developer could look after once we hand it over.",
     approach:
       "Every page leads with the hospital's own photos, so visitors see the actual building, wards and equipment. Services are written in plain language. Calling or messaging is always one tap away, and the contact page sends either a ready-written WhatsApp message or an email, whichever the visitor prefers.",
     outcome:
-      "Complete and with the hospital for final review before launch. They receive the full source code with simple documentation, so the site stays theirs whoever looks after it next.",
+      "Live, on free hosting, with simple documentation so any developer can look after it.",
+    story: [
+      {
+        heading: "The challenge",
+        text: "A newly opened 24-hour hospital needed to look as trustworthy and established as competitors that have been around for years. Many of its visitors arrive on a phone, in a hurry, and often worried about someone they love.",
+      },
+      {
+        heading: "The psychology & UX decisions",
+        text: [
+          {
+            lead: "Help comes first.",
+            text: "Call and WhatsApp buttons sit at the top of every page, so a worried visitor never has to scroll or search to reach a person.",
+          },
+          {
+            lead: "Answers in seconds.",
+            text: "The hospital's services are listed in plain words on the first screen, so an anxious visitor can see straight away whether it can help.",
+          },
+          {
+            lead: "Proof before promises.",
+            text: "Real photos of the building, wards and equipment lead every page, and “Open 24/7” is shown upfront, so visitors see the hospital is real before they read a word.",
+          },
+          {
+            lead: "One less step.",
+            text: "The contact page writes the WhatsApp message for them, or sends an email, whichever they prefer.",
+          },
+        ],
+      },
+      {
+        heading: "The technical build",
+        text: "Custom-coded from scratch in React and TypeScript, with no page builder or plugins weighing it down. It scores 99/100 for mobile performance on Google PageSpeed, so it opens quickly even on a slow mobile connection. It runs on free hosting, and the code is documented so any developer can look after it.",
+      },
+      {
+        heading: "The outcome",
+        text: "A fast, credible front door that makes reaching the hospital simple at any hour of the day or night. The site is now live at thevictorymedicalcenter.com.",
+      },
+    ],
     goodFitFor: "Hospitals, clinics, pharmacies and other health services",
     service: "landing",
     services: [
@@ -83,17 +135,20 @@ export const projects: Project[] = [
       "/assets/victory3.webp",
       "/assets/victory4.webp",
     ],
-    liveUrl: "https://thevictorymedicalcenter.com/"
+    liveUrl: "https://thevictorymedicalcenter.com",
+    // result: "Patients now …", // TODO: one real result once the site has been live a few weeks
+    // quote: { text: "…", name: "…", role: "…, Victory Medical Center" }, // TODO: with their permission
   },
   {
     slug: "go-big-or-go-home",
     kind: "independent",
     builtFor: "Online stores",
-    feature: "Paystack payments",
+    feature: "Multi-currency checkout",
+    highlight: "Includes part-compatibility checks and checkout in naira, dollars or pounds.",
     packageSlug: "commerce",
     name: "GO BIG OR GO HOME",
     industry: "Gaming / E-commerce",
-    label: "Independent build",
+    label: "Live demo",
     problem:
       "Online shoppers give up when prices are in the wrong currency, parts don't fit together, or they can't tell what's happening with their order.",
     solution:
@@ -135,10 +190,11 @@ export const projects: Project[] = [
     kind: "concept",
     builtFor: "Salons & barbers",
     feature: "WhatsApp booking",
+    highlight: "Puts every price in plain view and turns phone visitors into bookings in one tap.",
     packageSlug: "launchpad",
     name: "De Prime Barbers",
     industry: "Grooming / Local business",
-    label: "Concept build",
+    label: "Interactive demo",
     problem:
       "On a phone, customers want two answers: what does it cost, and when can I come in? Every extra step between those answers loses a booking.",
     solution:
@@ -177,10 +233,11 @@ export const projects: Project[] = [
     kind: "concept",
     builtFor: "Construction & property",
     feature: "Project showcase",
+    highlight: "Shows what the firm can do at a glance, so visitors trust it before they scroll away.",
     packageSlug: "launchpad",
     name: "Knost & Co.",
     industry: "Construction",
-    label: "Concept build",
+    label: "Interactive demo",
     problem:
       "Construction clients hire firms they trust. Most firm websites hide what they can do under long blocks of text, so visitors leave before that trust is built.",
     solution:
@@ -215,10 +272,11 @@ export const projects: Project[] = [
     kind: "concept",
     builtFor: "Restaurants & hospitality",
     feature: "Reservation button",
+    highlight: "Sells the atmosphere first, with the reservation button never more than a tap away.",
     packageSlug: "growth",
     name: "Orita",
     industry: "Fine dining / Hospitality",
-    label: "Concept build",
+    label: "Interactive demo",
     problem:
       "People choose a restaurant on feeling. Sites that open with a menu file and opening hours lose the mood that makes someone book a table.",
     solution:

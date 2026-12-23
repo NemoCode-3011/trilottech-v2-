@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { Button } from "./Button";
@@ -9,15 +8,21 @@ import {
   carePlans,
   foundingOffer,
   packages,
+  paymentTerms,
   promises,
+  site,
   whatsappLink,
   whatsappMessages,
 } from "../data/site";
+import { ContactAction } from "./ContactAction";
+import { CurrencyToggle } from "./CurrencyToggle";
 import { cn } from "../lib/cn";
-import { formatPrice, type Currency } from "../lib/money";
+import { local, useCurrency } from "../lib/currency";
+import { formatPrice } from "../lib/money";
 
 export function Packages() {
-  const [currency, setCurrency] = useState<Currency>("ngn");
+  // Shared with the rest of the page: naira for visitors in Nigeria, dollars for everyone else
+  const currency = useCurrency();
   const { spotsLeft, totalSpots, discount } = foundingOffer;
   const foundingOn = spotsLeft > 0;
 
@@ -34,26 +39,7 @@ export function Packages() {
           title="Clear prices, agreed before we start."
           aside={
             <div className="lg:text-right">
-              <div
-                role="group"
-                aria-label="Show prices in"
-                className="inline-flex rounded-full border border-ice/20 p-1"
-              >
-                {(["ngn", "usd"] as const).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-pressed={currency === c}
-                    onClick={() => setCurrency(c)}
-                    className={cn(
-                      "rounded-full px-4 py-2 text-sm font-bold transition-colors",
-                      currency === c ? "bg-ice text-ink" : "text-mute hover:text-ice",
-                    )}
-                  >
-                    {c === "ngn" ? "₦ Naira" : "$ Dollars"}
-                  </button>
-                ))}
-              </div>
+              <CurrencyToggle />
               {foundingOn && (
                 <p className="mt-3 text-sm text-mint">
                   <span className="mr-2 inline-block size-2 rounded-full bg-yellow" aria-hidden="true" />
@@ -96,9 +82,9 @@ export function Packages() {
 
                 <ul className="grid gap-y-2 text-[0.9375rem] text-mint sm:grid-cols-2 sm:gap-x-5">
                   {pkg.includes.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
+                    <li key={local(item, "ngn")} className="flex items-start gap-2">
                       <Check size={16} strokeWidth={3} className="mt-1 shrink-0 text-yellow" aria-hidden="true" />
-                      {item}
+                      {local(item, currency)}
                     </li>
                   ))}
                 </ul>
@@ -121,7 +107,12 @@ export function Packages() {
                 </div>
 
                 <Button
-                  href={whatsappLink(whatsappMessages.package(pkg.name))}
+                  // Dollars: the call, with "Which package?" already answered (Cal.com question id: package)
+                  href={
+                    currency === "ngn"
+                      ? whatsappLink(whatsappMessages.package(pkg.name))
+                      : `${site.bookingUrl}?package=${encodeURIComponent(pkg.name)}`
+                  }
                   variant={pick ? "primary" : "secondary"}
                   className="w-full whitespace-nowrap lg:w-[15rem]"
                 >
@@ -136,8 +127,8 @@ export function Packages() {
         <ul className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {promises.map((p) => (
             <li key={p.title} className="border-t-2 border-yellow pt-4 text-[0.9375rem] leading-relaxed text-mute">
-              <b className="mb-1 block font-display text-lg font-bold text-ice">{p.title}</b>
-              {p.text}
+              <b className="mb-1 block font-display text-lg font-bold text-ice">{p.title}</b>{" "}
+              {local(p.text, currency)}
             </li>
           ))}
         </ul>
@@ -171,9 +162,11 @@ export function Packages() {
         </div>
 
         <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-2 border-t border-ice/15 pt-5 text-sm text-mute">
-          <li><b className="text-ice">Under ₦1M:</b> 50% to start, 50% at launch</li>
-          <li><b className="text-ice">₦1M and up:</b> 50% · 30% · 20%</li>
-          <li><b className="text-ice">Quotes</b> are valid for 14 days</li>
+          {paymentTerms.map((term) => (
+            <li key={term.text}>
+              <b className="text-ice">{local(term.label, currency)}</b> {term.text}
+            </li>
+          ))}
         </ul>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
@@ -181,7 +174,7 @@ export function Packages() {
             Not sure which one?{" "}
             <span className="light-word">Tell us about your business and we’ll suggest one.</span>
           </p>
-          <Button href={whatsappLink(whatsappMessages.notSure)}>Help me choose &rarr;</Button>
+          <ContactAction message={whatsappMessages.notSure} whatsappLabel="Help me choose" />
         </div>
       </Container>
     </section>

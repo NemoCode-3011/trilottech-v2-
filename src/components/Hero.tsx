@@ -3,7 +3,8 @@ import { Button } from "./Button";
 import { Chip } from "./Chip";
 import { Container } from "./Container";
 import { LiveLine } from "./LiveLine";
-import { foundingOffer } from "../data/site";
+import { foundingOffer, site } from "../data/site";
+import { local, useCurrency } from "../lib/currency";
 import { useSeason } from "../lib/useSeason";
 
 // Only downloaded when it's actually snowing
@@ -17,10 +18,11 @@ const linePath =
   "M300 150 L 540 150 M320 125 a4 4 0 1 1 0.1 0 M336 125 a4 4 0 1 1 0.1 0 M352 125 a4 4 0 1 1 0.1 0 " +
   "M330 350 C 300 360, 290 400, 330 420 C 360 435, 400 420, 420 440 C 440 460, 410 500, 380 490 C 350 480, 370 450, 410 455 C 460 460, 500 500, 540 470";
 
-// The business moments that pop in once the line is drawn
+// The business moments that pop in once the line is drawn.
+// The two with money in them follow the visitor's currency.
 const moments = [
-  { title: "Paid ✓", detail: "₦45,000 received", left: "34%", top: "16%" },
-  { title: "New order", detail: "2× croissants · ₦6,500", left: "58%", top: "34%" },
+  { title: "Paid ✓", detail: { ngn: "₦45,000 received", usd: "$450 received" }, left: "34%", top: "16%" },
+  { title: "New order", detail: { ngn: "2× croissants · ₦6,500", usd: "2× croissants · $65" }, left: "58%", top: "34%" },
   { title: "★★★★★", detail: "“Found you on Google”", left: "66%", top: "52%", yellow: true },
   { title: "Booked: Sat 10am", left: "70%", top: "76%" },
 ] as const;
@@ -33,8 +35,7 @@ const sparkles = [
 
 // Mobile scores from PageSpeed Insights. Re-test after big changes.
 const pageSpeedScore = 99;
-const pageSpeedUrl =
-  "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ftrilottechnologies.vercel.app%2F";
+const pageSpeedUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(`${site.url}/`)}`;
 
 export function Hero() {
   // The page is pre-rendered, so start undrawn and draw once we're in the browser
@@ -46,6 +47,7 @@ export function Hero() {
 
   const { spotsLeft } = foundingOffer;
   const season = useSeason();
+  const currency = useCurrency();
 
   return (
     <section
@@ -106,7 +108,7 @@ export function Hero() {
             <Chip
               key={m.title}
               title={m.title}
-              detail={"detail" in m ? m.detail : undefined}
+              detail={"detail" in m ? local(m.detail, currency) : undefined}
               tone={"yellow" in m ? "yellow" : "light"}
               show={drawn}
               delay={2.4 + i * 0.4}

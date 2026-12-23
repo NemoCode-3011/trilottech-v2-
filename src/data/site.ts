@@ -1,10 +1,16 @@
+import type { Localized } from "../lib/currency";
+
 export const site = {
   name: "Trilot Technologies",
   shortName: "Trilot",
   email: "trilottechnologies@gmail.com",
   whatsapp: "2348149798764",
   location: "Ibadan, Nigeria",
-  url: "https://trilottechnologies.vercel.app",
+  // Every canonical link, share card and schema entry is built from this one address
+  url: "https://trilottechnologies.vercel.app", // TODO: change to https://trilottechnologies.com once the domain works
+  // The free 15-minute discovery call. Dollar visitors get it as the main button;
+  // naira visitors get WhatsApp first, with this offered underneath.
+  bookingUrl: "https://cal.com/trilot-technologies-yiphv6/15-minute-website-discovery",
   instagram: "https://www.instagram.com/trilottechnologies_/",
   tiktok: "https://www.tiktok.com/@trilottechnologies_",
   facebook: "https://www.facebook.com/share/19sNBrH547/",
@@ -63,9 +69,15 @@ export const navLinks = [
 export const whatsappLink = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
+/* ---------------------------------------------------------------------------
+   Offer: packages, founding offer, promises, add-ons, care plans
+   Prices are "from" amounts. The written quote is what a client actually pays.
+--------------------------------------------------------------------------- */
+
+// Update spotsLeft by hand as founding clients sign. At 0 the strip and tags disappear.
 export const foundingOffer = {
   totalSpots: 3,
-  spotsLeft: 2,
+  spotsLeft: 2, // TODO: confirm the real number before launch
   discount: 0.2,
 };
 
@@ -76,7 +88,7 @@ export type Package = {
   name: string;
   forWho: string;
   result: string;
-  includes: string[];
+  includes: Localized[];
   ngn: number;
   usd: number;
   // Founding prices are rounded, so they're written out rather than worked out
@@ -111,9 +123,9 @@ export const packages: Package[] = [
       "Edit it yourself",
     ],
     ngn: 550_000,
-    usd: 1_800,
+    usd: 1_500,
     foundingNgn: 440_000,
-    foundingUsd: 1_450,
+    foundingUsd: 1_200,
     timeline: "About 3–4 weeks",
     recommended: true,
   },
@@ -124,7 +136,7 @@ export const packages: Package[] = [
     result: "Customers buy and pay on your site, day or night.",
     includes: [
       "Online store or web app",
-      "Paystack payments",
+      { ngn: "Paystack payments", usd: "Stripe & online payments" },
       "Customer accounts",
       "Admin dashboard",
     ],
@@ -140,9 +152,12 @@ export const getPackage = (slug: PackageSlug) =>
   packages.find((p) => p.slug === slug)!;
 
 // TODO: confirm the real yearly domain and hosting cost
-export const yearlyCosts = "about ₦15,000–₦25,000 a year";
+export const yearlyCosts = {
+  ngn: "about ₦15,000–₦25,000 a year",
+  usd: "about $15–$25 a year",
+};
 
-export const promises = [
+export const promises: { title: string; text: Localized }[] = [
   {
     title: "You approve the design",
     text: "before we write a line of code.",
@@ -157,15 +172,28 @@ export const promises = [
   },
   {
     title: "No hidden costs.",
-    text: `Domain and hosting: ${yearlyCosts}, paid by you. We set it all up.`,
+    text: {
+      ngn: `Domain and hosting: ${yearlyCosts.ngn}, paid by you. We set it all up.`,
+      usd: `Domain and hosting: ${yearlyCosts.usd}, paid by you. We set it all up.`,
+    },
   },
 ];
+
+// Payment milestones, shown under the packages
+export const paymentTerms: { label: Localized; text: string }[] = [
+  { label: { ngn: "Under ₦1M:", usd: "Under $2,000:" }, text: "50% to start, 50% at launch" },
+  { label: { ngn: "₦1M and up:", usd: "$2,000 and up:" }, text: "50% · 30% · 20%" },
+  { label: "Quotes", text: "are valid for 14 days" },
+];
+
+// Dollar prices are set for the international market, not converted from naira
 
 export type AddOn = {
   name: string;
   description: string;
   ngn: string;
   usd: string;
+  // A short outcome line. Add-ons with one are shown under the packages on the homepage.
   highlight?: string;
 };
 
@@ -175,34 +203,36 @@ export const addOns: AddOn[] = [
     highlight: "Never miss an enquiry.",
     description: "Every form and WhatsApp enquiry lands in one place, so none get lost.",
     ngn: "₦150,000",
-    usd: "$450",
+    usd: "$350",
   },
   {
     name: "Smart enquiry inbox",
     description: "The inbox, plus automatic sorting, reminders and follow-up messages.",
     ngn: "₦300,000",
-    usd: "$900",
+    // TODO: confirm. Set at twice the enquiry inbox, as it is in naira
+    usd: "$700",
   },
   {
     name: "CRM setup",
     highlight: "Know every customer.",
     description: "See who bought, when, and who to follow up with, set up around how you sell.",
     ngn: "₦200,000",
-    usd: "$600",
+    usd: "$450",
   },
   {
     name: "Business dashboard",
     highlight: "See your business at a glance.",
     description: "Sales, bookings and enquiries in one live view, so you know what's working.",
+    // TODO: confirm this price
     ngn: "from ₦350,000",
-    usd: "from $1,000",
+    usd: "from $750",
   },
   {
     name: "Website AI assistant",
     highlight: "Answer customers at 2 am.",
     description: "Replies to customer questions on your site day and night, in your words.",
     ngn: "from ₦400,000 + ₦40,000/month",
-    usd: "from $1,500 + $100/month",
+    usd: "from $850 + $85/month",
   },
   {
     name: "Custom CRM",
@@ -217,12 +247,11 @@ export const carePlans = [
     name: "Essential Care",
     includes: "Hosting checks, updates, backups and small fixes",
     ngn: "₦30,000",
-    usd: "$85",
+    usd: "$100",
   },
   {
     name: "Growth Care",
-    includes:
-      "Everything in Essential, plus monthly changes and a short report",
+    includes: "Everything in Essential, plus monthly changes and a short report",
     ngn: "₦75,000",
     usd: "$175",
   },
@@ -270,23 +299,33 @@ export const processTrack = [
    FAQ, grouped by the worry behind each question
 --------------------------------------------------------------------------- */
 
-export const faqGroups = [
+export const faqGroups: {
+  group: string;
+  items: { question: string; answer: Localized }[];
+}[] = [
   {
     group: "Money",
     items: [
       {
         question: "How much will it really cost?",
-        answer:
-          "The price we agree is the price you pay. Packages start at ₦200,000 ($750), and you get a fixed quote after a free 15-minute chat. Anything extra is quoted before we do it, never after.",
+        answer: {
+          ngn: "The price we agree is the price you pay. Packages start at ₦200,000, and you get a fixed quote after a free 15-minute chat. Anything extra is quoted before we do it, never after.",
+          usd: "The price we agree is the price you pay. Packages start at $750, and you get a fixed quote after a free 15-minute call. Anything extra is quoted before we do it, never after.",
+        },
       },
       {
         question: "Do I have to pay everything upfront?",
-        answer:
-          "No. Under ₦1M it's 50% to start and 50% at launch. From ₦1M up it's 50%, 30% when the design is signed off, and 20% at launch.",
+        answer: {
+          ngn: "No. Under ₦1M it's 50% to start and 50% at launch. From ₦1M up it's 50%, 30% when the design is signed off, and 20% at launch.",
+          usd: "No. Under $2,000 it's 50% to start and 50% at launch. From $2,000 up it's 50%, 30% when the design is signed off, and 20% at launch.",
+        },
       },
       {
         question: "Are there any yearly costs?",
-        answer: `Only your domain and hosting, ${yearlyCosts}, paid directly by you so they're always in your name. Care plans are optional.`,
+        answer: {
+          ngn: `Only your domain and hosting, ${yearlyCosts.ngn}, paid directly by you so they're always in your name. Care plans are optional.`,
+          usd: `Only your domain and hosting, ${yearlyCosts.usd}, paid directly by you so they're always in your name. Care plans are optional.`,
+        },
       },
     ],
   },
@@ -325,8 +364,10 @@ export const faqGroups = [
       },
       {
         question: "Can I update it myself?",
-        answer:
-          "Yes, we'll show you how. Or let us handle updates for you on a care plan, from ₦30,000 ($85) a month.",
+        answer: {
+          ngn: "Yes, we'll show you how. Or let us handle updates for you on a care plan, from ₦30,000 a month.",
+          usd: "Yes, we'll show you how. Or let us handle updates for you on a care plan, from $100 a month.",
+        },
       },
       {
         question: "What if you're not available one day?",
@@ -348,6 +389,5 @@ export const whatsappMessages = {
     `Hi Trilot, I'm interested in the ${name} package. Can we talk?`,
   project: (name: string) =>
     `Hi Trilot, I saw ${name} on your site. I'd like something like it for my business.`,
-  notSure:
-    "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
+  notSure: "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
 };

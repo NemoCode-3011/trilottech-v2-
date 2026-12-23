@@ -175,7 +175,7 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Domain and hosting",
         paragraphs: [
-          `Your domain and hosting are registered in your name and paid for by you, usually ${yearlyCosts}. We can set them up for you. Third-party services such as payment providers, email or booking tools may have their own fees and terms.`,
+          `Your domain and hosting are registered in your name and paid for by you, usually ${yearlyCosts.ngn} (${yearlyCosts.usd} outside Nigeria). We can set them up for you. Third-party services such as payment providers, email or booking tools may have their own fees and terms.`,
         ],
       },
       {

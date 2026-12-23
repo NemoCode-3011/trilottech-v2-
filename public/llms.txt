@@ -5,11 +5,11 @@
 ## What Trilot builds
 
 - Launchpad: a site to get online properly for the first time. Up to 3 pages, WhatsApp button, Google-ready. From ₦200,000 ($750). About 2 weeks.
-- Growth Site: for bringing in customers every week. Up to 8 pages, booking and enquiry forms, Google Business setup, edit it yourself. From ₦550,000 ($1,800). About 3–4 weeks.
+- Growth Site: for bringing in customers every week. Up to 8 pages, booking and enquiry forms, Google Business setup, edit it yourself. From ₦550,000 ($1,500). About 3–4 weeks.
 - Commerce: for selling online. Online store or web app, Paystack payments, customer accounts, admin dashboard. From ₦1,000,000 ($3,000). About 6–8 weeks.
 - Website rebuilds: an existing site rebuilt from scratch on the package that fits, with content moved over, domain kept and old pages redirected.
 - Add-ons: enquiry inbox, CRM setup, business dashboard and a website AI assistant.
-- Care plans: optional monthly maintenance from ₦30,000 ($85) a month.
+- Care plans: optional monthly maintenance from ₦30,000 ($100) a month.
 
 Founding offer: 20% off for the first 3 clients while spots last.
 

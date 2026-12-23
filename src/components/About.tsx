@@ -1,12 +1,12 @@
-import { Button } from "./Button";
+import { ContactAction } from "./ContactAction";
 import { Container } from "./Container";
-import { founder, whatsappLink, whatsappMessages } from "../data/site";
+import { founder, whatsappMessages } from "../data/site";
 
 // Each reason answers a worry people have about hiring a one-person studio
 const reasons = [
   {
     title: "No middlemen",
-    text: "Message me on WhatsApp and get an answer from the person doing the work.",
+    text: "Message me directly and get an answer from the person doing the work.",
   },
   {
     title: "Built around your customers",
@@ -33,7 +33,7 @@ export function About() {
             width={800}
             height={1000}
             loading="lazy"
-            className="aspect-4/5 w-full rounded-md bg-teal object-cover"
+            className="aspect-[4/5] w-full rounded-md bg-teal object-cover"
           />
           <span className="absolute bottom-4 left-4 rounded-full bg-yellow px-3 py-1.5 text-[0.8125rem] font-bold text-ink">
             Ibadan, Nigeria · working worldwide
@@ -60,7 +60,9 @@ export function About() {
               <li key={r.title} className="border-t-2 border-yellow pt-3 text-sm leading-relaxed text-mint">
                 <b className="mb-1.5 block font-display text-lg font-bold leading-tight text-ice">
                   {r.title}
-                </b>
+                  {/* Hidden colon so screen readers and copied text read "Title: sentence" */}
+                  <span className="sr-only">:</span>
+                </b>{" "}
                 {r.text}
               </li>
             ))}
@@ -71,9 +73,7 @@ export function About() {
               <p className="font-display text-xl font-bold">{founder.name}</p>
               <p className="text-sm text-mute">Founder, Trilot Technologies</p>
             </div>
-            <Button href={whatsappLink(whatsappMessages.general)}>
-              Message me on WhatsApp &rarr;
-            </Button>
+            <ContactAction message={whatsappMessages.general} />
           </div>
         </div>
       </Container>

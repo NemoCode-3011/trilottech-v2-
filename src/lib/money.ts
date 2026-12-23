@@ -1,6 +1,6 @@
 export type Currency = "ngn" | "usd";
 
-// ₦550,000 or $1,800
+// ₦550,000 or $1,500
 export function formatPrice(amount: number, currency: Currency) {
   const symbol = currency === "ngn" ? "₦" : "$";
   return `${symbol}${amount.toLocaleString("en-US")}`;
