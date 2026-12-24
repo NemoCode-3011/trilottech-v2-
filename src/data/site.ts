@@ -10,8 +10,7 @@ export const site = {
   url: "https://trilottechnologies.com",
   // The free 15-minute discovery call. Dollar visitors get it as the main button;
   // naira visitors get WhatsApp first, with this offered underneath.
-  bookingUrl:
-    "https://cal.com/trilot-technologies-yiphv6/15-minute-website-discovery",
+  bookingUrl: "https://cal.com/trilot-technologies-yiphv6/15-minute-website-discovery",
   instagram: "https://www.instagram.com/trilottechnologies_/",
   tiktok: "https://www.tiktok.com/@trilottechnologies_",
   facebook: "https://www.facebook.com/share/19sNBrH547/",
@@ -36,7 +35,8 @@ export const organizationSchema = {
       url: `${site.url}/`,
     },
     {
-      "@type": "ProfessionalService",
+      // "Organization" rather than a local business type, because we work with clients remotely
+      "@type": "Organization",
       name: site.name,
       alternateName: site.shortName,
       url: `${site.url}/`,
@@ -44,6 +44,7 @@ export const organizationSchema = {
       description:
         "Trilot designs and builds fast, custom websites for growing businesses, with a fixed price agreed upfront. Based in Ibadan, Nigeria, working with clients everywhere.",
       email: site.email,
+      telephone: `+${site.whatsapp}`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Ibadan",
@@ -54,6 +55,7 @@ export const organizationSchema = {
         "@type": "Person",
         name: founder.name,
         url: founder.website,
+        sameAs: [founder.linkedin],
       },
       sameAs: [site.instagram, site.tiktok, site.facebook],
     },
@@ -182,14 +184,8 @@ export const promises: { title: string; text: Localized }[] = [
 
 // Payment milestones, shown under the packages
 export const paymentTerms: { label: Localized; text: string }[] = [
-  {
-    label: { ngn: "Under ₦1M:", usd: "Under $2,000:" },
-    text: "50% to start, 50% at launch",
-  },
-  {
-    label: { ngn: "₦1M and up:", usd: "$2,000 and up:" },
-    text: "50% · 30% · 20%",
-  },
+  { label: { ngn: "Under ₦1M:", usd: "Under $2,000:" }, text: "50% to start, 50% at launch" },
+  { label: { ngn: "₦1M and up:", usd: "$2,000 and up:" }, text: "50% · 30% · 20%" },
   { label: "Quotes", text: "are valid for 14 days" },
 ];
 
@@ -208,15 +204,13 @@ export const addOns: AddOn[] = [
   {
     name: "Enquiry inbox",
     highlight: "Never miss an enquiry.",
-    description:
-      "Every form and WhatsApp enquiry lands in one place, so none get lost.",
+    description: "Every form and WhatsApp enquiry lands in one place, so none get lost.",
     ngn: "₦150,000",
     usd: "$350",
   },
   {
     name: "Smart enquiry inbox",
-    description:
-      "The inbox, plus automatic sorting, reminders and follow-up messages.",
+    description: "The inbox, plus automatic sorting, reminders and follow-up messages.",
     ngn: "₦300,000",
     // TODO: confirm. Set at twice the enquiry inbox, as it is in naira
     usd: "$700",
@@ -224,16 +218,14 @@ export const addOns: AddOn[] = [
   {
     name: "CRM setup",
     highlight: "Know every customer.",
-    description:
-      "See who bought, when, and who to follow up with, set up around how you sell.",
+    description: "See who bought, when, and who to follow up with, set up around how you sell.",
     ngn: "₦200,000",
     usd: "$450",
   },
   {
     name: "Business dashboard",
     highlight: "See your business at a glance.",
-    description:
-      "Sales, bookings and enquiries in one live view, so you know what's working.",
+    description: "Sales, bookings and enquiries in one live view, so you know what's working.",
     // TODO: confirm this price
     ngn: "from ₦350,000",
     usd: "from $750",
@@ -241,8 +233,7 @@ export const addOns: AddOn[] = [
   {
     name: "Website AI assistant",
     highlight: "Answer customers at 2 am.",
-    description:
-      "Replies to customer questions on your site day and night, in your words.",
+    description: "Replies to customer questions on your site day and night, in your words.",
     ngn: "from ₦400,000 + ₦40,000/month",
     usd: "from $850 + $85/month",
   },
@@ -263,8 +254,7 @@ export const carePlans = [
   },
   {
     name: "Growth Care",
-    includes:
-      "Everything in Essential, plus monthly changes and a short report",
+    includes: "Everything in Essential, plus monthly changes and a short report",
     ngn: "₦75,000",
     usd: "$175",
   },
@@ -402,6 +392,5 @@ export const whatsappMessages = {
     `Hi Trilot, I'm interested in the ${name} package. Can we talk?`,
   project: (name: string) =>
     `Hi Trilot, I saw ${name} on your site. I'd like something like it for my business.`,
-  notSure:
-    "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
+  notSure: "Hi Trilot, I'm not sure which package fits my business. Can you help me choose?",
 };
