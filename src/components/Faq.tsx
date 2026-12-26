@@ -1,25 +1,10 @@
-import { ContactAction } from "./ContactAction";
 import { Container } from "./Container";
-import { faqGroups, whatsappMessages } from "../data/site";
+import { faqGroups } from "../data/site";
 import { local, useCurrency } from "../lib/currency";
 
 // The groups in site.ts keep the questions organised for us,
 // but on the page they read better as one simple list
 const questions = faqGroups.flatMap((group) => group.items);
-
-// "Still not sure?" sits beside the questions on big screens,
-// and after them on phones, so people read before they're asked to message
-function AskBox({ className }: { className?: string }) {
-  return (
-    <div className={`rounded-md bg-teal p-6 ${className ?? ""}`}>
-      <p className="font-display text-xl font-bold">Still not sure?</p>
-      <p className="mt-1.5 text-[0.9375rem] text-mint">
-        Ask us. You'll get a real answer, usually the same day.
-      </p>
-      <ContactAction message={whatsappMessages.question} whatsappLabel="Ask on WhatsApp" className="mt-5" />
-    </div>
-  );
-}
 
 export function Faq() {
   const currency = useCurrency();
@@ -27,21 +12,20 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="grain relative bg-noir py-24 md:py-32"
+      className="grain relative bg-noir py-20 md:py-32"
     >
       <Container className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-24">
         {/* Stays in view while you read the questions on big screens */}
         <div className="lg:sticky lg:top-28">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.04em] text-yellow">
-            05 · FAQ
+            06 · FAQs
           </p>
           <h2 id="faq-heading" className="text-[clamp(2.25rem,4.6vw,4rem)]">
             Straight answers.
           </h2>
           <p className="mt-5 max-w-[22em] text-[1.0625rem] leading-relaxed text-mute">
-            The questions every business owner asks before hiring someone to build their website.
+            What people usually want to know before they start a project.
           </p>
-          <AskBox className="mt-8 hidden lg:block" />
         </div>
 
         <div>
@@ -63,7 +47,6 @@ export function Faq() {
               </details>
             ))}
           </div>
-          <AskBox className="mt-10 lg:hidden" />
         </div>
       </Container>
     </section>

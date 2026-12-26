@@ -1,39 +1,47 @@
 # Trilot Technologies
 
-> Trilot is a web studio that builds custom websites for growing businesses. Every site is designed and coded from scratch, with fixed prices agreed before work starts. Trilot works with businesses anywhere, in naira or US dollars.
+> Trilot is a design and technology company that designs and builds business websites, online stores and custom software. Based in Ibadan, Nigeria, working with clients everywhere, in naira or US dollars.
 
-## What Trilot builds
+## Web design and development
 
-- Launchpad: a site to get online properly for the first time. Up to 3 pages, WhatsApp button, Google-ready. From ₦200,000 ($750). About 2 weeks.
-- Growth Site: for bringing in customers every week. Up to 8 pages, booking and enquiry forms, Google Business setup, edit it yourself. From ₦550,000 ($1,500). About 3–4 weeks.
-- Commerce: for selling online. Online store or web app, Paystack payments, customer accounts, admin dashboard. From ₦1,000,000 ($3,000). About 6–8 weeks.
-- Website rebuilds: an existing site rebuilt from scratch on the package that fits, with content moved over, domain kept and old pages redirected.
-- Add-ons: enquiry inbox, CRM setup, business dashboard and a website AI assistant.
+- Launchpad: up to 3 pages, WhatsApp button, Google-ready. From ₦200,000 ($750). About 2 weeks.
+- Growth Site: up to 8 pages, booking and enquiry forms, Google Business setup, and a client dashboard for editing the website's content. From ₦550,000 ($1,500). About 3–4 weeks.
+- Commerce: an online store with online payments, customer accounts and an admin dashboard. From ₦1,000,000 ($3,000). About 6–8 weeks.
+- Landing pages and rebuilds of existing websites.
+- Add-ons: enquiry inboxes, business dashboard and a website AI assistant.
 - Care plans: optional monthly maintenance from ₦30,000 ($100) a month.
 
-Founding offer: 20% off for the first 3 clients while spots last.
+Founding offer: 20% off website packages. Limited to 3 founding client spots.
+
+## Custom software and application development
+
+- Web applications, business management systems, customer portals, custom platforms, dashboards and internal tools.
+- Custom CRM systems designed around how a business manages customers, leads, sales and follow-ups.
+- Every software project is scoped and quoted individually. There is no published starting price.
 
 ## How Trilot works
 
-- Prices are fixed and agreed before work starts.
-- Two design rounds, then sign-off, then one round of fixes.
-- Payment: under ₦1M, 50% to start and 50% at launch. From ₦1M, 50% / 30% / 20%.
-- The client owns the domain, site and code after the final payment.
+- The scope, price and timeline are agreed in writing before work starts.
+- The client approves the design before the build.
+- Payment: under ₦1M ($2,000), 50% to start and 50% at launch. From there up, 50% / 30% / 20%.
+- Domain and hosting are paid by the client, estimated at about $15–$25 a year. The final cost depends on the project and is confirmed in the quote.
+- The client owns the code after the final payment.
 
 ## Pages
 
-- [Home](https://trilottechnologies.com/): services, packages, work, FAQ
+- [Home](https://trilottechnologies.com/): services, work, pricing, FAQs
 - [Start a project](https://trilottechnologies.com/start-project): enquiry form
-- [Add-ons](https://trilottechnologies.com/add-ons): extras and care plans
-- [Go Big or Go Home](https://trilottechnologies.com/work/go-big-or-go-home): online store (independent build)
-- [De Prime Barbers](https://trilottechnologies.com/work/de-prime-barbers): barbershop site (concept build)
-- [Knost & Co](https://trilottechnologies.com/work/knost-and-co): construction company site (concept build)
-- [Orita](https://trilottechnologies.com/work/orita): fine-dining restaurant site (concept build)
+- [Add-ons](https://trilottechnologies.com/add-ons): website extras and care plans
+- [The Victory Medical Center](https://trilottechnologies.com/work/victory-medical-center): hospital website (client project)
+- [Go Big or Go Home](https://trilottechnologies.com/work/go-big-or-go-home): online store (our own build, not client work)
+- [De Prime Barbers](https://trilottechnologies.com/work/de-prime-barbers): barbershop site (concept)
+- [Knost & Co](https://trilottechnologies.com/work/knost-and-co): construction company site (concept)
+- [Orita](https://trilottechnologies.com/work/orita): fine-dining restaurant site (concept)
 - [Privacy policy](https://trilottechnologies.com/privacy)
 - [Terms](https://trilottechnologies.com/terms)
 
 ## Contact
 
 - WhatsApp: +234 814 979 8764 (https://wa.me/2348149798764)
-- Email: trilottechnologies@gmail.com
+- Email: hello@trilottechnologies.com
 - Instagram: @trilottechnologies_

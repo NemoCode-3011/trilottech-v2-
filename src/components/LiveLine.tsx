@@ -41,7 +41,9 @@ export function LiveLine({
         strokeWidth={2.2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
+        // Browsers measure dashes in screen pixels once a stroke stops scaling, which leaves
+        // gaps in a stretched line. So stretched lines let their stroke scale instead.
+        vectorEffect={preserveAspectRatio === "none" ? undefined : "non-scaling-stroke"}
         strokeDasharray={1}
         strokeDashoffset={drawn ? 0 : 1}
         style={{

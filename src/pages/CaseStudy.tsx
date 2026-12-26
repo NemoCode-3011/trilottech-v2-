@@ -8,9 +8,17 @@ import { ImageViewer } from "../components/ImageViewer";
 import { Seo } from "../components/Seo";
 import { getProjectBySlug, kindLabel, projects } from "../data/projects";
 import { carePlans, getPackage, whatsappMessages } from "../data/site";
+import { startProjectLink } from "../lib/contact";
 import { useCurrency } from "../lib/currency";
 import { formatPrice } from "../lib/money";
 import NotFound from "./NotFound";
+
+// What the link to the working site says for each kind of project
+const liveLabel = {
+  client: "Visit the live site",
+  independent: "Try the demo store",
+  concept: "Open the concept site",
+};
 
 export default function CaseStudy({ slug }: { slug: string }) {
   const study = getProjectBySlug(slug);
@@ -44,7 +52,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
   return (
     <main id="main">
       <Seo
-        title={`${study.name} case study`}
+        title={`${study.name}: ${kindLabel[study.kind]}`}
         description={study.summary}
         path={`/work/${study.slug}`}
         image={study.heroImage}
@@ -62,9 +70,9 @@ export default function CaseStudy({ slug }: { slug: string }) {
           </Link>
 
           <p className="mt-10 text-[0.8125rem] font-bold uppercase tracking-[0.03em] text-yellow">
-            Built for {study.builtFor}
+            {kindLabel[study.kind]}
             <span className="ml-2 font-medium normal-case tracking-normal text-mute">
-              · {kindLabel[study.kind]}
+              · {study.builtFor}
             </span>
           </p>
           <h1 className="mt-4 max-w-4xl text-[clamp(2.75rem,6vw,5rem)]">
@@ -77,12 +85,13 @@ export default function CaseStudy({ slug }: { slug: string }) {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <span className="rounded-full bg-yellow px-3 py-1.5 text-[0.8125rem] font-bold text-ink">
+            {/* A plain tag on purpose: a yellow pill looked like a button you could press */}
+            <span className="border-t-2 border-yellow pt-2 font-display text-[0.9375rem] font-bold text-ice">
               {study.feature}
             </span>
             {study.liveUrl && (
               <Button href={study.liveUrl} variant="text">
-                {study.kind === "client" ? "Visit the live site" : "Open the live demo"}
+                {liveLabel[study.kind]}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Button>
             )}
@@ -168,7 +177,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               <div className="flex flex-col items-start gap-3">
                 {study.liveUrl && (
                   <Button href={study.liveUrl} variant="dark">
-                    {study.kind === "client" ? "Visit the live site" : "Open the live demo"}
+                    {liveLabel[study.kind]}
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Button>
                 )}
@@ -210,31 +219,26 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <div className="on-dark mt-20 grid items-center gap-8 rounded-md bg-ink p-8 text-ice md:p-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="text-[clamp(2rem,3.6vw,3rem)]">
-                Want a high-trust website{" "}
-                <span className="light-word">built around how your customers decide?</span>
+                Want something like this{" "}
+                <span className="light-word">for your business?</span>
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-mint">
-                A site like this is our{" "}
+                A website like this starts with our{" "}
                 <strong className="font-semibold text-ice">{pkg.name}</strong> package: from{" "}
                 <strong className="font-semibold text-ice">{formatPrice(pkg[currency], currency)}</strong>,{" "}
                 {pkg.timeline.toLowerCase()}. After launch, care plans from {carePlans[0][currency]} a
-                month keep it looked after.
+                month keep it looked after. Need a custom system instead? We quote those
+                individually.
               </p>
             </div>
-            <div className="flex flex-col items-start gap-4 lg:items-end">
-              {/* Nigerian visitors get WhatsApp first; everyone else gets the form, with WhatsApp and email under it */}
-              <ContactAction
-                message={whatsappMessages.project(study.name)}
-                label="Book a free 15-min chat"
-                packageSlug={pkg.slug}
-                className="lg:items-end"
-              />
-              {currency === "ngn" && (
-                <Button to={`/start-project?package=${pkg.slug}`} variant="text">
-                  Or fill in the form
-                </Button>
-              )}
-            </div>
+            <ContactAction
+              message={whatsappMessages.project(study.name)}
+              to={startProjectLink({
+                type: pkg.slug === "commerce" ? "store" : "website",
+                package: pkg.slug,
+              })}
+              className="lg:justify-self-end"
+            />
           </div>
 
           {/* Next project */}

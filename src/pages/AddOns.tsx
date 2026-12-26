@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import { ContactAction } from "../components/ContactAction";
 import { Container } from "../components/Container";
 import { Seo } from "../components/Seo";
-import { addOns, carePlans } from "../data/site";
+import { addOns, carePlans, whatsappMessages } from "../data/site";
+import { startProjectLink } from "../lib/contact";
 import { useCurrency } from "../lib/currency";
 
 // Extras that turn a website into a system that answers, sorts and follows up on customers
@@ -12,17 +14,17 @@ export default function AddOns() {
   return (
     <main id="main" className="grain relative bg-ink pb-24 pt-32 md:pb-32 md:pt-40">
       <Seo
-        title="Add-ons and care plans"
-        description="Enquiry inboxes, CRM setup, business dashboards and website AI assistants you can add to any Trilot website, plus optional monthly care plans."
+        title="Website add-ons and care plans"
+        description="Enquiry inboxes, business dashboards and AI assistants you can add to a Trilot website, plus optional monthly care plans."
         path="/add-ons"
       />
       <Container>
-        <p className="mb-4 text-sm font-bold uppercase tracking-[0.04em] text-yellow">Add-ons</p>
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.04em] text-yellow">Website add-ons</p>
         <h1 className="max-w-4xl text-[clamp(2.75rem,6vw,5rem)]">
           Turn your website <span className="light-word">into a system.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mint">
-          Add any of these to a package, at launch or later. Each one helps you answer, sort and
+          Add any of these to a website package, at launch or later. Each one helps you answer, sort and
           follow up on customers without more work for you.
         </p>
 
@@ -41,6 +43,17 @@ export default function AddOns() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-mint">
+          Need a CRM or a larger system? We design and build those around how your business works,
+          and quote each one individually.{" "}
+          <Link
+            to={startProjectLink({ type: "software" })}
+            className="font-bold text-ice underline underline-offset-4 hover:text-yellow"
+          >
+            Tell us about your project
+          </Link>
+          .
+        </p>
 
         <h2 className="mt-24 text-[clamp(2rem,3.6vw,3rem)]">Care plans</h2>
         <p className="mt-3 max-w-xl text-base text-mint">
@@ -63,10 +76,7 @@ export default function AddOns() {
           <p className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-tight">
             Not sure what you need? <span className="light-word">Ask, and we'll tell you honestly.</span>
           </p>
-          <ContactAction
-            message="Hi Trilot, I'd like to ask about the add-ons."
-            whatsappLabel="Ask on WhatsApp"
-          />
+          <ContactAction message={whatsappMessages.addOns} />
         </div>
       </Container>
     </main>

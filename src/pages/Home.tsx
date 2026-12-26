@@ -1,4 +1,5 @@
 import { Hero } from "../components/Hero";
+import { Services } from "../components/Services";
 import { Work } from "../components/Work";
 import { Packages } from "../components/Packages";
 import { Process } from "../components/Process";
@@ -12,16 +13,17 @@ export default function Home() {
   return (
     <main id="main">
       <Seo
-        title="Trilot Technologies | Custom websites for growing businesses"
-        description="Trilot designs and builds fast, custom websites that bring customers in, with a fixed price agreed upfront. Based in Ibadan, Nigeria, working with clients everywhere."
+        title="Trilot Technologies | Websites, online stores and custom software"
+        description="Trilot designs and builds business websites, online stores and custom software. Based in Ibadan, Nigeria, working with clients everywhere."
         path="/"
         jsonLd={organizationSchema}
       />
-      {/* Proof, then price, then process, then the person, then the doubts, then the ask */}
+      {/* What we build, proof, how it goes, what it costs, who you deal with, the doubts, then the ask */}
       <Hero />
+      <Services />
       <Work />
-      <Packages />
       <Process />
+      <Packages />
       <About />
       <Faq />
       <ContactCta />

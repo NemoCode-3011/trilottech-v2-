@@ -6,12 +6,10 @@ export type Project = {
   slug: string;
   name: string;
   industry: string;
-  label: string;
   problem: string;
   solution: string;
   cardImage: string;
   cardImageAlt: string;
-  metric?: { label: string; value: string };
   summary: string;
   brief: string;
   approach: string;
@@ -28,7 +26,7 @@ export type Project = {
 
   // How the work is labelled on the site. Only real paying work is "client".
   kind: "client" | "independent" | "concept";
-  // Short "built for" label on the card, e.g. "Clinics & healthcare"
+  // The kind of business it's for, e.g. "Clinics & healthcare"
   builtFor: string;
   // One real feature of the site, shown as a tag. Never made-up customer activity.
   feature: string;
@@ -47,11 +45,11 @@ export type Project = {
 };
 
 // How each kind of work is labelled wherever it appears
-// Demos are labelled as demos: they're real, working sites, but not paid client work
+// Only paid client work is called a client project
 export const kindLabel: Record<Project["kind"], string> = {
-  client: "Featured client work",
-  independent: "Live demo",
-  concept: "Interactive demo",
+  client: "Client project",
+  independent: "Our own build",
+  concept: "Concept",
 };
 
 export const projects: Project[] = [
@@ -60,17 +58,15 @@ export const projects: Project[] = [
     kind: "client",
     builtFor: "Clinics & healthcare",
     feature: "Call or WhatsApp in one tap",
-    highlight: "Makes a brand-new hospital look established, with help one tap away at any hour.",
-    // TODO: re-run PageSpeed (mobile) before publishing and keep this number honest
+    highlight: "Patients can call or WhatsApp the hospital in one tap, at any hour.",
     keyPoints: [
-      "99/100 mobile speed",
-      "1-tap emergency & WhatsApp routing",
-      "Built for urgent patient decisions",
+      "Emergency number at the top of every page",
+      "WhatsApp button always on screen",
+      "Services explained in plain words",
     ],
     packageSlug: "growth",
     name: "The Victory Medical Center",
     industry: "Healthcare / Hospital",
-    label: "Built for a hospital in Ilorin",
     problem:
       "A brand-new hospital has no track record online. Families choosing where to go need to trust it, and reach it fast, before they walk in.",
     solution:
@@ -78,7 +74,7 @@ export const projects: Project[] = [
     cardImage: "/work/victory.webp",
     cardImageAlt: "The Victory Medical Center website homepage",
     summary:
-      "How we helped a new 24-hour hospital in Ilorin earn patient trust online, and made it one tap for an urgent mobile visitor to call or WhatsApp.",
+      "A six-page website for a new 24-hour hospital in Ilorin. Services are explained in plain words, and the emergency number is at the top of the page.",
     brief:
       "The Victory Medical Center opened in 2026. People choosing a hospital, often in a hurry and often for someone they love, need to see quickly that it is real, well equipped and open. The hospital also needed a site it would fully own, on free hosting, that any developer could look after once we hand it over.",
     approach:
@@ -95,7 +91,7 @@ export const projects: Project[] = [
         text: [
           {
             lead: "Help comes first.",
-            text: "Call and WhatsApp buttons sit at the top of every page, so a worried visitor never has to scroll or search to reach a person.",
+            text: "The emergency number sits at the top of every page and the WhatsApp button stays on screen, so a worried visitor never has to search for a way to reach the hospital.",
           },
           {
             lead: "Answers in seconds.",
@@ -113,11 +109,11 @@ export const projects: Project[] = [
       },
       {
         heading: "The technical build",
-        text: "Custom-coded from scratch in React and TypeScript, with no page builder or plugins weighing it down. It scores 99/100 for mobile performance on Google PageSpeed, so it opens quickly even on a slow mobile connection. It runs on free hosting, and the code is documented so any developer can look after it.",
+        text: "Custom-coded from scratch in React and TypeScript, with no page builder or plugins weighing it down. Pages are kept light for people on slow mobile connections. The site runs on free hosting, and the code is documented so any developer can look after it.",
       },
       {
         heading: "The outcome",
-        text: "A fast, credible front door that makes reaching the hospital simple at any hour of the day or night. The site is now live at thevictorymedicalcenter.com.",
+        text: "A clear website that makes the hospital easy to reach at any hour of the day or night. It is now live at thevictorymedicalcenter.com.",
       },
     ],
     goodFitFor: "Hospitals, clinics, pharmacies and other health services",
@@ -136,19 +132,20 @@ export const projects: Project[] = [
       "/assets/victory4.webp",
     ],
     liveUrl: "https://thevictorymedicalcenter.com",
-    // result: "Patients now …", // TODO: one real result once the site has been live a few weeks
-    // quote: { text: "…", name: "…", role: "…, Victory Medical Center" }, // TODO: with their permission
+    // result: "…", // TODO: one real result once the site has been live a few weeks
+    // TODO: add the hospital's approved words here and they'll show on the homepage and the case study.
+    // Nothing shows until then.
+    // quote: { text: "…", name: "…", role: "…, The Victory Medical Center" },
   },
   {
     slug: "go-big-or-go-home",
     kind: "independent",
     builtFor: "Online stores",
-    feature: "Multi-currency checkout",
-    highlight: "Includes part-compatibility checks and checkout in naira, dollars or pounds.",
+    feature: "Accounts, checkout and admin panel",
+    highlight: "Shows prices in naira, dollars or pounds, and takes test payments in naira or dollars.",
     packageSlug: "commerce",
     name: "GO BIG OR GO HOME",
     industry: "Gaming / E-commerce",
-    label: "Live demo",
     problem:
       "Online shoppers give up when prices are in the wrong currency, parts don't fit together, or they can't tell what's happening with their order.",
     solution:
@@ -156,11 +153,11 @@ export const projects: Project[] = [
     cardImage: "/work/gbgh.webp",
     cardImageAlt: "GO BIG OR GO HOME gaming store homepage",
     summary:
-      "A full online store with multi-currency prices, Paystack checkout and a setup builder that checks parts work together.",
+      "An online gaming store we designed and built ourselves, with customer accounts, a parts compatibility checker, checkout and an admin panel. Payments run in test mode.",
     brief:
-      "An independent build to prove we can deliver a complete online store end to end: product catalogue, accounts, cart, checkout, payments, refunds, and the admin tools a shop needs to run day to day.",
+      "We built this for ourselves, not for a client, to show a complete online store working end to end: product catalogue, accounts, cart, checkout, payments, refunds, and the admin tools a shop needs to run day to day.",
     approach:
-      "Shoppers see prices in their own currency, keep their cart on any device, and can plan a full setup part by part, with live compatibility checks and AI suggestions. Behind the scenes, staff manage products, stock, orders and promotional campaigns from their own admin panel. Built with React and TypeScript on the front, and a Node.js and Express API with PostgreSQL and Redis behind it.",
+      "Shoppers see prices in naira, dollars or pounds, keep their cart on any device, and can plan a full setup part by part, with live compatibility checks and AI suggestions. Behind the scenes, staff manage products, stock, orders and promotional campaigns from their own admin panel. Built with React and TypeScript on the front, and a Node.js and Express API with PostgreSQL and Redis behind it.",
     outcome:
       "Live and fully working. Payments run in Paystack test mode, so you can go through the whole checkout yourself without being charged.",
     goodFitFor: "Online shops, retailers and brands selling products online",
@@ -190,26 +187,24 @@ export const projects: Project[] = [
     kind: "concept",
     builtFor: "Salons & barbers",
     feature: "WhatsApp booking",
-    highlight: "Puts every price in plain view and turns phone visitors into bookings in one tap.",
+    highlight: "Every price is in plain view, and booking opens a ready-written WhatsApp message.",
     packageSlug: "launchpad",
     name: "De Prime Barbers",
     industry: "Grooming / Local business",
-    label: "Interactive demo",
     problem:
       "On a phone, customers want two answers: what does it cost, and when can I come in? Every extra step between those answers loses a booking.",
     solution:
       "One fast page with every service and price in plain view, and a button that opens WhatsApp with the booking message already written.",
     cardImage: "/work/depp.webp",
     cardImageAlt: "De Prime Barbers website homepage",
-    metric: { label: "Lighthouse performance", value: "90 / 100" },
     summary:
-      "A one-page barbershop website concept that turns phone visitors into WhatsApp bookings.",
+      "A one-page barbershop site with clear prices and WhatsApp booking.",
     brief:
       "A concept for a family-run barbershop: a website with the shop's personality that also works like a front desk. Show the services, show the prices, and get people booked without the back-and-forth.",
     approach:
       "Bold contrast and confident type give the shop its character, while the page follows the order a customer thinks in: what they offer, what it costs, where they are, book now. The booking button writes the WhatsApp message for the customer, so booking takes one tap and the barber gets every request in the app they already use.",
     outcome:
-      "A live concept showing how a barbershop can go from a customer finding the shop to a booking request in a few taps.",
+      "A concept showing how a barbershop could go from a customer finding the shop to a booking request in a few taps.",
     goodFitFor: "Barbers, salons, spas and other appointment-based businesses",
     service: "landing",
     services: [
@@ -233,26 +228,24 @@ export const projects: Project[] = [
     kind: "concept",
     builtFor: "Construction & property",
     feature: "Project showcase",
-    highlight: "Shows what the firm can do at a glance, so visitors trust it before they scroll away.",
+    highlight: "What the firm does, how it works and what it has built, in one clear scroll.",
     packageSlug: "launchpad",
     name: "Knost & Co.",
     industry: "Construction",
-    label: "Interactive demo",
     problem:
       "Construction clients hire firms they trust. Most firm websites hide what they can do under long blocks of text, so visitors leave before that trust is built.",
     solution:
       "A landing page that shows capabilities at a glance, walks through the process and past projects in one clear scroll, and ends with a direct way to start a conversation.",
     cardImage: "/work/knost.webp",
     cardImageAlt: "Knost & Co. construction website homepage",
-    metric: { label: "Lighthouse performance", value: "89 / 100" },
     summary:
-      "A construction company website concept built to show capability fast and win trust.",
+      "A construction company site showing services, process and projects.",
     brief:
       "A concept for a civil engineering firm. The goal was to make the firm's expertise feel real within seconds, without the generic look most construction websites share.",
     approach:
       "Clear structure, confident type and a strict order: what the firm does, how it works, what it has built, how to get in touch. Each section answers the next question a serious client would ask.",
     outcome:
-      "A concept showing how a construction firm can look established online and give serious clients a clear next step.",
+      "A concept showing how a construction firm could present its work and give serious clients a clear next step.",
     goodFitFor: "Construction, engineering, architecture and property firms",
     service: "landing",
     services: [
@@ -272,11 +265,10 @@ export const projects: Project[] = [
     kind: "concept",
     builtFor: "Restaurants & hospitality",
     feature: "Reservation button",
-    highlight: "Sells the atmosphere first, with the reservation button never more than a tap away.",
+    highlight: "Large photography first, with the reservation button always easy to reach.",
     packageSlug: "growth",
     name: "Orita",
     industry: "Fine dining / Hospitality",
-    label: "Interactive demo",
     problem:
       "People choose a restaurant on feeling. Sites that open with a menu file and opening hours lose the mood that makes someone book a table.",
     solution:
@@ -284,13 +276,13 @@ export const projects: Project[] = [
     cardImage: "/work/orita.webp",
     cardImageAlt: "Orita fine dining website homepage",
     summary:
-      "A fine-dining website concept that sells the experience first, then makes booking simple.",
+      "A fine-dining restaurant site with a menu and table reservations.",
     brief:
       "A concept for a fine-dining restaurant. The site needed to make guests feel the evening before they arrive, while keeping the practical details, like the menu, location and booking, easy to find.",
     approach:
       "Large photography and an editorial layout set the pace of an evening out. Navigation stays simple and the reservation button stays within reach, so the atmosphere never gets in the way of booking.",
     outcome:
-      "A concept showing how a restaurant can sell the experience and still make booking a table quick.",
+      "A concept showing how a restaurant could set the mood and still make booking a table quick. It isn't online at the moment, so the screens below show the design.",
     goodFitFor: "Restaurants, lounges, hotels and event venues",
     service: "landing",
     services: [

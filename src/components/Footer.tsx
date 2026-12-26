@@ -9,16 +9,17 @@ import { site, whatsappLink, whatsappMessages } from "../data/site";
 const linkClass = "text-mint transition-colors hover:text-ice";
 
 const studioLinks = [
+  { label: "Services", to: "/#services" },
   { label: "Work", to: "/#work" },
-  { label: "Packages", to: "/#packages" },
-  { label: "How it works", to: "/#process" },
+  { label: "How we work", to: "/#process" },
+  { label: "Pricing", to: "/#pricing" },
   { label: "About", to: "/#about" },
-  { label: "FAQ", to: "/#faq" },
+  { label: "FAQs", to: "/#faq" },
 ];
 
 const otherLinks = [
   { label: "Start a project", to: "/start-project" },
-  { label: "Add-ons", to: "/add-ons" },
+  { label: "Website add-ons", to: "/add-ons" },
   { label: "Privacy", to: "/privacy" },
   { label: "Terms", to: "/terms" },
 ];
@@ -49,13 +50,13 @@ export function Footer() {
             <Logo className="h-7 w-auto" />
           </Link>
           <p className="mt-5 max-w-[22em] text-[0.9375rem] leading-relaxed text-mute">
-            Custom websites for growing businesses. Based in {site.location}, working with
+            Websites, online stores and custom software. Based in {site.location}, working with
             clients everywhere.
           </p>
         </div>
 
-        <nav aria-label="Studio">
-          <Heading>Studio</Heading>
+        <nav aria-label="Company">
+          <Heading>Company</Heading>
           <ul className="space-y-2.5 text-[0.9375rem]">
             {studioLinks.map((l) => (
               <li key={l.to}>
@@ -90,7 +91,7 @@ export function Footer() {
                 className={`${linkClass} inline-flex items-center gap-2`}
               >
                 <IoCalendarOutline size={16} aria-hidden="true" focusable="false" />
-                Book a 15-min call
+                Book a 15-minute call
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
@@ -136,8 +137,8 @@ export function Footer() {
           <p>
             © <span suppressHydrationWarning>{year}</span> Trilot Technologies
           </p>
-          <p>Fixed prices · Agreed upfront · You own it</p>
-          {/* A second place to switch, for people who never reach the packages */}
+          <p>Price agreed upfront · You own the code</p>
+          {/* A second place to switch, for people who never reach the pricing */}
           <CurrencyToggle />
         </Container>
       </div>

@@ -3,7 +3,6 @@ import { cn } from "../lib/cn";
 
 type ChipProps = {
   title: string;
-  detail?: string;
   tone?: "light" | "yellow";
   // Pops the chip in. Pair it with useInView so it appears as its section arrives.
   show?: boolean;
@@ -13,11 +12,10 @@ type ChipProps = {
   style?: CSSProperties;
 };
 
-// A small "business moment" card: "New order", "Paid ✓", "Design signed off ✓".
-// On demo projects keep these to features ("Online booking"), never made-up customer activity.
+// A small label card, e.g. "Online store" or "Call or WhatsApp in one tap".
+// Keep these to real features and things we build, never made-up customer activity.
 export function Chip({
   title,
-  detail,
   tone = "light",
   show = true,
   delay = 0,
@@ -35,16 +33,6 @@ export function Chip({
       style={{ animationDelay: `${delay}s`, ...style }}
     >
       {title}
-      {detail && (
-        <span
-          className={cn(
-            "block text-xs font-medium",
-            tone === "yellow" ? "text-yellow-ink" : "text-teal-ink",
-          )}
-        >
-          {detail}
-        </span>
-      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ChangeEvent,
   type FormEvent,
   type ReactNode,
@@ -12,19 +13,14 @@ import { z } from "zod";
 import { Button } from "./Button";
 import { cn } from "../lib/cn";
 import { packages, whatsappLink, whatsappMessages } from "../data/site";
-import { useCurrency } from "../lib/currency";
-import { formatShort, type Currency } from "../lib/money";
+import type { ProjectType } from "../lib/contact";
 
-// Prices in the dropdown follow the visitor's currency
-function packageOptionsFor(currency: Currency) {
-  return [
-    { value: "unsure", label: "Not sure yet, help me choose" },
-    ...packages.map((p) => ({
-      value: p.slug,
-      label: `${p.name}, from ${formatShort(p[currency], currency)}`,
-    })),
-  ];
-}
+const projectTypes: { value: ProjectType; label: string }[] = [
+  { value: "website", label: "Website" },
+  { value: "store", label: "Online store" },
+  { value: "software", label: "Custom software" },
+  { value: "unsure", label: "Not sure" },
+];
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -50,13 +46,13 @@ function buildReplyLink(contact: string) {
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
-  business: z.string().trim().min(2, "Please enter your business name."),
   contact: z
     .string()
     .trim()
-    .refine(isEmailOrPhone, "Enter a valid WhatsApp number or email."),
-  package: z.string(),
-  details: z.string().trim(),
+    .refine(isEmailOrPhone, "Enter a valid email or WhatsApp number."),
+  type: z.string().min(1, "Choose the closest one."),
+  details: z.string().trim().min(5, "Tell us a little about what you need."),
+  business: z.string().trim(),
 });
 
 type Values = z.infer<typeof schema>;
@@ -92,47 +88,55 @@ function Field({
   );
 }
 
-// The lead email shows both prices, so it's clear which one the visitor saw
-function labelFor(value: string) {
-  const pkg = packages.find((p) => p.slug === value);
-  if (!pkg) return "Not sure yet";
-  return `${pkg.name}, from ${formatShort(pkg.ngn, "ngn")} / ${formatShort(pkg.usd, "usd")}`;
+// What the enquiry is about, in words, e.g. "Website (Growth Site package)"
+function describeProject(type: string, packageName?: string) {
+  const label = projectTypes.find((t) => t.value === type)?.label ?? "Not sure";
+  return packageName ? `${label} (${packageName} package)` : label;
 }
 
 // If sending fails, the same details go to WhatsApp instead, so the lead isn't lost
-function buildWhatsappMessage(values: Values) {
+function buildWhatsappMessage(values: Values, packageName?: string) {
   return [
-    "Hi Trilot, I'd like a price for a website.",
+    "Hi Trilot, I'd like to talk about a project.",
     `Name: ${values.name}`,
-    `Business: ${values.business}`,
+    values.business && `Business: ${values.business}`,
     `Reply to: ${values.contact}`,
-    `Interested in: ${labelFor(values.package)}`,
-    values.details && `Details: ${values.details.slice(0, 800)}`,
+    `Project: ${describeProject(values.type, packageName)}`,
+    `Details: ${values.details.slice(0, 800)}`,
   ]
     .filter(Boolean)
     .join("\n");
 }
 
-type ContactFormProps = {
-  // The start-project page adds an optional "anything else?" box
-  showDetails?: boolean;
-};
+const noChanges = () => () => {};
 
-export function ContactForm({ showDetails = false }: ContactFormProps) {
+// The page is pre-rendered without knowing the link someone used, so the form starts empty
+// and restarts with the right project type filled in once we're in the browser.
+export function ContactForm() {
+  const inBrowser = useSyncExternalStore(noChanges, () => true, () => false);
   const [params] = useSearchParams();
-  const fromQuery = params.get("package") ?? "";
-  const currency = useCurrency();
-  const packageOptions = packageOptionsFor(currency);
-  const initialPackage = packages.some((p) => p.slug === fromQuery)
-    ? fromQuery
-    : "unsure";
+  const type = inBrowser ? params.get("type") : null;
+  const packageSlug = inBrowser ? params.get("package") : null;
+
+  return <EnquiryForm key={`${type}-${packageSlug}`} type={type} packageSlug={packageSlug} />;
+}
+
+type EnquiryFormProps = { type: string | null; packageSlug: string | null };
+
+function EnquiryForm({ type, packageSlug }: EnquiryFormProps) {
+  // Links can fill in part of the form, e.g. /start-project?type=website&package=growth
+  const chosenPackage = packages.find((p) => p.slug === packageSlug);
+  const linkedType = projectTypes.find((t) => t.value === type)?.value;
+  // Older links only carry the package
+  const packageType = chosenPackage && (chosenPackage.slug === "commerce" ? "store" : "website");
+  const initialType = linkedType ?? packageType ?? "";
 
   const emptyValues: Values = {
     name: "",
-    business: "",
     contact: "",
-    package: initialPackage,
+    type: initialType,
     details: "",
+    business: "",
   };
 
   const [values, setValues] = useState<Values>(emptyValues);
@@ -144,6 +148,9 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
   }, [status]);
+
+  // If they change the project type, the package they came from no longer applies
+  const packageName = values.type === initialType ? chosenPackage?.name : undefined;
 
   function update<K extends keyof Values>(key: K, value: Values[K]) {
     setValues((v) => ({ ...v, [key]: value }));
@@ -191,7 +198,7 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
       }
 
       const { default: emailjs } = await import("@emailjs/browser");
-      const packageLabel = labelFor(parsed.data.package);
+      const project = describeProject(parsed.data.type, packageName);
       const isEmail = emailPattern.test(parsed.data.contact);
 
       // Rejects on any non-200 response, so success below is real.
@@ -200,14 +207,14 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
         templateId,
         {
           name: parsed.data.name,
-          business: parsed.data.business,
+          business: parsed.data.business || "Not given",
           contact: parsed.data.contact,
           contact_type: isEmail ? "Email" : "WhatsApp / phone",
           reply_link: buildReplyLink(parsed.data.contact),
-          package: packageLabel,
-          // Kept so the old template still shows something until it's updated
-          service: packageLabel,
-          details: parsed.data.details || "Not given",
+          // The email template calls this "package", so the name stays the same
+          package: project,
+          service: project,
+          details: parsed.data.details,
         },
         { publicKey },
       );
@@ -221,8 +228,7 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
             {
               to_email: parsed.data.contact,
               name: parsed.data.name,
-              // The client only needs the package name, not both currencies
-              service: packages.find((p) => p.slug === parsed.data.package)?.name ?? "Help choosing a package",
+              service: project,
             },
             { publicKey },
           )
@@ -258,8 +264,7 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
           Thanks, we've got it<span className="text-yellow">.</span>
         </h3>
         <p className="mt-3 max-w-md text-base leading-relaxed text-mint">
-          You'll hear back within one working day with a fixed price. If you don't, message us
-          on WhatsApp.
+          We'll reply within one working day with questions or next steps.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button href={whatsappLink(whatsappMessages.general)} variant="secondary">
@@ -285,73 +290,76 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
             type="text"
             value={values.name}
             onChange={onText("name")}
-            placeholder="Ada Okafor"
             autoComplete="name"
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "name-error" : undefined}
             className={cn(inputBase, border("name"))}
           />
         </Field>
-        <Field id="business" label="Business name" error={errors.business}>
+        <Field id="contact" label="Email or WhatsApp number" error={errors.contact}>
           <input
-            id="business"
-            name="business"
+            id="contact"
+            name="contact"
             type="text"
-            value={values.business}
-            onChange={onText("business")}
-            placeholder="Ada's Kitchen"
-            autoComplete="organization"
-            aria-invalid={!!errors.business}
-            aria-describedby={errors.business ? "business-error" : undefined}
-            className={cn(inputBase, border("business"))}
+            value={values.contact}
+            onChange={onText("contact")}
+            aria-invalid={!!errors.contact}
+            aria-describedby={errors.contact ? "contact-error" : undefined}
+            className={cn(inputBase, border("contact"))}
           />
         </Field>
       </div>
 
-      <Field id="contact" label="WhatsApp number or email" error={errors.contact}>
-        <input
-          id="contact"
-          name="contact"
-          type="text"
-          value={values.contact}
-          onChange={onText("contact")}
-          placeholder="0803 000 0000"
-          aria-invalid={!!errors.contact}
-          aria-describedby={errors.contact ? "contact-error" : undefined}
-          className={cn(inputBase, border("contact"))}
-        />
-      </Field>
-
-      <Field id="package" label="What do you need?">
+      <Field id="type" label="Project type" error={errors.type}>
         <select
-          id="package"
-          name="package"
-          value={values.package}
-          onChange={(e) => update("package", e.target.value)}
-          className={cn(inputBase, "border-ice/15 bg-noir")}
+          id="type"
+          name="type"
+          value={values.type}
+          onChange={(e) => update("type", e.target.value)}
+          aria-invalid={!!errors.type}
+          aria-describedby={errors.type ? "type-error" : undefined}
+          className={cn(inputBase, "bg-noir", border("type"))}
         >
-          {packageOptions.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
+          <option value="" disabled>
+            Choose one
+          </option>
+          {projectTypes.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
             </option>
           ))}
         </select>
+        {packageName && (
+          <p className="mt-2 text-sm text-mint">You're asking about the {packageName} package.</p>
+        )}
       </Field>
 
-      {showDetails && (
-        <Field id="details" label="Anything else we should know? (optional)">
-          <textarea
-            id="details"
-            name="details"
-            rows={4}
-            maxLength={2000}
-            value={values.details}
-            onChange={onText("details")}
-            placeholder="For example: I run a bakery and want people to order cakes online."
-            className={cn(inputBase, "border-ice/15")}
-          />
-        </Field>
-      )}
+      <Field id="details" label="What do you need?" error={errors.details}>
+        <textarea
+          id="details"
+          name="details"
+          rows={4}
+          maxLength={2000}
+          value={values.details}
+          onChange={onText("details")}
+          placeholder="A sentence or two is enough."
+          aria-invalid={!!errors.details}
+          aria-describedby={errors.details ? "details-error" : undefined}
+          className={cn(inputBase, border("details"))}
+        />
+      </Field>
+
+      <Field id="business" label="Business name (optional)">
+        <input
+          id="business"
+          name="business"
+          type="text"
+          value={values.business}
+          onChange={onText("business")}
+          autoComplete="organization"
+          className={cn(inputBase, border("business"))}
+        />
+      </Field>
 
       {/* Honeypot: hidden from people, visible to bots */}
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
@@ -375,7 +383,7 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
             Your details are still here. Try again, or send them on WhatsApp instead.
           </p>
           <Button
-            href={whatsappLink(buildWhatsappMessage(values))}
+            href={whatsappLink(buildWhatsappMessage(values, packageName))}
             variant="secondary"
             className="mt-3 px-5 py-2.5"
           >
@@ -389,7 +397,7 @@ export function ContactForm({ showDetails = false }: ContactFormProps) {
         disabled={status === "sending"}
         className="mt-2 w-full py-4 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Send, and get my price →"}
+        {status === "sending" ? "Sending…" : "Send enquiry"}
       </Button>
       <p className="text-[0.8125rem] text-mute">
         We only use your details to reply. See our{" "}

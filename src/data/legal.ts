@@ -14,8 +14,8 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-// TODO: set this to the day the new site goes live
-const updated = "[publish date]";
+// Change this whenever the wording below changes
+const updated = "26 December 2026";
 
 export const legal: Record<"privacy" | "terms", LegalDoc> = {
   privacy: {
@@ -27,14 +27,15 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Who we are",
         paragraphs: [
-          `Trilot Technologies (“Trilot”, “we”, “us”) is a web design and development studio based in Ibadan, Nigeria. You can reach us at ${site.email} or on WhatsApp at +${site.whatsapp}.`,
+          `Trilot Technologies (“Trilot”, “we”, “us”) is a design and technology company based in Ibadan, Nigeria. You can reach us at ${site.email} or on WhatsApp at +${site.whatsapp}.`,
         ],
       },
       {
         heading: "What we collect",
         paragraphs: ["We do not collect payment card details through this website."],
         bullets: [
-          "From the enquiry form: your name, your business name, your WhatsApp number or email address, and the package you’re interested in.",
+          "From the enquiry form: your name, your email address or WhatsApp number, the type of project, your description of it, and your business name if you give it.",
+          "From call bookings: the details you enter when you book a call through Cal.com.",
           "From messages: anything you send us by WhatsApp or email, such as details about your business or project.",
           "Technical information: our hosting provider may log basic details when you visit, such as your IP address, browser type and the pages you request.",
         ],
@@ -42,7 +43,7 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Why we use it",
         paragraphs: [
-          "We use your information because you asked to hear from us, and because we have a legitimate interest in running our studio. We don’t use it for advertising and we never sell it.",
+          "We use your information because you asked to hear from us, and because we have a legitimate interest in running our business. We don’t use it for advertising and we never sell it.",
         ],
         bullets: [
           "To reply to you and prepare a quote.",
@@ -58,7 +59,8 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
         bullets: [
           "EmailJS: delivers form enquiries to our inbox.",
           "Google (Gmail): where we receive and store emails.",
-          "Vercel: hosts this website and may keep technical logs.",
+          "Cloudflare: hosts this website and may keep technical logs.",
+          "Cal.com: handles call bookings, if you choose to book one.",
           "WhatsApp (Meta): if you message us on WhatsApp, that conversation is also covered by WhatsApp’s own privacy policy.",
         ],
       },
@@ -77,8 +79,8 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Cookies and analytics",
         paragraphs: [
-          // TODO: if you add analytics, name the tool here and say it doesn't identify visitors
-          "This website does not use advertising or tracking cookies. If that changes, we will update this page first.",
+          // If analytics is ever switched on, name the tool here the same day
+          "This website does not use analytics, advertising or tracking cookies. If you switch between naira and dollars, your browser remembers the choice on your device. We don’t receive it. If any of this changes, we will update this page first.",
         ],
       },
       {
@@ -112,7 +114,7 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       },
       {
         heading: "Children",
-        paragraphs: ["Our services are for businesses and are not aimed at children."],
+        paragraphs: ["Our services are for businesses and organisations and are not aimed at children."],
       },
       {
         heading: "Changes to this policy",
@@ -138,7 +140,7 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Prices and quotes",
         paragraphs: [
-          "Prices on this website start from the amount shown and are a guide, not an offer. Your project starts only when we both agree a written quote that sets out the scope, fixed price, payment schedule and timeline. Quotes are valid for 14 days. Dollar prices are for clients outside Nigeria and are confirmed in the quote.",
+          "Prices on this website are for website packages and add-ons. Custom software is quoted individually. Prices start from the amount shown and are a guide, not an offer. Your project starts only when we both agree a written quote that sets out the scope, price, payment schedule and timeline. Quotes are valid for 14 days. Dollar prices are for clients outside Nigeria and are confirmed in the quote.",
         ],
       },
       {
@@ -154,11 +156,11 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Founding offer",
         paragraphs: [
-          `Our first ${foundingOffer.totalSpots} clients get ${foundingOffer.discount * 100}% off the package price. In return, they agree to give a short testimonial and let us publish a case study of their project once it launches. The offer ends when the spots are taken and can’t be combined with other discounts.`,
+          `The founding offer is ${foundingOffer.discount * 100}% off the price of a website package, limited to ${foundingOffer.totalSpots} founding clients. In return, they agree to give a short testimonial and let us publish a case study of their project once it launches. The offer ends when the spots are taken and can’t be combined with other discounts.`,
         ],
       },
       {
-        heading: "Design rounds and changes",
+        heading: "Design rounds and changes on website packages",
         bullets: [
           "We design your homepage first. You get two rounds of changes to the design, then you sign it off.",
           "Once the design is signed off, we build the site from it. Changing the approved design later is quoted as extra work.",
@@ -175,19 +177,18 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Domain and hosting",
         paragraphs: [
-          `Your domain and hosting are registered in your name and paid for by you, usually ${yearlyCosts.ngn} (${yearlyCosts.usd} outside Nigeria). We can set them up for you. Third-party services such as payment providers, email or booking tools may have their own fees and terms.`,
+          `Your domain and hosting are registered in your name and paid for by you. We estimate ${yearlyCosts}, but this is not a fixed price: it depends on the domain you choose and what your project needs to run, such as its own server. We confirm the cost in your quote and can set everything up for you. Third-party services such as payment providers, email or booking tools may have their own fees and terms.`,
         ],
       },
       {
         heading: "Ownership",
         paragraphs: [
-          "Once the final payment is received, you own the finished website and its code. Third-party and open-source parts keep their own licences. We may show the finished work in our portfolio unless we agree otherwise in writing.",
+          "Once the final payment is received, you own the finished website or software and its code. Third-party and open-source parts keep their own licences. We may show the finished work in our portfolio unless we agree otherwise in writing.",
         ],
       },
       {
         heading: "Care plans",
         paragraphs: [
-          // TODO: confirm the notice period
           "Care plans are optional, billed monthly in advance, and can be cancelled with 30 days’ notice. What each plan covers is set out when you sign up.",
         ],
       },
@@ -200,7 +201,7 @@ export const legal: Record<"privacy" | "terms", LegalDoc> = {
       {
         heading: "Our portfolio",
         paragraphs: [
-          "Projects on this website are labelled as client work, independent builds or concept builds. Speed and performance scores were measured on a particular date. They change over time and are not a promise of future results.",
+          "Projects on this website are labelled as client projects, our own builds or concepts. Speed and performance scores were measured on a particular date. They change over time and are not a promise of future results.",
         ],
       },
       {

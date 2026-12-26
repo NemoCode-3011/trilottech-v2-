@@ -3,25 +3,23 @@ import { foundingOffer } from "../data/site";
 import { cn } from "../lib/cn";
 
 export function FoundingStrip({ hidden }: { hidden: boolean }) {
-  const { spotsLeft, totalSpots, discount } = foundingOffer;
-  if (spotsLeft <= 0) return null;
+  const { active, discount, limit } = foundingOffer;
+  if (!active) return null;
 
   return (
     <div
       className={cn(
         "overflow-hidden bg-yellow text-ink transition-[max-height] duration-300",
-        hidden ? "max-h-0" : "max-h-12",
+        hidden ? "max-h-0" : "max-h-16",
       )}
     >
       <Link
-        to="/#packages"
+        to="/#pricing"
         tabIndex={hidden ? -1 : 0}
-        className="block px-4 py-2 text-center text-[0.8125rem] font-semibold"
+        className="block px-4 py-2 text-center text-[0.8125rem] font-semibold leading-snug"
       >
-        Founding offer: {discount * 100}% off for our first {totalSpots} clients ·{" "}
-        <span className="underline underline-offset-2">
-          {spotsLeft} {spotsLeft === 1 ? "spot" : "spots"} left
-        </span>
+        {discount * 100}% off website packages.{" "}
+        <span className="inline-block underline underline-offset-2">{limit}</span>
       </Link>
     </div>
   );

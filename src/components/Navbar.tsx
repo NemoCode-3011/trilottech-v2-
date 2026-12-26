@@ -7,15 +7,12 @@ import { Logo } from "./Logo";
 import { FoundingStrip } from "./FoundingStrip";
 import { navLinks } from "../data/site";
 import { cn } from "../lib/cn";
-import { usePrimaryCta } from "../lib/contact";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   // How many logo dots are filled: one at the top, all three by the end of the page
   const [dots, setDots] = useState(1);
   const [open, setOpen] = useState(false);
-  // "Book a 15-min call" (Cal.com, new tab) for dollar visitors, "Start a project" for naira visitors
-  const cta = usePrimaryCta();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -90,21 +87,29 @@ export function Navbar() {
               ))}
             </nav>
 
-            <Button to={cta.to} href={cta.href} className="hidden px-5 py-2.5 md:inline-flex">
-              {cta.label}
+            <Button to="/start-project" className="hidden px-5 py-2.5 md:inline-flex">
+              Start a project
             </Button>
 
-            <button
-              type="button"
-              className="inline-flex size-10 items-center justify-center rounded-base text-ice transition-colors hover:bg-ice/10 md:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              ref={menuButtonRef}
-              onClick={() => setOpen((o) => !o)}
-            >
-              {open ? <X size={22} /> : <Menu size={22} />}
-            </button>
+            <div className="flex items-center gap-2 md:hidden">
+              {/* On phones the button joins the header once the hero's own button starts to scroll away */}
+              {scrolled && !open && (
+                <Button to="/start-project" className="px-4 py-2.5 text-sm leading-tight">
+                  Start a project
+                </Button>
+              )}
+              <button
+                type="button"
+                className="inline-flex size-10 items-center justify-center rounded-base text-ice transition-colors hover:bg-ice/10"
+                aria-label={open ? "Close menu" : "Open menu"}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                ref={menuButtonRef}
+                onClick={() => setOpen((o) => !o)}
+              >
+                {open ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
           </Container>
         </div>
 
@@ -129,12 +134,11 @@ export function Navbar() {
               </nav>
 
               <Button
-                to={cta.to}
-                href={cta.href}
+                to="/start-project"
                 className="mt-8 w-full py-4"
                 onClick={() => setOpen(false)}
               >
-                {cta.label} &rarr;
+                Start a project &rarr;
               </Button>
             </Container>
           </div>

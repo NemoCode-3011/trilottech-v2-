@@ -1,12 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "./Button";
 import { Chip } from "./Chip";
 import { Container } from "./Container";
 import { LiveLine } from "./LiveLine";
-import { foundingOffer, site } from "../data/site";
-import { local, useCurrency } from "../lib/currency";
+import { site } from "../data/site";
 import { useSeason } from "../lib/useSeason";
-import { usePrimaryCta } from "../lib/contact";
 
 // Only downloaded when it's actually snowing
 const Snow = lazy(() => import("./Snow"));
@@ -19,14 +18,13 @@ const linePath =
   "M300 150 L 540 150 M320 125 a4 4 0 1 1 0.1 0 M336 125 a4 4 0 1 1 0.1 0 M352 125 a4 4 0 1 1 0.1 0 " +
   "M330 350 C 300 360, 290 400, 330 420 C 360 435, 400 420, 420 440 C 440 460, 410 500, 380 490 C 350 480, 370 450, 410 455 C 460 460, 500 500, 540 470";
 
-// The business moments that pop in once the line is drawn.
-// The two with money in them follow the visitor's currency.
-const moments = [
-  { title: "Paid ✓", detail: { ngn: "₦45,000 received", usd: "$450 received" }, left: "34%", top: "16%" },
-  { title: "New order", detail: { ngn: "2× croissants · ₦6,500", usd: "2× croissants · $65" }, left: "58%", top: "34%" },
-  { title: "★★★★★", detail: "“Found you on Google”", left: "66%", top: "52%", yellow: true },
-  { title: "Booked: Sat 10am", left: "70%", top: "76%" },
-] as const;
+// The kinds of things we build, popping in once the line is drawn
+const labels = [
+  { title: "Online store", left: "34%", top: "17%" },
+  { title: "Client portal", left: "62%", top: "35%" },
+  { title: "Booking form", left: "54%", top: "53%", yellow: true },
+  { title: "Dashboard", left: "70%", top: "76%" },
+];
 
 const sparkles = [
   { left: "28%", top: "8%", size: "text-2xl" },
@@ -34,8 +32,10 @@ const sparkles = [
   { left: "52%", top: "70%", size: "text-xl" },
 ];
 
-// Mobile scores from PageSpeed Insights. Re-test after big changes.
-const pageSpeedScore = 99;
+// This website's mobile score on PageSpeed Insights. Scores move a little between tests,
+// so re-test after big changes and update both lines.
+const pageSpeedScore = 100;
+const pageSpeedDate = "December 2026";
 const pageSpeedUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(`${site.url}/`)}`;
 
 export function Hero() {
@@ -46,10 +46,7 @@ export function Hero() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const { spotsLeft } = foundingOffer;
   const season = useSeason();
-  const currency = useCurrency();
-  const cta = usePrimaryCta();
 
   return (
     <section
@@ -66,40 +63,43 @@ export function Hero() {
         <div>
           <h1
             id="hero-heading"
-            className="text-[clamp(2.75rem,6.2vw,5.5rem)] leading-[1.02]"
+            className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.04]"
           >
-            We build websites that{" "}
-            <span className="light-word relative whitespace-nowrap">
-              bring customers in
-              <LiveLine
-                d="M3 12 C 60 3, 140 16, 297 6"
-                viewBox="0 0 300 18"
-                preserveAspectRatio="none"
-                drawn={drawn}
-                duration={1.1}
-                delay={1.4}
-                className="absolute -bottom-2 left-[-2%] h-[0.22em] w-[104%] text-yellow [&_path]:[stroke-width:4]"
-              />
+            We design and build{" "}
+            <span className="light-word">
+              digital products, platforms and{" "}
+              <span className="relative whitespace-nowrap">
+                software
+                <LiveLine
+                  d="M3 12 C 60 3, 140 16, 297 6"
+                  viewBox="0 0 300 18"
+                  preserveAspectRatio="none"
+                  drawn={drawn}
+                  duration={0.9}
+                  delay={1.4}
+                  className="absolute -bottom-2 left-[-2%] h-[0.22em] w-[104%] text-yellow [&_path]:[stroke-width:4]"
+                />
+              </span>
             </span>
             <span className="text-yellow">.</span>
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-mute">
-            Custom websites for growing businesses, designed and coded from scratch.
-            Fixed price, agreed upfront.
+            Business websites, online stores and custom applications, built around what your
+            business needs. You agree the price before work starts.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Button to={cta.to} href={cta.href}>
-              {cta.label} &rarr;
+            <Button to="/start-project">
+              Start a project &rarr;
             </Button>
             <Button to="/#work" variant="text">
-              See the work
+              See our work
             </Button>
           </div>
         </div>
 
-        {/* The live line and its business moments. Decorative, so screen readers skip it. */}
+        {/* The live line and what we build. Decorative, so screen readers skip it. */}
         <div aria-hidden="true" className="relative mx-auto aspect-[560/520] w-full max-w-[560px]">
           <LiveLine
             d={linePath}
@@ -108,16 +108,15 @@ export function Hero() {
             duration={3.2}
             className="absolute inset-0 h-full w-full text-ice"
           />
-          {moments.map((m, i) => (
+          {labels.map((label, i) => (
             <Chip
-              key={m.title}
-              title={m.title}
-              detail={"detail" in m ? local(m.detail, currency) : undefined}
-              tone={"yellow" in m ? "yellow" : "light"}
+              key={label.title}
+              title={label.title}
+              tone={label.yellow ? "yellow" : "light"}
               show={drawn}
               delay={2.4 + i * 0.4}
-              className="absolute origin-left scale-[0.8] transition-transform hover:-rotate-3 hover:scale-[0.88] sm:scale-100 sm:hover:scale-105"
-              style={{ left: m.left, top: m.top }}
+              className="absolute origin-left transition-transform hover:-rotate-3 sm:text-base"
+              style={{ left: label.left, top: label.top }}
             />
           ))}
           {sparkles.map((s, i) => (
@@ -132,14 +131,14 @@ export function Hero() {
         </div>
       </Container>
 
-      {/* Proof row: real numbers only */}
+      {/* Proof row: only things a visitor can check */}
       <Container className="relative z-10 pb-10">
-        <ul className="flex flex-wrap gap-x-12 gap-y-5 border-t border-ice/15 pt-6 text-sm text-mute">
+        <ul className="grid gap-x-12 gap-y-4 border-t border-ice/15 pt-6 text-sm text-mute sm:flex sm:flex-wrap">
           <li>
-            <span className="block font-display text-2xl font-semibold tracking-tight text-ice">
-              {pageSpeedScore}/100
-            </span>
-            PageSpeed on mobile ·{" "}
+            <b className="block font-display text-xl font-semibold tracking-tight text-ice">
+              {pageSpeedScore}/100 on Google PageSpeed
+            </b>
+            This website, mobile, {pageSpeedDate} ·{" "}
             <a
               href={pageSpeedUrl}
               target="_blank"
@@ -151,19 +150,22 @@ export function Hero() {
             </a>
           </li>
           <li>
-            <span className="block font-display text-2xl font-semibold tracking-tight text-ice">
-              Fixed
-            </span>
-            price, agreed upfront
+            <b className="block font-display text-xl font-semibold tracking-tight text-ice">
+              Live client project
+            </b>
+            <Link
+              to="/work/victory-medical-center"
+              className="underline underline-offset-4 hover:text-ice"
+            >
+              The Victory Medical Center
+            </Link>
           </li>
-          {spotsLeft > 0 && (
-            <li>
-              <span className="block font-display text-2xl font-semibold tracking-tight text-ice">
-                {spotsLeft} {spotsLeft === 1 ? "spot" : "spots"}
-              </span>
-              left at the founding price
-            </li>
-          )}
+          <li>
+            <b className="block font-display text-xl font-semibold tracking-tight text-ice">
+              You own the code
+            </b>
+            once the final payment is made
+          </li>
         </ul>
       </Container>
     </section>

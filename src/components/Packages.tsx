@@ -3,39 +3,28 @@ import { Check } from "lucide-react";
 import { Button } from "./Button";
 import { Container } from "./Container";
 import { SectionHead } from "./SectionHead";
-import {
-  addOns,
-  carePlans,
-  foundingOffer,
-  packages,
-  paymentTerms,
-  promises,
-  site,
-  whatsappLink,
-  whatsappMessages,
-} from "../data/site";
-import { ContactAction } from "./ContactAction";
+import { carePlans, foundingOffer, packages, promises } from "../data/site";
 import { CurrencyToggle } from "./CurrencyToggle";
 import { cn } from "../lib/cn";
 import { local, useCurrency } from "../lib/currency";
+import { startProjectLink } from "../lib/contact";
 import { formatPrice } from "../lib/money";
 
 export function Packages() {
   // Shared with the rest of the page: naira for visitors in Nigeria, dollars for everyone else
   const currency = useCurrency();
-  const { spotsLeft, totalSpots, discount } = foundingOffer;
-  const foundingOn = spotsLeft > 0;
+  const { active: foundingOn, discount, limit } = foundingOffer;
 
   return (
     <section
-      id="packages"
-      aria-labelledby="packages-heading"
-      className="grain relative bg-ink py-24 md:py-32"
+      id="pricing"
+      aria-labelledby="pricing-heading"
+      className="grain relative bg-ink py-20 md:py-32"
     >
       <Container>
         <SectionHead
-          eyebrow="02 · Packages"
-          id="packages-heading"
+          eyebrow="04 · Pricing"
+          id="pricing-heading"
           title="Clear prices, agreed before we start."
           aside={
             <div className="lg:text-right">
@@ -43,8 +32,7 @@ export function Packages() {
               {foundingOn && (
                 <p className="mt-3 text-sm text-mint">
                   <span className="mr-2 inline-block size-2 rounded-full bg-yellow" aria-hidden="true" />
-                  Founding prices: {discount * 100}% off for our first {totalSpots} clients ·{" "}
-                  {spotsLeft} {spotsLeft === 1 ? "spot" : "spots"} left
+                  {discount * 100}% off website packages. {limit}
                 </p>
               )}
             </div>
@@ -53,7 +41,8 @@ export function Packages() {
 
         {/* One calm card per package: what you get, one price, one button.
             The recommended one gets a yellow outline instead of a full yellow block. */}
-        <ul className="mt-16 grid gap-6">
+        <h3 className="mt-12 text-[1.75rem] tracking-tight md:mt-16">Website packages</h3>
+        <ul className="mt-6 grid gap-5">
           {packages.map((pkg, i) => {
             const pick = pkg.recommended;
             const price = currency === "ngn" ? pkg.ngn : pkg.usd;
@@ -63,20 +52,22 @@ export function Packages() {
               <li
                 key={pkg.slug}
                 className={cn(
-                  "relative grid gap-5 rounded-2xl p-6 sm:p-8 lg:grid-cols-[3rem_1fr_1.3fr_0.9fr_auto] lg:items-center lg:gap-8",
+                  "relative grid gap-5 rounded-2xl p-5 sm:p-8 lg:grid-cols-[2rem_0.9fr_1.5fr_0.7fr_auto] lg:items-center lg:gap-8",
                   pick ? "mt-4 border-2 border-yellow bg-noir" : "border border-ice/15",
                 )}
               >
                 {pick && (
                   <span className="absolute -top-3.5 left-6 rounded-full bg-yellow px-3 py-1 text-[0.8125rem] font-bold text-ink sm:left-8">
-                    Where most businesses start
+                    Recommended
                   </span>
                 )}
 
-                <span className="text-sm text-mute lg:self-start lg:pt-3">0{i + 1}</span>
+                <span className="hidden text-sm text-mute lg:block lg:self-start lg:pt-3">0{i + 1}</span>
 
                 <div>
-                  <h3 className="text-[2rem] tracking-tight md:text-[2.25rem]">{pkg.name}</h3>
+                  <h4 className="font-display text-[1.75rem] font-bold leading-none tracking-tight md:text-[2.25rem]">
+                    {pkg.name}
+                  </h4>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-mint">{pkg.result}</p>
                 </div>
 
@@ -90,7 +81,7 @@ export function Packages() {
                 </ul>
 
                 {/* While founding spots are left, the founding price leads and the normal price is crossed out.
-                    Once spotsLeft hits 0, this quietly goes back to the normal price. */}
+                    Once the offer is switched off, this quietly goes back to the normal price. */}
                 <div>
                   <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="font-display text-[2.25rem] font-bold leading-none tracking-tight">
@@ -107,12 +98,10 @@ export function Packages() {
                 </div>
 
                 <Button
-                  // Dollars: the call, with "Which package?" already answered (Cal.com question id: package)
-                  href={
-                    currency === "ngn"
-                      ? whatsappLink(whatsappMessages.package(pkg.name))
-                      : `${site.bookingUrl}?package=${encodeURIComponent(pkg.name)}`
-                  }
+                  to={startProjectLink({
+                    type: pkg.slug === "commerce" ? "store" : "website",
+                    package: pkg.slug,
+                  })}
                   variant={pick ? "primary" : "secondary"}
                   className="w-full whitespace-nowrap lg:w-[15rem]"
                 >
@@ -123,59 +112,43 @@ export function Packages() {
           })}
         </ul>
 
-        {/* What every package comes with: the fears, answered */}
-        <ul className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {promises.map((p) => (
-            <li key={p.title} className="border-t-2 border-yellow pt-4 text-[0.9375rem] leading-relaxed text-mute">
-              <b className="mb-1 block font-display text-lg font-bold text-ice">{p.title}</b>{" "}
-              {local(p.text, currency)}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-6 text-[0.9375rem] text-mute">
+          Need extras or ongoing help? See{" "}
+          <Link
+            to="/add-ons"
+            className="font-bold text-ice underline underline-offset-4 hover:text-yellow"
+          >
+            website add-ons and care plans
+          </Link>
+          , from {carePlans[0][currency]} a month for care.
+        </p>
 
-        {/* Add-ons, written as what they do for the business, not as tech terms.
-            Only the ones marked "highlight" in site.ts show here; the rest live on /add-ons. */}
-        <div className="mt-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h3 className="text-[1.75rem] tracking-tight">Add more when you're ready</h3>
-            <Link to="/add-ons" className="text-[0.9375rem] font-bold text-ice underline underline-offset-4 hover:text-yellow">
-              See all add-ons &rarr;
-            </Link>
+        {/* Software has no set price, so it gets its own panel instead of a fourth package */}
+        <div className="mt-10 grid gap-6 rounded-2xl bg-teal p-5 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+          <div>
+            <h3 className="text-[1.75rem] tracking-tight md:text-[2.25rem]">Custom software</h3>
+            <p className="mt-3 max-w-[42em] text-base leading-relaxed text-mint">
+              Web applications, custom CRM systems, customer portals and internal tools. Every
+              system is different, so we learn what you need first, then send you a written scope,
+              price and timeline.
+            </p>
           </div>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {addOns
-              .filter((a) => a.highlight)
-              .map((a) => (
-                <li key={a.name} className="flex flex-col rounded-xl border border-ice/15 p-5">
-                  <p className="font-display text-lg font-bold leading-snug">{a.highlight}</p>
-                  <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-mute">{a.description}</p>
-                  <p className="mt-4 text-[0.8125rem] text-mint">
-                    {a.name} · <span className="font-semibold text-yellow">{currency === "ngn" ? a.ngn : a.usd}</span>
-                  </p>
-                </li>
-              ))}
-          </ul>
-          <p className="mt-6 text-[0.9375rem] text-mute">
-            <b className="text-ice">Keep it running:</b> optional care plans from{" "}
-            {currency === "ngn" ? carePlans[0].ngn : carePlans[0].usd} a month.
-          </p>
+          <Button
+            to={startProjectLink({ type: "software" })}
+            className="w-full whitespace-nowrap lg:w-[15rem]"
+          >
+            Start a project &rarr;
+          </Button>
         </div>
 
-        <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-2 border-t border-ice/15 pt-5 text-sm text-mute">
-          {paymentTerms.map((term) => (
-            <li key={term.text}>
-              <b className="text-ice">{local(term.label, currency)}</b> {term.text}
+        {/* The usual worries, answered */}
+        <ul className="mt-12 grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          {promises.map((p) => (
+            <li key={p.title} className="border-t-2 border-yellow pt-3 text-[0.9375rem] leading-relaxed text-mute">
+              <b className="mb-1 block font-display text-lg font-bold text-ice">{p.title}</b> {p.text}
             </li>
           ))}
         </ul>
-
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
-          <p className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-bold leading-tight tracking-tight">
-            Not sure which one?{" "}
-            <span className="light-word">Tell us about your business and we’ll suggest one.</span>
-          </p>
-          <ContactAction message={whatsappMessages.notSure} whatsappLabel="Help me choose" />
-        </div>
       </Container>
     </section>
   );
